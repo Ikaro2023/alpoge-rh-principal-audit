@@ -1,0 +1,49 @@
+{
+  "module": "ConLecheNestedRepro",
+  "targets": [
+    "ConLecheNestedRepro.sample_cert_nonempty",
+    "ConLecheNestedRepro.sample_cert_is_blowup"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 3.166,
+    "stdout": "",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 24.539,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 5.887,
+    "stdout": "<written to ConLecheNestedRepro.export>",
+    "stderr": "",
+    "bytes": 32353,
+    "sha256": "3c6450f33aa46dddda59afa2abe2eca70dbdad5b4de22ead57c534357a5a1a93"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 0.277,
+    "stdout": "con-leche: accepted 16 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: ConLecheNestedRepro.PrincipalizationCert (19 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 0.181,
+    "stdout": "con-ron: accepted 16 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: ConLecheNestedRepro.PrincipalizationCert (19 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 0.09,
+    "stdout": "Checked 35 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 27,
+  "source_sha256": "f03025f854a1bfd8ca74296160bfe201b2b220242d6f995bc68b6e36538c0c34",
+  "olean_sha256": "21c56182475ee6fcd44aa21e5d4ebada5ca497f8f5427d01b4b52a123abc1645",
+  "all_five_passed": true
+}

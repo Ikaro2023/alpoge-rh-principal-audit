@@ -1,0 +1,117 @@
+{
+  "baseline_reachable": 1264848,
+  "cases": {
+    "P": {
+      "vanished": 11,
+      "surviving": 1264837,
+      "blocked_edges": 13,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 1
+    },
+    "F": {
+      "vanished": 2773,
+      "surviving": 1262075,
+      "blocked_edges": 33,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 15
+    },
+    "cm": {
+      "vanished": 907,
+      "surviving": 1263941,
+      "blocked_edges": 1,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 1
+    },
+    "aut": {
+      "vanished": 0,
+      "surviving": 1264848,
+      "blocked_edges": 1,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 0
+    },
+    "hironaka12": {
+      "vanished": 60,
+      "surviving": 1264788,
+      "blocked_edges": 2,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 2
+    },
+    "stickelberger": {
+      "vanished": 220,
+      "surviving": 1264628,
+      "blocked_edges": 0,
+      "blocked_nodes": 1,
+      "surface_vanished_count": 0
+    },
+    "unused33_56": {
+      "vanished": 35,
+      "surviving": 1264813,
+      "blocked_edges": 0,
+      "blocked_nodes": 6,
+      "surface_vanished_count": 0
+    },
+    "P+F": {
+      "vanished": 2784,
+      "surviving": 1262064,
+      "blocked_edges": 46,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 16
+    },
+    "P+F+hironaka12": {
+      "vanished": 2844,
+      "surviving": 1262004,
+      "blocked_edges": 48,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 18
+    },
+    "P+F+cm": {
+      "vanished": 3691,
+      "surviving": 1261157,
+      "blocked_edges": 47,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 17
+    },
+    "P+F+cm+hironaka12": {
+      "vanished": 3751,
+      "surviving": 1261097,
+      "blocked_edges": 49,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 19
+    },
+    "P+F+aut+cm": {
+      "vanished": 3691,
+      "surviving": 1261157,
+      "blocked_edges": 48,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 17
+    },
+    "P+F+aut+cm+hironaka12": {
+      "vanished": 3751,
+      "surviving": 1261097,
+      "blocked_edges": 50,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 19
+    },
+    "P+F+aut+cm+litloc+litaut+fsch_fan_charts": {
+      "vanished": 3722,
+      "surviving": 1261126,
+      "blocked_edges": 63,
+      "blocked_nodes": 0,
+      "surface_vanished_count": 17
+    },
+    "P+F+aut+cm+hironaka12+stickelberger+unused33_56": {
+      "vanished": 4006,
+      "surviving": 1260842,
+      "blocked_edges": 50,
+      "blocked_nodes": 7,
+      "surface_vanished_count": 19
+    },
+    "P+F+aut+cm+litloc+litaut+fsch_fan_charts+hironaka12+stickelberger+unused33_56": {
+      "vanished": 4037,
+      "surviving": 1260811,
+      "blocked_edges": 65,
+      "blocked_nodes": 7,
+      "surface_vanished_count": 19
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "archive_repository": "leanprover-community/riemann-hypothesis",
+  "archive_commit": "79c751e0b0a5ea3bbfc20198c852fa85f28661e6",
+  "scope": "Tier (C) verbatim source-reference record comparing archive HostThickExists/NoRel and witness C=32 against archive-free SphereFreeBehrend.lean (C=12).",
+  "files": {
+    "src/Formalism/FrobeniusOrbits/HostThickExists.lean": {
+      "bytes": 5552,
+      "sha256": "65122bf9714607e93e3188f08d620a62f145e999d8c04e1c810158b6a9a6b707",
+      "NoRel_lines_13_16": [
+        "def NoRel (T : Finset ℕ) (L : ℕ) : Prop :=",
+        "  ∀ s₁ ∈ T, ∀ s₂ ∈ T, ∀ s₃ ∈ T, s₁ ≠ s₂ → s₁ ≠ s₃ → s₂ ≠ s₃ →",
+        "    ∀ i j : ℤ, 0 < |i| → |i| ≤ L → 0 < |j| → |j| ≤ L → i ≠ j →",
+        "      j * ((s₂ : ℤ) - s₁) ≠ i * ((s₃ : ℤ) - s₁)"
+      ],
+      "HostThickExists_lines_30_32": [
+        "def HostThickExists : Prop :=",
+        "  ∃ C : ℝ, 0 < C ∧ ∀ n L : ℕ, 2 ≤ L → ∃ T : Finset ℕ, (∀ s ∈ T, 4 * L * s < n) ∧ NoRel T L ∧",
+        "    (n : ℝ) * Real.exp (-C * Real.sqrt (Real.log n * Real.log L)) / L ≤ T.card"
+      ]
+    },
+    "src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean": {
+      "bytes": 16802,
+      "sha256": "11c1323153c7b6ef41e28f8b384bff07d3de68f080f10fc44371c6d293da7010",
+      "hostThickExists_lines_181_184": [
+        "theorem hostThickExists : HostThickExists := by",
+        "  unfold HostThickExists",
+        "  refine ⟨32, by norm_num, ?_⟩",
+        "  intro n L hL"
+      ],
+      "witness_constant": 32
+    }
+  }
+}

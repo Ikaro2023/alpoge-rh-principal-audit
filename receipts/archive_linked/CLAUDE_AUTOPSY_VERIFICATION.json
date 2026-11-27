@@ -1,0 +1,203 @@
+{
+  "lean_version": "4.33.1",
+  "archive_ol": "D:\\CodexWork\\Alpoge26_1122\\ol",
+  "scope_note": "Elaborated by lean.exe and re-checked by leanchecker.exe (module-level kernel check against trusted unmodified read-only archive .oleans; not independently replayed through con-leche/nanoda).",
+  "all_ok": true,
+  "files_count": 5,
+  "total_theorems_printed": 19,
+  "results": [
+    {
+      "file": "A1Redundancy.lean",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A1Redundancy.lean",
+      "sha256": "7d89dac5de4bdaf9e945b2772a5eaaf9126156f7a54f3d3c4c65c9bc3507e338",
+      "olean_sha256": "79d609033acc4e7fecf328e36a4f8c09e86477dd481339abf5aa52a195822191",
+      "lean_exit": 0,
+      "lean_seconds": 133.916,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 92.017,
+      "theorem_count_printed": 1,
+      "axioms": {
+        "ClaudeAutopsy.deep_slim_use_of_resK": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "bad_axioms": {},
+      "has_sorry": false,
+      "ok": true,
+      "stdout_tail": "PositivityTheory.HtPt.Ah.deep_slim_use : GlobalTheory.CompanionTheory.Hypotheses₂.ResolutionCharZero →\n  GlobalTheory.CompanionTheory.Hypotheses₂.PrincipalisationCharZero →\n    GlobalTheory.CompanionTheory.Hypotheses₂.PoincareLelongInv →\n      PositivityTheory.MbHsUse.HSUse →\n        ReciprocityTheory.ChartRestriction.G.ArakelovGeometry.MoriwakiBigStatement →\n          GlobalTheory.CompanionTheory.Ar.HT.FarguesExact →\n            GlobalTheory.CompanionTheory.Ar.GR.ZarhinStatement →\n              GlobalTheory.CompanionTheory.Ar.Pub.NefRR → GlobalTheory.CompanionTheory.Ar.Plug.DeepStR\nClaudeAutopsy.deep_slim_use_of_resK : GlobalTheory.CompanionTheory.Hypotheses₂.PoincareLelongInv →\n  PositivityTheory.MbHsUse.HSUse →\n    ReciprocityTheory.ChartRestriction.G.ArakelovGeometry.MoriwakiBigStatement →\n      GlobalTheory.CompanionTheory.Ar.HT.FarguesExact →\n        GlobalTheory.CompanionTheory.Ar.GR.ZarhinStatement →\n          GlobalTheory.CompanionTheory.Ar.Pub.NefRR → GlobalTheory.CompanionTheory.Ar.Plug.DeepStR\n'ClaudeAutopsy.deep_slim_use_of_resK' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr_tail": "",
+      "leanchecker_stderr": ""
+    },
+    {
+      "file": "A1RedundancyTop.lean",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A1RedundancyTop.lean",
+      "sha256": "b41ef3308094f5e2072aa9f519b4ed5941b6b45e0bbbe3d270fd2f4736484ea2",
+      "olean_sha256": "fd4f49175363108fe65cc257f893cc67488b882d9be2e962b6e1177713bb2b52",
+      "lean_exit": 0,
+      "lean_seconds": 123.971,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 94.269,
+      "theorem_count_printed": 1,
+      "axioms": {
+        "ClaudeAutopsy.topCovolSlim2_use_without_res": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "bad_axioms": {},
+      "has_sorry": false,
+      "ok": true,
+      "stdout_tail": "'ClaudeAutopsy.topCovolSlim2_use_without_res' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr_tail": "",
+      "leanchecker_stderr": ""
+    },
+    {
+      "file": "A2Obstruction.lean",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A2Obstruction.lean",
+      "sha256": "37559f27af1a1de6ff742c3b8f43b78c6b4bf142c90b61f533fd12b15daadf8a",
+      "olean_sha256": "16f6b2636823de430968acc4fd1cf8bd64a55340e662c33b81a62431170702dd",
+      "lean_exit": 0,
+      "lean_seconds": 14.977,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 65.401,
+      "theorem_count_printed": 11,
+      "axioms": {
+        "ClaudeAutopsy.textWord_card_le_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.primWord_card_le_two_of_down": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.arcWord_card_le_two_of_down": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.not_primWord_down_up_down": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.not_primWord_three_down": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.textWord_iff_textWordK_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.constLiftWordK_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.noRun_of_windowK": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.windowTwo_of_windowK_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.alt_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.one_iff": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "bad_axioms": {},
+      "has_sorry": false,
+      "ok": true,
+      "stdout_tail": "'ClaudeAutopsy.textWord_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.primWord_card_le_two_of_down' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.arcWord_card_le_two_of_down' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.not_primWord_down_up_down' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.not_primWord_three_down' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.textWord_iff_textWordK_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.constLiftWordK_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.noRun_of_windowK' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.windowTwo_of_windowK_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.alt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.one_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr_tail": "",
+      "leanchecker_stderr": ""
+    },
+    {
+      "file": "A2ChainII.lean",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A2ChainII.lean",
+      "sha256": "14af8045ff6ca70766375e77a53f5810105c0d9493d98d1755069c8c857ed99c",
+      "olean_sha256": "ed2f2a8340aeb69e22eb2cb7bc715e2d045dc21cf11a1e78de7db792637004b0",
+      "lean_exit": 0,
+      "lean_seconds": 17.936,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 65.689,
+      "theorem_count_printed": 1,
+      "axioms": {
+        "ClaudeAutopsy.thmBAltRun_three": [
+          "propext",
+          "choice",
+          "Quot.sound"
+        ]
+      },
+      "bad_axioms": {},
+      "has_sorry": false,
+      "ok": true,
+      "stdout_tail": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A2ChainII.lean:58:2: warning: Try this: intro hp T₁ T₂ F b w S η m up size Mi hi hS hw hη hS20 hnt l h lg band r e' halt hrun\n@Formalism.MainNotions.N.FrobeniusPowerSeries.arcBasic : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]\n  {Qp K₀ K : Type} [inst_2 : Field Qp] [inst_3 : Field K₀] [inst_4 : Field K] [inst_5 : Algebra Qp K₀]\n  [inst_6 : Algebra Qp K] [inst_7 : Algebra K₀ K] [inst_8 : IsScalarTower Qp K₀ K] {B BdR : Type} [inst_9 : CommRing B]\n  [inst_10 : CommRing BdR] [inst_11 : Algebra Qp B] [inst_12 : Algebra K₀ B] [inst_13 : IsScalarTower Qp K₀ B]\n  [inst_14 : Algebra Qp BdR] [inst_15 : Algebra K₀ BdR] [inst_16 : Algebra K BdR] [inst_17 : IsScalarTower Qp K BdR]\n  [inst_18 : IsScalarTower K₀ K BdR] [inst_19 : IsScalarTower Qp K₀ BdR] {LL O : Type} [inst_20 : Field LL]\n  [inst_21 : Algebra Qp LL] [inst_22 : TopologicalSpace LL] [inst_23 : CommRing O] [inst_24 : Algebra O LL]\n  {v : AddValuation LL (WithTop ℚ)} {n : ℕ} {PD : Formalism.WeaklyAdmissibleFiltrations.PeriodData G Qp K₀ K B BdR}\n  [inst_25 : NeZero n] [inst_26 : Fintype (K →ₐ[Qp] LL)] (W : Formalism.BasicNotions.LocWach PD LL O v n)\n  {T₁ T₂ : Formalism.BasicNotions.LocLat G Qp LL O} (F : Formalism.WeaklyAdmissibleFiltrations.LatHom T₁.L T₂.L)\n  {b w S η m : ℕ} {up : ZMod n → Bool} {size Mi hi : ZMod n → ℕ},\n  Formalism.MainNotions.N.Ln17.HypB PD W T₁ T₂ F b w S η m up size Mi hi →\n    have A := Formalism.MainNotions.N.Ln17.arcOf b w S η up size;\n    A.OK ∧\n      ∑ c ∈ A.cuts, A.len c = n ∧\n        (Formalism.MainNotions.N.Ln17.Alt b η up size → ∀ c ∈ A.cuts, A.len c ≤ 3) ∧\n          (∀ (R : ℕ), 1 ≤ R → Formalism.MainNotions.N.Ln17.One b η R up size → ∀ c ∈ A.cuts, A.len c ≤ R) ∧\n            ↑(A.σ PD.p) ≤ 3 * Formalism.MainNotions.N.Ln17.Sg PD.p b w S η size\n'ClaudeAutopsy.thmBAltRun_three' depends on axioms: [propext, choice, Quot.sound]\n",
+      "stderr_tail": "",
+      "leanchecker_stderr": ""
+    },
+    {
+      "file": "A3Barrier.lean",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\claude_scripts\\lean_checks\\A3Barrier.lean",
+      "sha256": "fb0365503e8f76ff538a56b0c2cf9dc38f86935e0027aad43bc928ab5f4238db",
+      "olean_sha256": "50d8d172bf2f3a8330d14cdc9e7cefab06f5d90e1759d718dec8a41fe9b5cbcb",
+      "lean_exit": 0,
+      "lean_seconds": 20.187,
+      "leanchecker_exit": 0,
+      "leanchecker_seconds": 65.276,
+      "theorem_count_printed": 5,
+      "axioms": {
+        "ClaudeAutopsy.growth_inequality_forces_m": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.sizeWindows_m": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.rankVal_m_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.rankVal_k_ge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ClaudeAutopsy.rank_unbounded": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "bad_axioms": {},
+      "has_sorry": false,
+      "ok": true,
+      "stdout_tail": "'ClaudeAutopsy.growth_inequality_forces_m' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.sizeWindows_m' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.rankVal_m_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.rankVal_k_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ClaudeAutopsy.rank_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr_tail": "",
+      "leanchecker_stderr": ""
+    }
+  ],
+  "path_redaction": {
+    "original_raw_receipt_sha256": "c30d43f36cbad53b4357bc87fe21c165cff0486290b54d3e81bd6655f7d953b5",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

@@ -1,0 +1,1095 @@
+{
+  "verified_dead_structs": [
+    {
+      "struct": "Formalism.BasicNotions.DV.ShimX",
+      "module": "Formalism.LocalRingCardinality.DataDIV",
+      "num_fields": 51,
+      "truly_dead_count": 7,
+      "src_used_count": 36,
+      "consumer_mods": 7,
+      "mk_callers": [
+        [
+          "GlobalTheory.provisionalShimX",
+          "Development.AbelianVarietyTheory.Proofs.FoundationProofs.ExistsProvisionalShimX",
+          8
+        ],
+        [
+          "Formalism.BasicNotions.DV.ShimX",
+          "Formalism.LocalRingCardinality.DataDIV",
+          1
+        ],
+        [
+          "Formalism.L2.Geo.shimXFl",
+          "Formalism.LocalToGlobal.LatticeGeometry.Inhabited",
+          10
+        ],
+        [
+          "Formalism.L2.Geo.toShimX",
+          "Formalism.LocalToGlobal.LatticeGeometry.ShimuraSheafOfIndefiniteSubspace",
+          11
+        ]
+      ],
+      "truly_dead_fields": [
+        "j_pos",
+        "j_lt",
+        "lev_prime",
+        "chern_homog",
+        "arSelf",
+        "arSelf_sum",
+        "geo_sum"
+      ]
+    },
+    {
+      "struct": "Formalism.BasicNotions.DV.Geo",
+      "module": "Formalism.LocalRingCardinality.DataDIV",
+      "num_fields": 57,
+      "truly_dead_count": 40,
+      "src_used_count": 2,
+      "consumer_mods": 14,
+      "mk_callers": [
+        [
+          "GlobalTheory.PointGeometry.pointGeo",
+          "Development.AbelianVarietyTheory.Proofs.FoundationProofs.PointGlobalSectionsNeBot",
+          32
+        ],
+        [
+          "Formalism.BasicNotions.DV.Geo",
+          "Formalism.LocalRingCardinality.DataDIV",
+          1
+        ],
+        [
+          "Formalism.BasicNotions.Examples₂.geoExample",
+          "Formalism.LocalRingCardinality.SpanPowerMembership.DivXExample",
+          10
+        ],
+        [
+          "Formalism.L2.Geo.geoDegenerate",
+          "Formalism.LocalToGlobal.LatticeGeometry.Inhabited",
+          11
+        ]
+      ],
+      "truly_dead_fields": [
+        "Eff",
+        "eff_zero",
+        "eff_add",
+        "degreeZeroCohomology_finiteDimensional",
+        "mul_mem_riemannRochSpace_add",
+        "riemannRoch_mono",
+        "KY",
+        "properCl",
+        "subCl",
+        "nef",
+        "big",
+        "bpf",
+        "phiBir",
+        "phiNoContr",
+        "hdim",
+        "pts",
+        "FnC",
+        "cx_smul",
+        "Met",
+        "mAdd",
+        "mPow",
+        "fsMet",
+        "pn",
+        "pnK",
+        "mSmooth",
+        "mPsh",
+        "redZero",
+        "agreeOn",
+        "resNorm",
+        "supInf",
+        "supFin",
+        "cutGood",
+        "cutHt",
+        "cutOrd",
+        "resFull",
+        "resDeg",
+        "supInf_ofW",
+        "supInf_twist",
+        "supFin_twist",
+        "regOn"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.FunPr.ThetaLocalInputs",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BernsteinUnitaryProductIrreducible",
+      "num_fields": 53,
+      "truly_dead_count": 33,
+      "src_used_count": 0,
+      "consumer_mods": 486,
+      "mk_callers": [
+        [
+          "GlobalTheory.FunPr.ThetaLocalInputs",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BernsteinUnitaryProductIrreducible",
+          1
+        ],
+        [
+          "_private.PrincipalDirect.0.AlpogePrincipalDirect.published_results_first",
+          "PrincipalDirect",
+          3753
+        ]
+      ],
+      "truly_dead_fields": [
+        "greenSeriesSt",
+        "linnik",
+        "complexMultiplicationJSt",
+        "cuspidalMirabolic",
+        "weylBranching",
+        "bernsteinUnitaryProductIrreducible",
+        "zelevinskyPolynomialRing",
+        "bernsteinZelevinskyFiniteness",
+        "cuspTraceClass",
+        "flathFactorisation",
+        "rallisInnerProductConvergent",
+        "hermitianLocalGlobal",
+        "quadraticClassFieldTheory",
+        "borelCasselman",
+        "radfordShufflePolynomial",
+        "dixmierMalliavinFactorisation",
+        "schurOrthogonalitySquareIntegrable",
+        "heckeLPartialContinuation",
+        "logDerOne",
+        "discreteSeriesLowestKType",
+        "holomorphicDiscreteSeries",
+        "gKGlobalisation",
+        "heckeLEntireAndNonzeroAtOne",
+        "gLHoweDuality",
+        "kudlaSplittingSplitUnitary",
+        "metaplecticRepresentation",
+        "idealInvariantsOneOrbitSt",
+        "hermitianHassePrinciple",
+        "stoneVonNeumann",
+        "formalDegreeCompactDual",
+        "thetaRationalInvariance",
+        "discreteSeriesExists",
+        "discreteSeriesCoverExists"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.NTiedAllAlt",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.RingSpecNormalisedCharacterEqAlt",
+      "num_fields": 31,
+      "truly_dead_count": 19,
+      "src_used_count": 1,
+      "consumer_mods": 3,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.Top.Bl.exists_core_parameters_agree",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.NTiedAllAtWit",
+          2
+        ],
+        [
+          "Formalism.L2.NTiedAllAlt",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.RingSpecNormalisedCharacterEqAlt",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "loc",
+        "data",
+        "chi",
+        "rho",
+        "nct",
+        "eMt_level",
+        "tupLink",
+        "eta_eq",
+        "ringSpec_normalisedCharacter_eq",
+        "del_eq",
+        "psi_eq",
+        "plB_loc",
+        "haveI",
+        "plB_iota",
+        "haveI",
+        "etaT_link",
+        "muC_link",
+        "iCq_embO",
+        "embO_star"
+      ]
+    },
+    {
+      "struct": "Formalism.MainNotions.AdmissibleBoundsFromSource.AdmC",
+      "module": "Formalism.SharpRestriction.CuspSpanNormBounds.AdmissibleBoundsFromSource",
+      "num_fields": 18,
+      "truly_dead_count": 5,
+      "src_used_count": 11,
+      "consumer_mods": 2,
+      "mk_callers": [
+        [
+          "GlobalTheory.IrrCountEv.countClauses_closed",
+          "Development.AbelianVarietyTheory.Proofs.FlagMeasures.CountClausesClosed",
+          10
+        ],
+        [
+          "Formalism.L2.SG.ThmSOwn.caZero",
+          "Formalism.LocalToGlobal.SiegelLatticeTheory.FlagStabilizerTensors.ThmSOwn",
+          1
+        ],
+        [
+          "Formalism.MainNotions.AdmissibleBoundsFromSource.AdmC",
+          "Formalism.SharpRestriction.CuspSpanNormBounds.AdmissibleBoundsFromSource",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "A5",
+        "CA'",
+        "n7",
+        "A7",
+        "C7"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.SeeSaw.Comm.Is",
+      "module": "Development.AbelianVarietyTheory.Definitions.LatticeFrames.ValLastX",
+      "num_fields": 14,
+      "truly_dead_count": 0,
+      "src_used_count": 14,
+      "consumer_mods": 237,
+      "mk_callers": [
+        [
+          "GlobalTheory.SeeSaw.Comm.Is",
+          "Development.AbelianVarietyTheory.Definitions.LatticeFrames.ValLastX",
+          1
+        ],
+        [
+          "GlobalTheory.Fam.commOf_is_of_geoMeas_of_coords_is",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.CommOfIs",
+          4
+        ],
+        [
+          "GlobalTheory.Fam.IsFam.main_alt_alt",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.Imports",
+          27
+        ]
+      ],
+      "truly_dead_fields": []
+    },
+    {
+      "struct": "Formalism.L2.Col.Primes.Ok",
+      "module": "Formalism.LocalToGlobal.Columns.AbelianHostFieldConditions",
+      "num_fields": 14,
+      "truly_dead_count": 3,
+      "src_used_count": 11,
+      "consumer_mods": 328,
+      "mk_callers": [
+        [
+          "GlobalTheory.BasePrimes.primes_ok",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ProdAbsNormDivsDvd",
+          15
+        ],
+        [
+          "Formalism.L2.Col.Primes.Ok",
+          "Formalism.LocalToGlobal.Columns.AbelianHostFieldConditions",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "realF",
+        "emb_all",
+        "normalK"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.BernsteinUnitaryProductIrreducible",
+      "num_fields": 60,
+      "truly_dead_count": 13,
+      "src_used_count": 0,
+      "consumer_mods": 6,
+      "mk_callers": [
+        [
+          "GlobalTheory.Fc.S0.UnitaryGroupThirdPlaceHypotheses",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.BernsteinUnitaryProductIrreducible",
+          1
+        ],
+        [
+          "_private.PrincipalDirect.0.AlpogePrincipalDirect.published_results_eigen",
+          "PrincipalDirect",
+          4225
+        ]
+      ],
+      "truly_dead_fields": [
+        "bernsteinUnitaryProductIrreducible",
+        "unlinkedProductIrreducible",
+        "depthZeroJacquetInjective",
+        "jacquetShalika",
+        "automorphicFormsFiniteGL",
+        "localGlobalAboveL",
+        "regularAlgebraicPurity",
+        "heckeLAdicParameterAbove",
+        "deRhamPotSemistable",
+        "rayCharacterArtin",
+        "genericUnitaryDualGL",
+        "standardCosocleGL",
+        "cheb"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.DIV.DivisionKernelData",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.DIVRecBridgeSel",
+      "num_fields": 24,
+      "truly_dead_count": 13,
+      "src_used_count": 0,
+      "consumer_mods": 3,
+      "mk_callers": [
+        [
+          "Formalism.L2.DIV.DivisionKernelData",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.DIVRecBridgeSel",
+          1
+        ],
+        [
+          "Formalism.L2.DIV.SquareIntegrableColumns.toK",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.DIVRecBridgeSel",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "kerTie",
+        "lvTie",
+        "sgTie",
+        "v0",
+        "TU",
+        "xiVal",
+        "trIv",
+        "famEq",
+        "gEq",
+        "plEq",
+        "i0Eq",
+        "tEq",
+        "muTie"
+      ]
+    },
+    {
+      "struct": "period_ring_base.Base",
+      "module": "Development.WeilBound.RepresentationTheoryGL.PeriodRingBases.PeriodRingUnits.DieudonneManinBasisModification",
+      "num_fields": 18,
+      "truly_dead_count": 12,
+      "src_used_count": 0,
+      "consumer_mods": 2,
+      "mk_callers": [
+        [
+          "period_ring_base.base",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.TiltedDrinfeld.Base",
+          343
+        ],
+        [
+          "period_ring_base.Base",
+          "Development.WeilBound.RepresentationTheoryGL.PeriodRingBases.PeriodRingUnits.DieudonneManinBasisModification",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "dom",
+        "frobenius_period",
+        "u_Bst",
+        "t_plus",
+        "val",
+        "orbit",
+        "fs_ker",
+        "fs_surj",
+        "ainf_plus",
+        "ainf_eig",
+        "fixed",
+        "no_kummer"
+      ]
+    },
+    {
+      "struct": "Formalism.MainNotions.S.TermTie",
+      "module": "Formalism.SharpRestriction.CuspSpanNormBounds.FlagEEqHyperbolic",
+      "num_fields": 30,
+      "truly_dead_count": 5,
+      "src_used_count": 7,
+      "consumer_mods": 45,
+      "mk_callers": [
+        [
+          "Formalism.L2.SG.TermTieOf.termTieOf",
+          "Formalism.LocalToGlobal.SiegelLatticeTheory.FlagStabilizerTensors.TermTieOf",
+          113
+        ],
+        [
+          "Formalism.MainNotions.S.TermTie",
+          "Formalism.SharpRestriction.CuspSpanNormBounds.FlagEEqHyperbolic",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "conv'",
+        "rel_iff",
+        "FeqF_iff",
+        "id_G",
+        "Hpi_dim"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.LvT.PtModel",
+      "module": "Development.AbelianVarietyTheory.Definitions.GlobalTwisting.FormsStable",
+      "num_fields": 31,
+      "truly_dead_count": 12,
+      "src_used_count": 0,
+      "consumer_mods": 31,
+      "mk_callers": [
+        [
+          "GlobalTheory.LvT.PtModel",
+          "Development.AbelianVarietyTheory.Definitions.GlobalTwisting.FormsStable",
+          1
+        ],
+        [
+          "GlobalTheory.LvT.Built.RealM.model",
+          "Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsLevelPrimePointModelRealisation",
+          61
+        ]
+      ],
+      "truly_dead_fields": [
+        "H",
+        "H_act",
+        "H_pos",
+        "H_symm",
+        "ipV_eq",
+        "piK",
+        "piK_add",
+        "piK_smul",
+        "piK_surj",
+        "piK_te",
+        "dn_eq",
+        "dil_eq"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis",
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+      "num_fields": 11,
+      "truly_dead_count": 11,
+      "src_used_count": 0,
+      "consumer_mods": 1,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+          1
+        ],
+        [
+          "UpperTheory.One.Join.cm_abelian_inputs_from_literature",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          907
+        ]
+      ],
+      "truly_dead_fields": [
+        "gm",
+        "dr",
+        "dual",
+        "per",
+        "gmp",
+        "st",
+        "cm",
+        "hj",
+        "dri",
+        "pz",
+        "fe"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.TwV.Joint",
+      "module": "Development.AbelianVarietyTheory.Definitions.GaloisGeometry.JointCmpEmbeddingY",
+      "num_fields": 11,
+      "truly_dead_count": 0,
+      "src_used_count": 11,
+      "consumer_mods": 208,
+      "mk_callers": [
+        [
+          "GlobalTheory.TwV.Joint",
+          "Development.AbelianVarietyTheory.Definitions.GaloisGeometry.JointCmpEmbeddingY",
+          1
+        ],
+        [
+          "GlobalTheory.TwV.jointsAt_of_jIn",
+          "Development.AbelianVarietyTheory.Proofs.SatakeParameters.JointsAtSplitUnramifiedPlacesOfChainCharts",
+          453
+        ]
+      ],
+      "truly_dead_fields": []
+    },
+    {
+      "struct": "GlobalTheory.NB.Fr",
+      "module": "Development.AbelianVarietyTheory.Definitions.NonGaloisDescent.MapCSmulMulVec",
+      "num_fields": 23,
+      "truly_dead_count": 10,
+      "src_used_count": 1,
+      "consumer_mods": 9,
+      "mk_callers": [
+        [
+          "GlobalTheory.NB.Fr",
+          "Development.AbelianVarietyTheory.Definitions.NonGaloisDescent.MapCSmulMulVec",
+          1
+        ],
+        [
+          "GlobalTheory.CycFr.exists_frame",
+          "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.AssociatedRootSubOnePow",
+          79
+        ]
+      ],
+      "truly_dead_fields": [
+        "odd",
+        "l_nonunit",
+        "root",
+        "comm",
+        "lev",
+        "lev_X",
+        "lvl_red",
+        "lvl_triv",
+        "lvl_inv",
+        "coeffRing"
+      ]
+    },
+    {
+      "struct": "ReciprocityTheory.ChartRestriction.G.T0.Data",
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.HeightTheory.TheoremA",
+      "num_fields": 45,
+      "truly_dead_count": 7,
+      "src_used_count": 4,
+      "consumer_mods": 135,
+      "mk_callers": [
+        [
+          "GlobalTheory.Reg.kap_divFin_stLoc_dataOf",
+          "Development.AbelianVarietyTheory.Proofs.GenericRegularity.KapDivFinStLocDataOf",
+          77
+        ],
+        [
+          "Formalism.L2.Pj.dataOf",
+          "Formalism.LocalToGlobal.ProjectiveLattices.CompHt",
+          1
+        ],
+        [
+          "Formalism.L2.Pj.supN_dataOf_nonneg",
+          "Formalism.LocalToGlobal.ProjectiveLattices.SupNDataOfNonneg",
+          1
+        ],
+        [
+          "ReciprocityTheory.ChartRestriction.G.T0.Data",
+          "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.HeightTheory.TheoremA",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "Th0",
+        "Thk",
+        "th0",
+        "nk",
+        "thk",
+        "ip",
+        "f"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.DIV.DefFam.Ok",
+      "module": "Formalism.LocalToGlobal.Divisibility.RowLat",
+      "num_fields": 11,
+      "truly_dead_count": 1,
+      "src_used_count": 10,
+      "consumer_mods": 125,
+      "mk_callers": [
+        [
+          "Formalism.L2.DIV.colFam_ok",
+          "Formalism.LocalToGlobal.Divisibility.DivisionHeightBoundColumns",
+          36
+        ],
+        [
+          "Formalism.L2.DIV.DefFam.Ok",
+          "Formalism.LocalToGlobal.Divisibility.RowLat",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "blocks"
+      ]
+    },
+    {
+      "struct": "UpperTheory.V.Pr.GlobData.Ok",
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.FlipTwoThree",
+      "num_fields": 10,
+      "truly_dead_count": 9,
+      "src_used_count": 1,
+      "consumer_mods": 3,
+      "mk_callers": [
+        [
+          "UpperTheory.V.Pr.components_good_rank_two",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.ComponentsGoodRankTwo",
+          33
+        ],
+        [
+          "UpperTheory.V.Pr.GlobData.Ok",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.FlipTwoThree",
+          1
+        ],
+        [
+          "_private.Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.PropagationTheoremGL3.0.UpperTheory.V.Pr.gd_ok",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.PropagationTheoremGL3",
+          373
+        ]
+      ],
+      "truly_dead_fields": [
+        "good_up",
+        "ti_down",
+        "nice_type",
+        "nice_good",
+        "nice_thick",
+        "comp",
+        "chain",
+        "p1",
+        "p23"
+      ]
+    },
+    {
+      "struct": "Formalism.MainNotions.BridgeLemma.CData",
+      "module": "Formalism.SharpRestriction.CuspSpanNormBounds.BruhatCellsKronecker.SphericalFunctionIntegrableOfLocal",
+      "num_fields": 13,
+      "truly_dead_count": 9,
+      "src_used_count": 1,
+      "consumer_mods": 5,
+      "mk_callers": [
+        [
+          "CompanionTheory.D.gk.RF.rowsFinDim_of",
+          "CompanionTheory.HarishChandraModules.KFiniteAnalyticVectors.FundamentalDomainCusps.RowsFinDimOf",
+          50
+        ],
+        [
+          "Formalism.MainNotions.BridgeLemma.CData",
+          "Formalism.SharpRestriction.CuspSpanNormBounds.BruhatCellsKronecker.SphericalFunctionIntegrableOfLocal",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "b",
+        "lam",
+        "g",
+        "H",
+        "w",
+        "Hs",
+        "tens",
+        "Re",
+        "h"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.Herm.TwChTied",
+      "module": "Formalism.LocalToGlobal.HermitianColumns.TiedQC",
+      "num_fields": 21,
+      "truly_dead_count": 6,
+      "src_used_count": 4,
+      "consumer_mods": 20,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.Col2.TC.twT",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.TrueColumnChoiceTwistedChainsFormsClasses",
+          19
+        ],
+        [
+          "Formalism.L2.Herm.TwChTied",
+          "Formalism.LocalToGlobal.HermitianColumns.TiedQC",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "eStab0",
+        "twisted_character_eq",
+        "Ch_m",
+        "levJ_le",
+        "levJ_stab",
+        "DGam_one"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.HostDatumWithTies",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HostDatumS",
+      "num_fields": 11,
+      "truly_dead_count": 8,
+      "src_used_count": 2,
+      "consumer_mods": 7,
+      "mk_callers": [
+        [
+          "GlobalTheory.HostDatumExists.exists_hostDatum_alt",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.ExistsHostDatum",
+          14
+        ],
+        [
+          "Formalism.L2.HostDatumWithTies",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HostDatumS",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "clsK",
+        "clsK_Tu",
+        "clsK_Qw",
+        "LLgal",
+        "HE",
+        "HE_fd",
+        "HE_hilb",
+        "HE_le"
+      ]
+    },
+    {
+      "struct": "Formalism.L2.TiedDataSAlt",
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.LinkedFamiliesFixedValues",
+      "num_fields": 24,
+      "truly_dead_count": 5,
+      "src_used_count": 4,
+      "consumer_mods": 15,
+      "mk_callers": [
+        [
+          "Formalism.L2.TiedDataSAlt",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.LinkedFamiliesFixedValues",
+          1
+        ],
+        [
+          "GlobalTheory.Mem.Top.Bl.tiedDataS_assemble_alt",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TiedDataSAssemble",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "level",
+        "extra",
+        "emt",
+        "herm_eq",
+        "forms_eq"
+      ]
+    },
+    {
+      "struct": "UpperTheory.Gal.Int.Geo.Pl.Frame",
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.PrimeLevelLocalization.PrimeProj",
+      "num_fields": 27,
+      "truly_dead_count": 6,
+      "src_used_count": 2,
+      "consumer_mods": 41,
+      "mk_callers": [
+        [
+          "UpperTheory.Gal.Int.Geo.Pl.frameEx_holds",
+          "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.PrimeLevelLocalization.PFrameEx",
+          186
+        ],
+        [
+          "UpperTheory.Gal.Int.Geo.Pl.Frame",
+          "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.PrimeLevelLocalization.PrimeProj",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "vec_in",
+        "x",
+        "t",
+        "hx",
+        "emb1",
+        "emb2"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.HeightCounting.Up.CopyN",
+      "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaPsi",
+      "num_fields": 14,
+      "truly_dead_count": 0,
+      "src_used_count": 8,
+      "consumer_mods": 11,
+      "mk_callers": [
+        [
+          "GlobalTheory.HeightCounting.Up.CopyEx.exists_copyN",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EnlargedBaseLb2Transport",
+          80
+        ],
+        [
+          "GlobalTheory.HeightCounting.Up.CopyN",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaPsi",
+          1
+        ]
+      ],
+      "truly_dead_fields": []
+    },
+    {
+      "struct": "GlobalTheory.BigTop.PtAt",
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.TupleReadBaseTupleEqFamily",
+      "num_fields": 49,
+      "truly_dead_count": 0,
+      "src_used_count": 8,
+      "consumer_mods": 296,
+      "mk_callers": [
+        [
+          "GlobalTheory.BigTop.PtAt",
+          "Development.AbelianVarietyTheory.Definitions.Divisors.TupleReadBaseTupleEqFamily",
+          1
+        ],
+        [
+          "GlobalTheory.Fc.Ind.pointOfRealisation",
+          "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.PtOf",
+          49
+        ]
+      ],
+      "truly_dead_fields": []
+    },
+    {
+      "struct": "Formalism.L2.SG.Pf.Carrier.Parts",
+      "module": "Formalism.LocalToGlobal.SiegelLatticeTheory.FlagStabilizerTensors.RootLatticeThresholds.CarrierParts",
+      "num_fields": 18,
+      "truly_dead_count": 1,
+      "src_used_count": 7,
+      "consumer_mods": 17,
+      "mk_callers": [
+        [
+          "Formalism.L2.SG.Pf.Carrier.CarrierOf",
+          "Formalism.LocalToGlobal.SiegelLatticeTheory.FlagStabilizerTensors.RootLatticeThresholds.CarrierOf",
+          10
+        ],
+        [
+          "Formalism.L2.SG.Pf.Carrier.Parts",
+          "Formalism.LocalToGlobal.SiegelLatticeTheory.FlagStabilizerTensors.RootLatticeThresholds.CarrierParts",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "Ll'"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Models.Top",
+      "module": "Development.AbelianVarietyTheory.Definitions.ModuliSpaces.AuxiliaryInertOddPrime",
+      "num_fields": 33,
+      "truly_dead_count": 5,
+      "src_used_count": 2,
+      "consumer_mods": 30,
+      "mk_callers": [
+        [
+          "GlobalTheory.Models.Top",
+          "Development.AbelianVarietyTheory.Definitions.ModuliSpaces.AuxiliaryInertOddPrime",
+          1
+        ],
+        [
+          "GlobalTheory.TopOfFamily.exists_top",
+          "Development.AbelianVarietyTheory.Proofs.ModuliProofs.ExistsFullLevelModelOfFamilyBirationalModel",
+          262
+        ],
+        [
+          "GlobalTheory.Models.RankZero.nonempty_top",
+          "Development.AbelianVarietyTheory.Proofs.ModuliProofs.IsQProjOverOfIsIso",
+          36
+        ]
+      ],
+      "truly_dead_fields": [
+        "ga",
+        "MM_red",
+        "MM_flat",
+        "u_surj",
+        "u_gen"
+      ]
+    },
+    {
+      "struct": "ReciprocityTheory.ChartRestriction.G.Geo.Tor.ValPt",
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.FlagBasis",
+      "num_fields": 14,
+      "truly_dead_count": 6,
+      "src_used_count": 1,
+      "consumer_mods": 4,
+      "mk_callers": [
+        [
+          "GlobalTheory.ArcOfPoint.exists_arcIn_of_bad_reduction",
+          "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.ExistsArcDataOfBadReductionFiniteExtension",
+          69
+        ],
+        [
+          "ReciprocityTheory.ChartRestriction.G.Geo.Tor.ValPt",
+          "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.FlagBasis",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "oV",
+        "fK",
+        "compat",
+        "y_over",
+        "yt_over",
+        "pull"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Mem.Col2.AtIn.Ok",
+      "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+      "num_fields": 7,
+      "truly_dead_count": 5,
+      "src_used_count": 2,
+      "consumer_mods": 16,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.Col2.AtIn.Ok",
+          "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+          1
+        ],
+        [
+          "GlobalTheory.Mem.Col2.LevelLaw.atIn_ok",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.LevelPrimeDataOkOfTrueColumnChoices",
+          30
+        ]
+      ],
+      "truly_dead_fields": [
+        "fin_stab",
+        "unit",
+        "root",
+        "lsh_lat",
+        "stab_inj"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Mem.Col2.PerIn.Ok",
+      "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+      "num_fields": 7,
+      "truly_dead_count": 3,
+      "src_used_count": 4,
+      "consumer_mods": 16,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.Col2.PerIn.Ok",
+          "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+          1
+        ],
+        [
+          "GlobalTheory.Mem.Col2.PerLaw.perIn_ok",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.TrueColumnsPeriodMapDatumOkAndOverLevelPrime",
+          30
+        ]
+      ],
+      "truly_dead_fields": [
+        "fin_orb",
+        "lsh_smul",
+        "stab_inj"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Mem.LiteralAutomorphy.LitLocAlt",
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+      "num_fields": 18,
+      "truly_dead_count": 6,
+      "src_used_count": 1,
+      "consumer_mods": 8,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.LiteralAutomorphy.LitLocAlt",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+          1
+        ],
+        [
+          "UpperTheory.One.Join.local_inputs_from_literature",
+          "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          24
+        ]
+      ],
+      "truly_dead_fields": [
+        "temp",
+        "seg",
+        "conv",
+        "dzi",
+        "brauer",
+        "green"
+      ]
+    },
+    {
+      "struct": "Formalism.D5.CycHost",
+      "module": "Formalism.ThickAverageLoss.PartnersToFactorsAt",
+      "num_fields": 9,
+      "truly_dead_count": 7,
+      "src_used_count": 0,
+      "consumer_mods": 1,
+      "mk_callers": [
+        [
+          "Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.host",
+          "Formalism.SizeWindowBrackets.ChainSlopeWindows.LipschitzWeightAndMinimum",
+          5
+        ],
+        [
+          "Formalism.D5.CycHost",
+          "Formalism.ThickAverageLoss.PartnersToFactorsAt",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "cv_zero",
+        "chC",
+        "psC",
+        "chpsC",
+        "chC_apply",
+        "psC_apply",
+        "chpsC_apply"
+      ]
+    },
+    {
+      "struct": "Formalism.HermitianLattices.TraceIntegrality.Numbers",
+      "module": "Formalism.GL3MeanSquares.ConcavityEquidistribution",
+      "num_fields": 18,
+      "truly_dead_count": 1,
+      "src_used_count": 6,
+      "consumer_mods": 2,
+      "mk_callers": [
+        [
+          "Formalism.HermitianLattices.TraceIntegrality.Numbers",
+          "Formalism.GL3MeanSquares.ConcavityEquidistribution",
+          1
+        ],
+        [
+          "Formalism.MainNotions.flipTwoThree.numbers_of_nums",
+          "Formalism.SharpRestriction.GlobalSchurBounds.IntegrableOfContinuousCircleMeasure",
+          3
+        ]
+      ],
+      "truly_dead_fields": [
+        "sq"
+      ]
+    },
+    {
+      "struct": "GlobalTheory.Mem.Col2.TDat.Ok",
+      "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+      "num_fields": 7,
+      "truly_dead_count": 3,
+      "src_used_count": 4,
+      "consumer_mods": 18,
+      "mk_callers": [
+        [
+          "GlobalTheory.Mem.Col2.tdatY_ok",
+          "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.ExtUHInjective",
+          2
+        ],
+        [
+          "GlobalTheory.Mem.Col2.TDat.Ok",
+          "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PredMemGamRanks",
+          1
+        ],
+        [
+          "GlobalTheory.Mem.Col2.LevelLaw.ok_reRep",
+          "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.LevelPrimeDataOkOfTrueColumnChoices",
+          1
+        ]
+      ],
+      "truly_dead_fields": [
+        "fin_stab",
+        "lsh_smul",
+        "lsh_lat"
+      ]
+    },
+    {
+      "struct": "GroundTheory.Heights₂.Heights.LowerBoundFree.PlueckerData",
+      "module": "GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.FrameDefinitions.HasCoverByOne",
+      "num_fields": 11,
+      "truly_dead_count": 4,
+      "src_used_count": 3,
+      "consumer_mods": 14,
+      "mk_callers": [
+        [
+          "GroundTheory.Heights₂.Heights.LowerBoundFree.PlueckerData",
+          "GroundTheory.HeightsAndTheta.Heights.HodgeLowerBound.FrameDefinitions.HasCoverByOne",
+          2
+        ]
+      ],
+      "truly_dead_fields": [
+        "M_ge",
+        "global",
+        "wdeg",
+        "detW"
+      ]
+    }
+  ]
+}

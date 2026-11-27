@@ -1,0 +1,57 @@
+{
+  "module": "SphereFreeBehrend",
+  "targets": [
+    "AlpogeSphereFreeBehrend.balanced_base_unique",
+    "AlpogeSphereFreeBehrend.digitMap_injective",
+    "AlpogeSphereFreeBehrend.digitFamily_card",
+    "AlpogeSphereFreeBehrend.digitFamily_noRel",
+    "AlpogeSphereFreeBehrend.digitFamily_threeAPFree",
+    "AlpogeSphereFreeBehrend.digitFamily_max_lt",
+    "AlpogeSphereFreeBehrend.digitFamily_range_bound",
+    "AlpogeSphereFreeBehrend.digitFamily_erase_zero",
+    "AlpogeSphereFreeBehrend.sphereFree_hostThickExists_const_twelve",
+    "AlpogeSphereFreeBehrend.sphereFree_hostThickExists"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 186.944,
+    "stdout": "'AlpogeSphereFreeBehrend.balanced_base_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_noRel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_threeAPFree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_max_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.digitFamily_erase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSphereFreeBehrend.sphereFree_hostThickExists_const_twelve' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeSphereFreeBehrend.sphereFree_hostThickExists' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 28.97,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 13.444,
+    "stdout": "<written to SphereFreeBehrend.export>",
+    "stderr": "",
+    "bytes": 77816724,
+    "sha256": "bbeaac85be7bc71a92702e60b4ec662dc1d7ad4e0156871ee880bb1d5ba66848"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 2.405,
+    "stdout": "con-leche: accepted 16598 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 3.812,
+    "stdout": "con-ron: accepted 16598 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 4.106,
+    "stdout": "Checked 17780 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 645,
+  "source_sha256": "4389eb45f936aaca8c5211a544093e6f416f2b2a9b1678f0fd2fe66b301fd396",
+  "olean_sha256": "38ed04f7d957aded10263a771c5b8fe7bf60710ee36574c09fc1f6bf0149408c",
+  "all_five_passed": true
+}

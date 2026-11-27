@@ -1,0 +1,1105 @@
+{
+ "n_refs": 152,
+ "n_bad": 0,
+ "files": {
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean": {
+   "sha256": "b42b0eb3f0c2e431f5432d3716cbb7b11457aadf2bd555f36bc821b7dc5b5f09",
+   "bytes": 19284,
+   "lines": 202
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean": {
+   "sha256": "08f2ed5adaee1affc999107e435fa423edb7ad22d34a89015a0a0a5ed1d3310f",
+   "bytes": 5248,
+   "lines": 95
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean": {
+   "sha256": "c6845f25a0bc0c0a7d866d9f95ee89c63911a9286251e43091bec86f17224c44",
+   "bytes": 14933,
+   "lines": 250
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcBasic.lean": {
+   "sha256": "375e311be8cbca1b728c74b80d55f4f8706c1c017fcb40b947d8cfb3c7544a92",
+   "bytes": 1696,
+   "lines": 29
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean": {
+   "sha256": "b09d82f04199a1ba2ca8871058eb0e5d54bc023f8580d8f78fb1cf1fa1409eb5",
+   "bytes": 36279,
+   "lines": 656
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean": {
+   "sha256": "1b5452e32c3730813ab417e90f3c9023fe662f470c1e3911012d67303b9c9fa5",
+   "bytes": 33226,
+   "lines": 536
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean": {
+   "sha256": "d6837fbed844b82d48de293b0d8c417ac90475bea188eb1b1415785ff4792276",
+   "bytes": 6901,
+   "lines": 83
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean": {
+   "sha256": "0a9c528c21aaf5db41696b3c2b1f73a1b517e2fe84503236ad6c14dc87df2c77",
+   "bytes": 37505,
+   "lines": 663
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSingleTypeBound.lean": {
+   "sha256": "be96353f2873833fbb50beadbe2a1a301450d1cb77f0df0b0d37950246c5b6af",
+   "bytes": 9128,
+   "lines": 149
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseB.lean": {
+   "sha256": "71e95d023da556cb3666ec14e885aa6d8bafb6131e6210e9c1bc7cb32e9cc253",
+   "bytes": 26736,
+   "lines": 477
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseC.lean": {
+   "sha256": "e6b9fb4732b0c909c6150c4adc5cd35a7daaa22246ff3e9e1933562f819b242b",
+   "bytes": 12340,
+   "lines": 180
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsLiftsAtArcOfOfUpEqFalse.lean": {
+   "sha256": "99e95b1a9d004238bdd01ce3e2c0cd14c052cc0d05793e547037b314fabc254f",
+   "bytes": 4184,
+   "lines": 49
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthTwoCaseDown.lean": {
+   "sha256": "7c04885a1566126398df0724f2d7efbd77b29c532712edbbf38d70bbd97608b2",
+   "bytes": 11011,
+   "lines": 159
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseC.lean": {
+   "sha256": "97f2acba5a6b7debcd13bfe4d4297748d435bb689e01396bd1f0a3b0234f423b",
+   "bytes": 27448,
+   "lines": 397
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseD.lean": {
+   "sha256": "1bb5af1e798fb86a53893747ed2a58d80925d786e1fc5efe39637039a8bdc219",
+   "bytes": 9749,
+   "lines": 112
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsHorizontalLiftOfLenThreeOfUp.lean": {
+   "sha256": "f418148303b2ff4b7c505b972f694c1dd3fa8e4061997c5f7d90cfa31a58701d",
+   "bytes": 34759,
+   "lines": 585
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeLiftsAtArcOf.lean": {
+   "sha256": "7c1caed9cd8553e270f5433850dafcd31b295a4cc8e54be79d3394b46fa40e66",
+   "bytes": 18689,
+   "lines": 271
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeAndLiftsAtArc.lean": {
+   "sha256": "120226bed381d745b2187ffd065aa38a0c171b0a27e51d835ef8d6c2a9a160a4",
+   "bytes": 4165,
+   "lines": 47
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftsAtThinLetterTypeBis.lean": {
+   "sha256": "3cafc7327dfb2b5f0adb9e0bd902a3e53db464304c67507b41ecf1995a910a60",
+   "bytes": 12371,
+   "lines": 199
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourDenominator.lean": {
+   "sha256": "a9dfb79089c4bb1141ebd46e917d8131fd80ef6a8ab0e33cba6adb491cc04b2d",
+   "bytes": 9478,
+   "lines": 155
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourCostBound.lean": {
+   "sha256": "9ea9b7607c12d3ab3fa9e91746507a4fc50356117bad4d4c74e0d0725169b62e",
+   "bytes": 6259,
+   "lines": 128
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthBoundTheorem.lean": {
+   "sha256": "539637ab8d21e1d025ae3c2b8f7a67cea9dd20507c9997a6cfadfa7b59a1d01c",
+   "bytes": 16700,
+   "lines": 266
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean": {
+   "sha256": "687a16a1b127f00f0849ce2389a0a05b9e6bdcc5bb5a82ee5f185e276554fe94",
+   "bytes": 28521,
+   "lines": 431
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean": {
+   "sha256": "a9d3a9b4ab8c07ac481952778025448e402f0dec3e23a704e225e65bcf0bd03a",
+   "bytes": 18162,
+   "lines": 308
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLenLeOneOfNoThick.lean": {
+   "sha256": "d4fca2cce77b2d6614b04cd742e4fc8d89d4d71e5349cd6c68b99e5c269ee46b",
+   "bytes": 1362,
+   "lines": 28
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSetupTheorem.lean": {
+   "sha256": "23cbcde56e94fc3ca833255a1dbf2e2738b309ae648885e51ef769767c93b4d4",
+   "bytes": 2792,
+   "lines": 40
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean": {
+   "sha256": "761c8d1d3084ec6e0ba88ce6b4247ff8dd7d3bb021002471c68782c956a68bd6",
+   "bytes": 14373,
+   "lines": 234
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean": {
+   "sha256": "b45f3d3adfc3864801b168668f66ee94c5c6404da381fe289842a9c4bbf66c1b",
+   "bytes": 10067,
+   "lines": 192
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/ArcIffLocalOfAdmissible.lean": {
+   "sha256": "d86a9a74ade85704ca2c918001fbf83bed9df6a7fea622ceb85f6e4e24347252",
+   "bytes": 19996,
+   "lines": 355
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean": {
+   "sha256": "5d33fb3fafd0befba516c26f25fa8e5abac0f59bf17b4225ec009a8631bc4ffc",
+   "bytes": 20561,
+   "lines": 380
+  },
+  "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ConstantLeRpowOfThreeLe.lean": {
+   "sha256": "0ec8f89a9ab43b6845b1b91ff7178e71eaaa400cc2d6fa25a4b6c6a84e98aec4",
+   "bytes": 21408,
+   "lines": 435
+  },
+  "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean": {
+   "sha256": "7c204af930cd366f0057cf138722295cc62afd471615e98d4ec0766f721ec7c0",
+   "bytes": 8409,
+   "lines": 153
+  },
+  "Formalism/DistinguishedUnitIdeals/WordConsts.lean": {
+   "sha256": "8e91242e168af2bdd48a8cb88990a9b6940f257d8658eb44db42f42a0a518130",
+   "bytes": 6787,
+   "lines": 106
+  },
+  "Formalism/DistinguishedUnitIdeals/Statement.lean": {
+   "sha256": "5c1058d32febe89f0c1f0d3f5ccb0473e268de75db923f93807e28b23175f54a",
+   "bytes": 10506,
+   "lines": 177
+  },
+  "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean": {
+   "sha256": "0a26d856a3b21c750de83ab50fcc467f5a501d391524cfad8b2d2aba3915f20e",
+   "bytes": 13669,
+   "lines": 242
+  },
+  "Formalism/DistinguishedUnitIdeals/FinalArcProps.lean": {
+   "sha256": "5cee7fb8aa2c9dafd51cd020607381a86fae29e7e2ebcb91246d3448bae5c890",
+   "bytes": 10471,
+   "lines": 247
+  },
+  "Formalism/DistinguishedUnitIdeals/FrobeniusCoboundedArc.lean": {
+   "sha256": "8a31a6799fa71c1461f4b4b386a36fe9f9c274a6dcc78be3b0a164c4923bbe31",
+   "bytes": 9476,
+   "lines": 249
+  }
+ },
+ "refs": [
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 34,
+   "needle": "theorem arc_length_one_two_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 71,
+   "needle": "theorem exists_liftsAt_of_arc_len_three_of_up",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 100,
+   "needle": "theorem arc_length_three_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 133,
+   "needle": "theorem arc_proposition_alternative",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 155,
+   "needle": "40 * Formalism.MainNotions.N.Ln17.Sg",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 157,
+   "needle": "arcBasic W F hB",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 176,
+   "needle": "hlen3 halt c hc",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 177,
+   "needle": "rcases (show",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 178,
+   "needle": "arc_single_type_bound",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 188,
+   "needle": "arc_length_one_two_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 196,
+   "needle": "arc_length_three_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+   "line": 199,
+   "needle": "exists_liftsAt_of_arc_len_three_of_up",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 22,
+   "needle": "def HypB",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 28,
+   "needle": "def Alt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 32,
+   "needle": "def One",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 35,
+   "needle": "def Sg",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 39,
+   "needle": "def bandI",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 42,
+   "needle": "def arcOf",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 53,
+   "needle": "def kapC",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/AdmBoundsBOfAdm.lean",
+   "line": 56,
+   "needle": "def ExpIn",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 33,
+   "needle": "def ColLeR",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 37,
+   "needle": "def Thick",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 39,
+   "needle": "def HidaSetting",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 63,
+   "needle": "def eLift",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 68,
+   "needle": "def hB",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 71,
+   "needle": "def Band",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 75,
+   "needle": "def ThmB",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 97,
+   "needle": "def Clusters",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/CrystallineMapLemmas.lean",
+   "line": 103,
+   "needle": "def CorA",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcBasic.lean",
+   "line": 19,
+   "needle": "theorem arcBasic",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 238,
+   "needle": "def lenT",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 240,
+   "needle": "theorem lenT_spec",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 257,
+   "needle": "theorem sum_lenT",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 327,
+   "needle": "theorem lenT_le_three",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 344,
+   "needle": "theorem lenT_le_R",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 444,
+   "needle": "theorem arcBasic_core",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+   "line": 531,
+   "needle": "theorem arcSetup_of",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 109,
+   "needle": "structure ArcP",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 119,
+   "needle": "def ArcP.OK",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 129,
+   "needle": "def ArcP.M",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 131,
+   "needle": "def ArcP.σ",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 137,
+   "needle": "def ArcP.JS",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 157,
+   "needle": "def Win",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 258,
+   "needle": "def RelayCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 283,
+   "needle": "def ArcCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 311,
+   "needle": "def ArcLCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 326,
+   "needle": "def PoleOK",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 333,
+   "needle": "def SplitCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 352,
+   "needle": "def KillerLevCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 366,
+   "needle": "def prodTy",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 378,
+   "needle": "def nnDen",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 381,
+   "needle": "def UnivNNCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcLiftingSetup.lean",
+   "line": 392,
+   "needle": "def UnivCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 20,
+   "needle": "def InFF",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 26,
+   "needle": "def InLpp",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 31,
+   "needle": "def LiftsAt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 40,
+   "needle": "def ArcSecMapCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 54,
+   "needle": "def ArcGamLiftCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 66,
+   "needle": "def ArcFilLowCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcGamLiftCore.lean",
+   "line": 76,
+   "needle": "def HorFrameCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean",
+   "line": 83,
+   "needle": "def Kills ",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean",
+   "line": 87,
+   "needle": "def KillsΔ",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LiftingTheory.lean",
+   "line": 94,
+   "needle": "def AI",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSingleTypeBound.lean",
+   "line": 56,
+   "needle": "theorem arc_single_type_bound",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseB.lean",
+   "line": 28,
+   "needle": "theorem arc_length_one_or_two_case_b",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseC.lean",
+   "line": 24,
+   "needle": "theorem arc_length_one_or_two_case_c",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsLiftsAtArcOfOfUpEqFalse.lean",
+   "line": 22,
+   "needle": "theorem exists_liftsAt_arcOf_of_up_eq_false",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthTwoCaseDown.lean",
+   "line": 24,
+   "needle": "theorem arc_length_two_case_down",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseC.lean",
+   "line": 27,
+   "needle": "theorem arc_length_three_case_c",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseD.lean",
+   "line": 27,
+   "needle": "theorem arc_length_three_case_d",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsHorizontalLiftOfLenThreeOfUp.lean",
+   "line": 161,
+   "needle": "theorem exists_horizontal_lift_of_len_three_of_up",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeLiftsAtArcOf.lean",
+   "line": 43,
+   "needle": "theorem exists_exponent_le_liftsAt_arcOf",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeLiftsAtArcOf.lean",
+   "line": 232,
+   "needle": "theorem exists_liftsAt_arcOf_exponent_le",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeAndLiftsAtArc.lean",
+   "line": 21,
+   "needle": "theorem exists_exponent_le_and_liftsAt_arc",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftsAtThinLetterTypeBis.lean",
+   "line": 23,
+   "needle": "theorem exists_liftsAt_le_of_len_three_of_up",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourDenominator.lean",
+   "line": 23,
+   "needle": "theorem arc_length_four_denominator",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourCostBound.lean",
+   "line": 24,
+   "needle": "theorem arc_length_four_cost_bound",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthBoundTheorem.lean",
+   "line": 26,
+   "needle": "theorem arc_length_bound_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+   "line": 34,
+   "needle": "theorem split_sum",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+   "line": 100,
+   "needle": "theorem sumAltW",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+   "line": 216,
+   "needle": "theorem sumOneW",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+   "line": 386,
+   "needle": "theorem sum_alt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+   "line": 408,
+   "needle": "theorem sum_one",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean",
+   "line": 168,
+   "needle": "theorem kappa_bound_window_sum",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean",
+   "line": 247,
+   "needle": "theorem kappa_bound_of_length",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean",
+   "line": 287,
+   "needle": "theorem kappa_le_of_alternating",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean",
+   "line": 298,
+   "needle": "theorem kappa_le_of_single_thick",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLenLeOneOfNoThick.lean",
+   "line": 11,
+   "needle": "theorem ro_le_arc_len",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSetupTheorem.lean",
+   "line": 22,
+   "needle": "theorem arc_setup_theorem",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean",
+   "line": 17,
+   "needle": "def C0",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean",
+   "line": 57,
+   "needle": "theorem arith_alt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean",
+   "line": 76,
+   "needle": "theorem arith_big",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean",
+   "line": 92,
+   "needle": "theorem arith_one",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/FrobeniusStatementOfFontaine.lean",
+   "line": 119,
+   "needle": "theorem thmB_at",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean",
+   "line": 16,
+   "needle": "inductive LT",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean",
+   "line": 56,
+   "needle": "def thickLv",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean",
+   "line": 59,
+   "needle": "def ro",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean",
+   "line": 72,
+   "needle": "def WordOK",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/LocalTheoryWindows.lean",
+   "line": 87,
+   "needle": "def ArcAt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcIffLocalOfAdmissible.lean",
+   "line": 223,
+   "needle": "def ArcAtCore",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcIffLocalOfAdmissible.lean",
+   "line": 312,
+   "needle": "def ArcTheoremLocal",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/ArcIffLocalOfAdmissible.lean",
+   "line": 319,
+   "needle": "def tyA",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 21,
+   "needle": "def ThickLe2",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 24,
+   "needle": "def WordOK",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 65,
+   "needle": "def initialExponentBound",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 69,
+   "needle": "def ePar",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 74,
+   "needle": "def ThmEBound",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 123,
+   "needle": "def ThmELiftAt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/WachCoordinates.lean",
+   "line": 146,
+   "needle": "def CorAAt",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ConstantLeRpowOfThreeLe.lean",
+   "line": 12,
+   "needle": "structure PhiData",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ConstantLeRpowOfThreeLe.lean",
+   "line": 26,
+   "needle": "def PhiData.p",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ConstantLeRpowOfThreeLe.lean",
+   "line": 54,
+   "needle": "first_partial_unit_eq_exp",
+   "ok": true
+  },
+  {
+   "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ConstantLeRpowOfThreeLe.lean",
+   "line": 96,
+   "needle": "wdeg_p",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 11,
+   "needle": "theorem constLift_of_word",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 36,
+   "needle": "theorem pow_mem_pair",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 52,
+   "needle": "theorem consts_DD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 68,
+   "needle": "theorem consts_UD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 131,
+   "needle": "theorem word_constants_holds",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/DistinguishedOrderProofs/ThmEFull.lean",
+   "line": 140,
+   "needle": "theorem theorem_E_full_form",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 10,
+   "needle": "def WordNone",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 13,
+   "needle": "def WordD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 16,
+   "needle": "def WordDU",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 20,
+   "needle": "def WordDD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 29,
+   "needle": "def WordUD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 39,
+   "needle": "def ArcWord",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 45,
+   "needle": "def WordConsts",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/WordConsts.lean",
+   "line": 86,
+   "needle": "def ThmEFull",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 17,
+   "needle": "inductive Kind",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 23,
+   "needle": "def UnitDist",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 27,
+   "needle": "def CoprimeRat",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 30,
+   "needle": "def DistinguishedFamily",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 34,
+   "needle": "def LevelCond",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 43,
+   "needle": "def abelian₂",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 50,
+   "needle": "def NN",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 55,
+   "needle": "def II",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 61,
+   "needle": "def MNone",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 70,
+   "needle": "def MD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 81,
+   "needle": "def MDU",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 93,
+   "needle": "def MDD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 109,
+   "needle": "def MUD",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 125,
+   "needle": "def DUConst",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 147,
+   "needle": "def CutPlace",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/Statement.lean",
+   "line": 161,
+   "needle": "def LemmaCValR",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 134,
+   "needle": "def ConstLift",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 143,
+   "needle": "def PPval",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 146,
+   "needle": "def ArcLiftOfLocalizationData",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 170,
+   "needle": "def LevelModelSetting",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 176,
+   "needle": "def LLift",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/ArcLiftOfLocalizationData.lean",
+   "line": 180,
+   "needle": "def CLift",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/FinalArcProps.lean",
+   "line": 47,
+   "needle": "def TextWord",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/FinalArcProps.lean",
+   "line": 226,
+   "needle": "def ThmEFinal",
+   "ok": true
+  },
+  {
+   "file": "Formalism/DistinguishedUnitIdeals/FrobeniusCoboundedArc.lean",
+   "line": 104,
+   "needle": "def PrimWord",
+   "ok": true
+  }
+ ]
+}

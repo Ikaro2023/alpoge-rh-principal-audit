@@ -1,0 +1,30 @@
+{
+  "module_group": "AlpogeHumanCore (4 clean-layer archive-free modules)",
+  "receipt": "GOAL_B_DUAL_LAYER_VERIFICATION.json",
+  "export_sha256": "628f48c2c7bb01bb0f170545f7e393ae31bbac1addfbea8e16026b4d349f8ab2",
+  "export_bytes": 462364303,
+  "targets_count": 21,
+  "targets": [
+    "AlpogeHumanCore.classical_textbook_pillar_census",
+    "AlpogeHumanCore.Formalism.glued_chain_sqrt_balance",
+    "AlpogeHumanCore.Formalism.principal_frame_exact_dyadic_order",
+    "AlpogeHumanCore.Formalism.principal_selmer_caseIII_empty",
+    "AlpogeHumanCore.Formalism.bost_slope_balance",
+    "AlpogeHumanCore.Formalism.local_two_by_two_minor_dvd",
+    "AlpogeHumanCore.Formalism.decompressed_topDesWin",
+    "AlpogeHumanCore.Formalism.legacy_true_slots_eliminated",
+    "AlpogeHumanCore.Formalism.dead_bundle_field_elimination",
+    "AlpogeHumanCore.humanCore_principal_windows",
+    "AlpogeHumanCore.humanCore_oneSidedWindows_Gz",
+    "AlpogeHumanCore.humanCore_Gz_rpow_bound",
+    "AlpogeHumanCore.humanCore_hSup",
+    "AlpogeHumanCore.humanCore_riemannHypothesis",
+    "AlpogeHumanCore.humanCore_chebyshevPsi_bound",
+    "AlpogeHumanCore.humanCore_chebyshevTheta_bound",
+    "AlpogeHumanCore.humanCore_primeCounting_sub_li_bound",
+    "AlpogeHumanCore.humanCore_PNT_psi",
+    "AlpogeHumanCore.humanCore_PNT_theta",
+    "AlpogeHumanCore.humanCore_PNT_pi",
+    "AlpogeHumanCore.humanCore_short_interval_prime"
+  ]
+}

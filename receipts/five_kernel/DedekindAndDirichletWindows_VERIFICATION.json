@@ -1,0 +1,60 @@
+{
+  "module": "DedekindAndDirichletWindows",
+  "targets": [
+    "SelbergPositiveWindowRH.PositiveLFunctionData.mul",
+    "SelbergPositiveWindowRH.selbergG_mul",
+    "SelbergPositiveWindowRH.riemannZeta_pow_positiveLData",
+    "SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_poleOrder",
+    "SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_L",
+    "SelbergPositiveWindowRH.GRH_of_lambda_windows_and_zeroSymmetry",
+    "SelbergPositiveWindowRH.riemannZeta_zeroSymmetry",
+    "SelbergPositiveWindowRH.primitiveQuadDirichlet_zeroSymmetry",
+    "SelbergPositiveWindowRH.dirichletQuadProduct_positiveLData",
+    "SelbergPositiveWindowRH.dirichletQuadProduct_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.chiMod4_isPrimitive",
+    "SelbergPositiveWindowRH.gaussianDedekindZeta_positiveLData",
+    "SelbergPositiveWindowRH.gaussianDedekindZeta_full_GRH_of_lambda_windows"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 19.594,
+    "stdout": "'SelbergPositiveWindowRH.PositiveLFunctionData.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.selbergG_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_poleOrder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_L' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.GRH_of_lambda_windows_and_zeroSymmetry' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.riemannZeta_zeroSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.primitiveQuadDirichlet_zeroSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.dirichletQuadProduct_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.dirichletQuadProduct_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.chiMod4_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.gaussianDedekindZeta_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.gaussianDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 16.904,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 24.663,
+    "stdout": "<written to DedekindAndDirichletWindows.export>",
+    "stderr": "",
+    "bytes": 439737292,
+    "sha256": "1e7ea95b5374629b118a8ac80d674d0cc559b158d911264fe3c0ca989fa093a6"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 10.068,
+    "stdout": "con-leche: accepted 59921 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 19.411,
+    "stdout": "con-ron: accepted 59921 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 36.498,
+    "stdout": "Checked 62079 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 594,
+  "source_sha256": "97574298129d4b6539720b68f9ce45c021f48d93b786d4a19a0500e799994a0e",
+  "olean_sha256": "758d111c714041320cb3d16b3ceb9aa9bf3401de258ecdb09b5ac5731371b4eb",
+  "all_five_passed": true
+}

@@ -1,0 +1,1331 @@
+% Engine-neutral pure-ASCII LaTeX source (compiled with Tectonic; compatible with pdfLaTeX, XeLaTeX, LuaLaTeX, Overleaf, and Hexagon).
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\newcommand{\RA}{\raggedright\arraybackslash}
+\emergencystretch=1.5em
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,unicode=true,
+  pdftitle={Auditing the Principal-Character Cone of Alp\"oge's Lean Proof of the Riemann Hypothesis},
+  pdfauthor={Robert Kadlec}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Gz}{G_z}
+\newcommand{\Li}{\operatorname{li}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\title{Auditing the Principal-Character Cone of Alp\"oge's\\
+Lean Proof of the Riemann Hypothesis}
+
+\author{Robert Kadlec\thanks{Masaryk University, Brno, Czech Republic. Email: \texttt{kadlecr@mail.\allowbreak muni.\allowbreak cz}. ORCID: \href{https://orcid.org/0009-0003-9245-8130}{0009-0003-9245-8130}. Pure AI-generated research directed and supervised by the author, who accepts full authorial responsibility for the published manuscript, claims, and references: all technical work and pre-release auditing were executed by AI systems (Antigravity/Gemini, OpenAI Codex/ChatGPT, and Anthropic Claude); see Section~\ref{sec:ai-provenance}. This paper forms part of a broader research project investigating the respective competencies of humans and large language models.}}
+
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper audits Levent Alp\"oge's Lean~4.33.1 proof of the Riemann Hypothesis specialized to the principal Dirichlet character (\(\psi = 1\)), whose dependency cone contains \(1.26\)~million archive-and-project declarations.
+Archive-linked checks show that two of the four resolution-of-singularities entry leaves are strictly redundant, isolate a character-independent rank-growth barrier, and prove that the Stickelberger odd-prime bound vanishes vacuously at \(\psi = 1\) because the principal conductor has degree~\(1\).
+Three-stage live rebuilds editing five upstream archive files remove \(27\) tracked landmark theorems from the uncut cone (and \(4{,}084\) declarations relative to Stage~1) while Lean's kernel still checks the proof to Mathlib's \texttt{Riemann\allowbreak Hypothesis}; this release bundles the project layer, archive patches, and compiled object manifests needed to audit these rebuilds against the public archive.
+A refined dependency scan identifies \(14\) archive-free subgraphs and shows that the \(10{,}308\)-declaration resolution-of-singularities library depends on a single external archive module.
+Two standalone case studies (\(9\) modules, \(121\) targets), together with \(5\) interface-audit modules (\(26\) targets) checked across three independent kernel lineages, formalize a fixed-base Moser construction (\(C = 12\)) with \(K\)-level lifting and a localized Landau window criterion with sub-polynomial barriers.
+All technical work was executed by AI systems under human supervision.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11M26, 68V15, 68V20, 11B25, 11M06.\\
+\noindent\textbf{Keywords:} Lean~4, formal verification, dependency-graph auditing, Riemann Hypothesis, Mathlib extraction, Behrend--Moser sets, Landau windows, Bohr almost-periodic functions.
+
+% ============================================================================
+\section{Introduction, core findings, and epistemic classification}
+\label{sec:intro}
+% ============================================================================
+
+Levent Alp\"oge's Lean~4.33.1 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet \(L\)-functions---announced in a four-page note citing collaboration with Claude~\cite{alpoge2026note} and released in the public community repository~\cite{alpoge2026repo}---shows that million-declaration formal proofs can be verified by multiple independent checkers~\cite{demoura2021,mathlib2020,conleche2026,conron2026,nanoda2026,sutherland2026}.
+Yet at this scale, opaque middleware, bundled GRH hypothesis records, and the sheer graph size obscure which classical theorems are actually load-bearing when specialized to the principal Dirichlet character \(\psi = 1\) (i.e.\ the Riemann zeta function~\(\zeta(s)\)), which components can be severed cleanly, and which self-contained libraries are ready for extraction into Mathlib.
+
+\subsection{Four core findings on the \texorpdfstring{\(\psi = 1\)}{psi = 1} specialization}
+\label{sec:core-findings}
+
+Starting from an author-built principal-character \emph{project layer} atop pinned upstream revision \texttt{79c751e0} (now bundled in full under \texttt{lean/\allowbreak project\_\allowbreak layer/}), this study establishes four concrete structural findings about Alp\"oge's \(\psi = 1\) proof architecture before presenting two standalone formalization case studies inspired by the audit:
+\begin{enumerate}
+\item \emph{Zero-archive-edit Stickelberger elimination at \(\psi = 1\):} In the upstream archive, the odd-prime Selmer bound \texttt{ThmBc} quantifies universally over all finite abelian fields \(M\), forcing a call to the Stickelberger bound \texttt{stickBound} for odd primes \(\ell \mid \deg(M)\). At the principal character, however, the consumer instantiates \(M\) solely at the trivial character, whose degree is~\(1\); proving \texttt{(Ab\allowbreak F.\allowbreak of\allowbreak Char PChar.\allowbreak one).\allowbreak deg = 1} renders the odd-prime Stickelberger branch vacuously empty and removes all \(6\) Stickelberger/\texttt{ThmBc} landmarks (\(-222\) archive-and-project declarations) with \textbf{zero archive edits} (Section~\ref{sec:livecuts}).
+\item \emph{Hironaka partial redundancy and minimal five-file live cuts:} Two of the four Hironaka characteristic-zero entry leaves are strictly redundant because \texttt{FromRes.resK} already supplies the required \texttt{ResKStatement} directly, and three top-level hypothesis records retain \(48\) dead fields from general-character scaffolding. Applying a \(124\)-line unified patch touching only \(5\) of \(175{,}181\) upstream archive files (\(+2/{-}50\) lines) and recompiling \(897\) archive modules via a zero-commit Windows frontend eliminates \(27/27\) tracked classical landmarks and \(4{,}084\) archive-and-project declarations (vs.\ Stage~1) while Lean~4.33.1's kernel re-checks the proof all the way to Mathlib's \texttt{Riemann\allowbreak Hypothesis} (Section~\ref{sec:livecuts}).
+\item \emph{A refined-DAG Mathlib extraction map:} After correcting \(15{,}876\) lazily generated equation/congruence lemmas (eliminating \(7/7\) spurious import-closure violations), the \(\psi = 1\) cone yields \(14\) zero-external-archive-dependency subgraphs (\(13\) non-nested covering \(5{,}343\) declarations, regex-audited \texttt{sorry = 0}, \texttt{axiom = 0}), and reveals that the entire \(10{,}308\)-declaration, \(499\)-module resolution-of-singularities library depends on exactly \emph{one} external archive module of size \(806\)~bytes (Section~\ref{sec:extraction}).
+\item \emph{Structural boundaries and two three-kernel formal case studies:} Archive-linked autopsies isolate both the two-thick-place restriction in the orbit layer and a character-independent rank-growth barrier (\(m \ge 4x^{1/2-3\varepsilon}\) on extremal admissible inputs; Section~\ref{sec:anatomy}). Motivated directly by these findings, two self-contained archive-free case studies (\(9\) modules, \(121\) exported targets---bringing the full archive-free suite, together with the \(5\) interface-audit modules and \(26\) targets of Section~\ref{sec:blueprint-humancore}, to \(14\) modules and \(147\) exported targets across three kernel lineages and five checker runs) formalize (i)~a fixed-base Moser construction (\(C = 12\) in the Lean type vs.\ archive \(C = 32\)), \(K\)-level \(p\)-adic lifting, and an all-\(K\) Smith normal form evaluation (Section~\ref{sec:behrend}), and (ii)~an arbitrary-pole localized Landau window engine with conditional abelian GRH transfers and sub-polynomial window barriers via superoscillations and finite-band shift averaging (Section~\ref{sec:selberg}).
+\end{enumerate}
+
+\subsection{Glossary of archive and project-layer terminology}
+\label{sec:glossary}
+
+To keep the audit sections self-contained for readers unfamiliar with Alp\"oge's repository layout, the following recurring terms are fixed once here:
+\begin{itemize}
+\item \emph{Upstream archive (\texttt{79c751e0}):} The public repository~\cite{alpoge2026repo} (\(175{,}187\) Lean files and \(17.37\) million lines in its verification notes~\cite{sutherland2026}) pinned at commit \texttt{79c751e0\allowbreak b0a5ea3b\allowbreak bfc20198\allowbreak c852fa85\allowbreak f28661e6} (\(175{,}181\) source files under \texttt{src/}, excluding \texttt{Challenge.lean} from the \(175{,}182\) total paths).
+\item \emph{Project layer (\texttt{lean/\allowbreak project\_\allowbreak layer/} + \texttt{Alpoge\allowbreak Simplified/}):} The \(27\) archive-linked Lean modules authored for this study atop revision \texttt{79c751e0} (\(18\) in the transitive import closure of \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} plus \(9\) auxiliary/bridge modules), paired with \(5\) pure-Mathlib support modules under \texttt{lean/\allowbreak support/\allowbreak Alpoge\allowbreak Simplified/} (\(32\) modules total in the project build) that specialize the archive to \(\psi = 1\), eliminate Selmer Case~III, and wire \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} to Mathlib's \texttt{Riemann\allowbreak Hypothesis}. The remaining \(2\) files under \texttt{lean/support/} (\texttt{RHPrime\allowbreak Counting.\allowbreak lean} and \texttt{Alpoge\allowbreak Prime\allowbreak Counting\allowbreak Bridge.\allowbreak lean}, giving \(7\) support files in Table~\ref{tab:verification}) belong solely to the standalone archive-free \texttt{Alpoge\allowbreak Human\allowbreak Core} suite.
+\item \emph{Supply root (\texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup}):} The top-level theorem in \texttt{Principal\allowbreak Supply.\allowbreak lean} inhabiting \texttt{Zeta\allowbreak Automorphic\allowbreak Arakelov\allowbreak Supply} (Section~\ref{sec:anatomy}), from which the \(1{,}264{,}848\)-declaration dependency graph is computed.
+\item \emph{Middleware (\texttt{Formalism.*}) and literature leaves:} The archive's \(278{,}201\)-declaration abstraction layer connecting \(194\) top-level classical theorem instantiations (\emph{leaves}) in \texttt{Principal\allowbreak Direct.\allowbreak lean} to the analytic engine.
+\item \emph{Structurally dead leaf and landmark:} A leaf with zero field projections and zero external call sites outside its enclosing record constructor in the uncut \(\psi = 1\) DAG; a \emph{landmark} is one of \(27\) named classical or architectural theorems tracked across live-cut stages (tabulated in full in Table~\ref{tab:landmarks-27}).
+\item \emph{Selmer Case~III:} One of six case branches (Cases~I--V and~Z) in the archive's Selmer-group bounding pipeline; at \(\psi = 1\) the odd conductor factor equals \(1\), leaving Case~III vacuously empty.
+\item \emph{Thick places, \texttt{TextWord}/\texttt{PrimWord}/\texttt{ArcWord}, and Chain~I/II:} In the archive's Frobenius-orbit combinatorics, a \emph{thick place} is an index carrying non-trivial \(p\)-adic valuation; \texttt{TextWord}, \texttt{PrimWord}, and \texttt{ArcWord} are Boolean word predicates governing allowable patterns of thick letters (\texttt{up}/\texttt{down}) in short orbit windows; \emph{Chain~I} bounds the count of thick letters per window (at most \(2\) in the archive), while \emph{Chain~II} bounds cyclic arc lengths between thin positions.
+\end{itemize}
+
+\subsection{Four-tier epistemic classification and prior-art positioning}
+\label{sec:epistemic}
+
+To prevent any conflation between archive-free multi-checker proofs, trusted-import archive checks, graph simulations, and hand proofs, every result is assigned to one of four explicit tiers:
+\begin{itemize}
+\item \textbf{Tier~(A) --- Three-kernel (five-run) archive-free Lean~4.33.1 theorems.} Fourteen locally checked archive-free modules (\(8{,}066\) lines, \(147\) exported targets spanning headline theorems and helper lemmas: \(8\) pure-Mathlib core modules totaling \(5{,}670\) lines and \(103\) targets, plus \(6\) archive-free companion modules totaling \(2{,}396\) lines and \(44\) targets importing Mathlib and \(7\) bundled pure-Mathlib support modules). Every primary module passes five checker runs spanning three independent kernel lineages---\texttt{lean 4.33.1} and \texttt{leanchecker 4.\allowbreak 33.\allowbreak 1} (Lean C++ kernel), \texttt{con-\allowbreak leche --\allowbreak verified}~\cite{conleche2026} and \texttt{con-\allowbreak ron --\allowbreak verified}~\cite{conron2026} (Lean~4 and Rust implementations of the same verifier), and \texttt{nanoda\_bin}~\cite{nanoda2026} (independent Rust kernel)---consuming a shared \texttt{lean4export} export (commit \texttt{15f6055}, export format~\texttt{3.1.0}). All \(14\) modules have zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings in archived receipts, and axiom dependencies within \(\{\texttt{propext},\,\texttt{Classical.\allowbreak choice},\,\texttt{Quot.sound}\}\).
+\item \textbf{Tier~(A*) --- Archive-linked Lean~4.33.1 trusted-import verifications.} Six archive-linked modules (\(972\) lines: \texttt{Certificate\allowbreak Grounding.\allowbreak lean} and five \texttt{ClaudeAutopsy} files totaling \(24\) declared and \(19\) printed theorems) checked by \texttt{lean.exe} and \texttt{leanchecker.\allowbreak exe} (exit~\(0\)) against unmodified read-only \texttt{.olean} objects of revision \texttt{79c751e0} and the project layer, together with the three-stage live zero-commit builds \texttt{cut\_\allowbreak P\_\allowbreak hironaka} (Stage~1), \texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka} (Stage~2), and \texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka\_\allowbreak stick} (Stage~3). Although this release bundles the complete \(27\)-file project layer, all Stage~1--3 edited sources, the exact \(5\)-file unified archive patch, the \(897\)-module list, per-object \texttt{.olean} SHA-256 manifests, and the frontend/runner sources, the three live runs remain tagged \textbf{Tier~(A*, reported)} because replaying them still requires the external \(94\,\mathrm{GB}\) upstream archive \texttt{79c751e0} (and an independent clean-machine replay has not yet been executed). All Tier~(A*) checks use Lean~4.33.1's C++ kernel against trusted imports without external export replay.
+\item \textbf{Tier~(B) --- Deterministic structural audits and native tooling.} Exact BFS and Lengauer--Tarjan~\cite{lengauer1979} dominator computations on the \(1{,}264{,}848\)-node DAG cache, the \(194 \to 60\) leaf partition, the refined-DAG Mathlib extraction scan (reproducible from \texttt{tools/\allowbreak live\_\allowbreak cuts/\allowbreak mathlib\_\allowbreak extraction\_\allowbreak scanner.\allowbreak py} given the unbundled local DAG caches \texttt{dag\_cache.npz}, \texttt{dag\_names.tsv}, and \texttt{dominators\_cache.npz}), and the advisory native \texttt{.olean} auditor \texttt{Lean\allowbreak XRay\allowbreak Dump.\allowbreak lean}.
+\item \textbf{Tier~(C) --- Graph simulations, symbolic/numerical checks, archive source readings, and hand proofs.} Multi-cut BFS simulations and post-Stage-3 overlay closures, exact \texttt{python-flint}/Arb~\cite{johansson2017} computations (\(133\) Smith normal form runs, \(\ZZ_2[[X]]\) lattices \(\Lambda_K\), finite prime checks for the \(S_3\) cubic field, and log-space Cram\'er scans), source-reading comparisons against revision \texttt{79c751e0}, and unformalized hand proofs (all-\(K\) Smith normal form proof for \(\Lambda_K\), infinite superoscillation block series, multi-band \(O((\log U)^2)\) corollary, Gaussian modeling link, sinc-kernel lower bound, random-host first-moment heuristic, and the \(\theta \ge 1/2\) barrier).
+\end{itemize}
+
+\paragraph{Prior-art positioning.}
+The genuinely new contributions of this work are the \(\psi = 1\) structural audit, Hironaka redundancy and Stickelberger elimination, auditable five-file live cuts, and Mathlib extraction map (Sections~\ref{sec:anatomy}--\ref{sec:extraction}), together with the inductive superoscillation block construction (Proposition~\ref{prop:superosc-series}) and its pole-budget width obstruction (\texttt{nonbinomial\_\allowbreak bandlimited\_\allowbreak log\_\allowbreak barrier}, Section~\ref{sec:subpoly}).
+By contrast, the standalone formalizations in Sections~\ref{sec:behrend} and~\ref{sec:selberg} build directly on established classical and contemporary results without claiming priority over them: Behrend~\cite{behrend1946}, Moser~\cite[\S2]{moser1953}, and Ruzsa~\cite[Theorem~2.3]{ruzsa1993} for sum-of-squares digit constructions; Miller and Stanton~\cite[\S7, Theorem~7 in arXiv:1704.03539 v1; published in \emph{Monatsh.\ Math.}~187]{miller2018} for polynomial-evaluation Smith normal forms; Landau~\cite{landau1905}, Kaczorowski and Pintz~\cite{kaczorowski1986,kaczorowski1987}, Jaswal~\cite[Theorem~3.2]{jaswal2026} (arbitrary \(\lambda > 1\)), and Slijep\v{c}evi\'c~\cite[Proposition~2.2]{hexagon2611} (arbitrary \(\lambda > 1\), with the abstract highlighting \([Y, Y^{3/2}]\)) for localized window transfers; Ingham~\cite{ingham1936} and Kaczorowski~\cite{kaczorowski1984} for boundary-line oscillation; Ferreira and Kempf~\cite{ferreira2006} for superoscillations; and Kozma and Oravecz~\cite[Theorem~1]{kozma2003} for half-period shift averaging (and its Stieltjes summation in Corollary~\ref{cor:multiband-log2}).
+Table~\ref{tab:summary} maps all contributions across sections and epistemic tiers.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\RA}p{3.4cm}>{\RA}p{6.4cm}>{\RA}p{3.3cm}c@{}}
+\toprule
+Section / Component & Core technical or mathematical content & Verification footprint & Tier \\
+\midrule
+\S\ref{sec:anatomy}: \(\psi = 1\) anatomy, autopsies \& interface &
+\(1{,}264{,}848\)-decl DAG, Lengauer--Tarjan chokepoints, \(194 \to 60\) leaf partition, A1--A3 autopsies (Hironaka redundancy, \(K=2\) words, rank barrier), \texttt{Alpoge\allowbreak Human\allowbreak Core} decompression &
+\(6\) archive-linked mods (\texttt{lean}+\texttt{leanchecker}); \(5\) clean mods (\(5\) checkers, \(26\) targets) &
+(A*)/(B)/(A) \\
+\addlinespace[2pt]
+\S\ref{sec:livecuts}: Live zero-commit cuts \& Stickelberger bypass &
+\(5\)-file archive diff (\(+2/{-}50\) L), \(897\) recompiled archive mods, zero-archive-edit Stickelberger elimination (\(\deg = 1\)), \(27/27\) landmarks absent, \(-4{,}084\) decls vs.\ Stage~1; full \(27\)-file project layer + \(900{+}4\) \texttt{.olean} SHA manifests bundled &
+\(3\) live \texttt{addDeclCore} runs exit~\(0\); \(25/32\) direct + \(7/32\) CRLF-patchable source SHAs &
+(A*, rep.) \\
+\addlinespace[2pt]
+\S\ref{sec:extraction}: Mathlib extraction map &
+R1/R2 lazy-lemma refinement (\(7 \to 0\) not-covered); \(14\) zero-archive-dep subgraphs (\(13\) non-nested, \(5{,}343\) decls); Hironaka \(10{,}308\) decls has \(1\) external dep (\(806\)\,B) &
+Refined-DAG scan + relocatable scanner bundled; regex \texttt{sorry=0, axiom=0} &
+(B) \\
+\addlinespace[2pt]
+\S\ref{sec:behrend}: Case Study~1 (Moser host \& \(K\)-level lifting) &
+Fixed-base (\(B = 4Ld\)) Moser variant for signed \texttt{NoRel} with \(C = 12\) in type (vs.\ archive \(C = 32\), Tier~(C)); \(K\)-level CRT lift (\(\varpi^{(K-1)d}\)); all-\(K\) SNF of \(\Lambda_K\); \(R\)-general Chain~II arcs &
+\(3\) pure-Mathlib mods (\(1{,}325\)\,L, \(37\) targets); \(5\) checkers exit~\(0\) (+ \(133\) SNF runs) &
+(A)/(C) \\
+\addlinespace[2pt]
+\S\ref{sec:selberg}: Case Study~2 (Positive \(L\)-windows \& sub-poly barriers) &
+Arbitrary-pole (\(m \ge 1\)) \(\lambda\)-window engine, Cram\'er rate threshold (\(\to 9/4\)), unconditional records for \(\zeta\), \(\zeta L(\chi_{-4})\), \(5\) abelian products + conditional GRH; abstract one-sided Ingham, inductive superoscillation model, direct adaptation of Kozma--Oravecz (\(W < \pi\sum 1/\lambda_j\)) &
+\(6\) archive-free mods (\(5{,}760\)\,L, \(84\) targets); \(5\) checkers exit~\(0\) &
+(A)/(C) \\
+\bottomrule
+\end{tabular}
+\caption{Audit-first overview of contributions by section and epistemic tier. Across all standalone archive-free components, \(14\) primary modules (\(8{,}066\) lines, \(147\) selected targets) pass all five checker runs across three kernel lineages.}
+\label{tab:summary}
+\end{table}
+
+% ============================================================================
+\section{Structural anatomy of the \texorpdfstring{\(\psi = 1\)}{psi = 1} cone, autopsies, and interface decompression}
+\label{sec:anatomy}
+% ============================================================================
+
+Three goals must be kept strictly distinct when analyzing a million-declaration formalization: (1)~mapping the dependency graph and identifying dead or redundant components, (2)~simplifying and exposing the outer formal interface, and (3)~giving a self-contained human proof of the internal arithmetic core.
+This section delivers~(1) and~(2) rather than~(3), starting from the exact Lean~4 interface of the \(\psi = 1\) supply root.
+
+\subsection{Exact type of \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} and declaration-count reconciliation}
+\label{sec:hsup-reconcile}
+
+In the bundled files \texttt{lean/\allowbreak support/\allowbreak Alpoge\allowbreak Simplified/\allowbreak Architecture\allowbreak Simplified.\allowbreak lean} (lines 46--58), \texttt{lean/\allowbreak project\_\allowbreak layer/\allowbreak Principal\allowbreak Supply.\allowbreak lean} (lines 22--23), and \texttt{lean/\allowbreak archive\_\allowbreak linked/\allowbreak live\_\allowbreak cuts/\allowbreak Cut\allowbreak Closed\allowbreak RH\_*.\allowbreak lean} (lines 6--7, in namespaces \texttt{Alpoge\allowbreak Live\allowbreak CutP}, \texttt{Alpoge\allowbreak Live\allowbreak Cut\allowbreak PFCM}, and \texttt{Alpoge\allowbreak Live\allowbreak Cut\allowbreak PFCM\allowbreak Stick}), the principal-character supply root and its closure to Mathlib's \texttt{Riemann\allowbreak Hypothesis} have the following ASCII transliteration of their staged Lean~4 declarations:
+\begin{quote}\footnotesize\begin{verbatim}
+def ZetaAutomorphicArakelovSupply : Prop :=
+  forall eps : Real, 0 < eps ->
+    exists (R K : Nat) (Ct C_bal C_tw : Real),
+      eps <= Ct /\ 0 <= C_bal /\ 0 <= C_tw /\
+      forall X0 : Real, 1 < X0 ->
+        exists (X : Real) (Exc : Finset Nat) (H : Type)
+          (_ : AddCommGroup H) (_ : Fintype H) (_ : DecidableEq H)
+          (GPsi : Real -> AddChar (E0 x H) Complex -> Complex),
+          X0 <= X /\ Exc.card <= R /\
+          forall y : Real, 1 <= y -> y <= X -> Good eps Ct Exc y ->
+            Gz y = (GPsi y 0).re /\
+            (sum_{psi in PsiTop H} (psi (e1 0) * GPsi y psi).re)
+              <= C_bal * (K : Real) * y ^ ((1 : Real) / 2 + 8 * eps) /\
+            (forall psi in (PsiTop H).erase 0,
+              ||GPsi y psi|| <= C_tw * y ^ ((1 : Real) / 2 + 9 * eps))
+
+-- PrincipalSupply.lean:
+theorem PrincipalSupply.hSup : ZetaAutomorphicArakelovSupply :=
+  AlpogeAudit.hSup_of_windows AlpogePrincipalDirect.oneSidedWindows
+
+-- CutClosedRH_{P,PFCM,PFCM_Stick}.lean (namespace AlpogeLiveCut*):
+theorem closedRH : RiemannHypothesis :=
+  AlpogeSimplified.Architecture.riemannHypothesis_of_simplified_alpoge
+    PrincipalSupply.hSup
+\end{verbatim}\end{quote}
+(Unicode Lean~4 notation such as \texttt{Real}/\texttt{Nat}/\texttt{Complex}, quantifiers, and sums is transliterated into ASCII above; the exact compiled Unicode syntax appears verbatim in the staged files.)
+Because multiple declaration totals arise depending on whether standard libraries, auxiliary metadata, or project-layer modules are counted, Table~\ref{tab:counts-reconcile} reconciles every count referenced across this paper and Andrew Sutherland's external verification ledger~\cite{sutherland2026}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\RA}p{3.9cm}>{\raggedleft\arraybackslash}p{3.6cm}>{\RA}p{7.7cm}@{}}
+\toprule
+Dataset / Root & Declarations & Exact scope and relationship to other counts \\
+\midrule
+Upstream \texttt{Main.lean} (Sutherland~\cite{sutherland2026}) & \(1{,}468{,}418\) & Upstream archive's own RH endpoint export (no author project layer or \texttt{Alpoge\allowbreak Simplified} prime-counting bridge). \\
+Uncut \texttt{hSup} external export (unarchived log) & \(1{,}484{,}202\) & Local external-kernel environment for uncut \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} (unarchived producer log); \(+15{,}784\) vs.\ Sutherland's distinct root \texttt{Main.lean} decomposes into exactly \(184\) author-authored declarations measured in \texttt{dag\_names.tsv} (\(133\) project-layer \(+\) \(51\) \texttt{Alpoge\allowbreak Simplified}) plus \(+15{,}600\) net Mathlib/upstream-closure and \texttt{lean4export} difference (\(+6{,}510\) over the \(1{,}477{,}692\) kernel closure). \\
+Uncut \texttt{hSup} full kernel closure (unarchived log) & \(1{,}477{,}692\) & Full Lean kernel closure of uncut \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} including Std/Init/Lean/Mathlib (unarchived producer log, prior to external-export expansion). \\
+Phase-1 DAG cache (\texttt{hSup}, Tier~(B)) & \(1{,}264{,}848\) & Archive-and-project declarations only (\(146{,}398\) modules, \(14{,}075{,}546\) edges; excludes Std/Init/Lean/Mathlib; \(-47\) vs.\ pre-Case-III baseline \(1{,}264{,}895\) on the local cache/unarchived log). \\
+Refined DAG cache (\S\ref{sec:extraction}, Tier~(B)) & \(1{,}264{,}752\) & Phase-1 DAG after R1/R2 lazy-lemma cleanup (\(-96\) foreign sink artifacts, \(14{,}075{,}317\) edges). \\
+Live Stage~1 / 2 / 3 \texttt{arch+proj} (\S\ref{sec:livecuts}) & \(1{,}263{,}979\) / \(1{,}260{,}117\) / \(1{,}259{,}895\) & Live kernel BFS counts matching \texttt{is\allowbreak Archive\allowbreak Or\allowbreak Project\allowbreak Mod} in \texttt{Slice\allowbreak Frontend\allowbreak V2.\allowbreak lean}; total reachable constants are \(1{,}477{,}330\) / \(1{,}473{,}424\) / \(1{,}473{,}199\) for \texttt{hSup} (\(+30\) for \texttt{closedRH}). \\
+\texttt{Principal\allowbreak Surface} leaf catalogue (unbundled) & \(1{,}887\) & Unbundled aggregate export of surface declarations used solely by \texttt{Certificate\allowbreak Grounding.\allowbreak lean} (not imported by \texttt{Principal\allowbreak Supply} or live cuts). \\
+\bottomrule
+\end{tabular}
+\caption{Reconciliation of declaration counts across upstream verification, local DAG caches, external exports, and live-cut audits (``what is counted where'').}
+\label{tab:counts-reconcile}
+\end{table}
+
+\subsection{Exact \texorpdfstring{\(1{,}264{,}848\)}{1,264,848}-declaration DAG anatomy and the \texorpdfstring{\(194 \to 60\)}{194 -> 60} leaf partition}
+\label{sec:blueprint-dag}
+
+Exact Lengauer--Tarjan dominator analysis~\cite{lengauer1979} on the \(1{,}264{,}848\)-node DAG cache (\(\mathrm{dom}(\text{root}) = 1{,}264{,}848\); deterministic JSON archived in \texttt{receipts/\allowbreak structural/\allowbreak phase1\_\allowbreak dag\_\allowbreak xray\_\allowbreak full.\allowbreak json}, Tier~(B)) partitions the archive mass into the directory continents and five primary chokepoints under \texttt{principal\_\allowbreak connected} (\(\mathrm{dom} = 1{,}260{,}941\)) shown in Table~\ref{tab:continents-chokepoints}.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RA}p{7.4cm}rrr@{}}
+\toprule
+Directory continent / Primary chokepoint & Direct / Subtree & Cut / Excl.\ dom & Share \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Largest directory continents (direct declarations vs.\ directory-prefix cut-set):}} \\
+\texttt{Development.\allowbreak Abelian\allowbreak Variety\allowbreak Theory} & \(525{,}012\) & \(732{,}123\) & \(41.51\%\) \\
+\texttt{Formalism.*} (opaque middleware) & \(278{,}201\) & \(283{,}157\) & \(21.99\%\) \\
+\texttt{Development.\allowbreak Automorphic\allowbreak Arithmetic} & \(128{,}219\) & \(914{,}165\) & \(10.14\%\) \\
+\texttt{Development.\allowbreak Automorphic\allowbreak Spectrum} & \(82{,}903\) & \(127{,}965\) & \(6.55\%\) \\
+\texttt{Development.\allowbreak Weil\allowbreak Bound} & \(80{,}314\) & \(224{,}196\) & \(6.35\%\) \\
+\texttt{GroundTheory} & \(76{,}769\) & --- & \(6.07\%\) \\
+\texttt{Reciprocity\allowbreak Theory} & \(47{,}617\) & --- & \(3.76\%\) \\
+\texttt{Companion\allowbreak Theory} & \(15{,}715\) & --- & \(1.24\%\) \\
+\texttt{Development.\allowbreak Etale\allowbreak Cohomology} & \(13{,}825\) & \(13{,}865\) & \(1.09\%\) \\
+\texttt{Development.\allowbreak Resolution\allowbreak Of\allowbreak Singularities} & \(10{,}308\) & \(10{,}313\)\textsuperscript{\dag} & \(0.81\%\) \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Five primary chokepoints under \texttt{principal\_\allowbreak connected} (\(\mathrm{dom} = 1{,}260{,}941\), Lengauer--Tarjan):}} \\
+\texttt{Upper\allowbreak Theory.\allowbreak Lit.\allowbreak nonempty\_\allowbreak hyps\_\allowbreak definite\_\allowbreak side\_\allowbreak of\_\allowbreak closed\_\allowbreak bound} & \(748{,}257\) & \(449{,}144\) & \(35.51\%\) \\
+\texttt{Alpoge\allowbreak Principal\allowbreak Direct.\allowbreak principal\_\allowbreak row} (\texttt{tLiftK} + Galois reps) & \(303{,}553\) & \(90{,}311\) & \(7.14\%\) \\
+\texttt{Alpoge\allowbreak Principal\allowbreak Direct.\allowbreak principal\_\allowbreak host\_\allowbreak bound} (\texttt{VWinAt}) & \(424{,}446\) & \(87{,}026\) & \(6.88\%\) \\
+\texttt{top\allowbreak Covol\allowbreak Slim2\_\allowbreak use\_\allowbreak alt\_\allowbreak alt} (Arakelov covolume bound) & \(241{,}856\) & \(79{,}803\) & \(6.31\%\) \\
+\texttt{Alpoge\allowbreak Principal\allowbreak Direct.\allowbreak principal\_\allowbreak shape} (\texttt{topDesWin}) & \(91{,}642\) & \(19{,}281\) & \(1.52\%\) \\
+\bottomrule
+\end{tabular}
+\caption{Exact mass distribution of \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} (\(1{,}264{,}848\) declarations, Tier~(B)). ``Share'' reports \(\text{Direct} / 1{,}264{,}848\) in the upper panel and \(\text{Excl.\ dom} / 1{,}264{,}848\) in the lower panel. \textsuperscript{\dag}Four-leaf Hironaka cut-set: \(10{,}203\) (\(10{,}569\) including the plug directory on the local DAG cache; directory-prefix cut \(10{,}313\)).}
+\label{tab:continents-chokepoints}
+\end{table}
+
+Removing all \(194\) literature leaf theorems instantiated in \texttt{Principal\allowbreak Direct.\allowbreak lean} disconnects \(244{,}592\) declarations on the local DAG cache (\(19.34\%\), leaving \(1{,}020{,}256\); adding their \(333\) statement declarations disconnects \(245{,}282\), or \(19.39\%\), archived in \texttt{phase1\_\allowbreak dag\_\allowbreak xray\_\allowbreak full.\allowbreak json}). Over \(80.6\%\) of the cone therefore resides in tightly coupled shared infrastructure rather than behind literature leaves.
+Exhaustive projection and call-site classification (\texttt{receipts/\allowbreak structural/\allowbreak textbook\_\allowbreak compression\_\allowbreak 194\_\allowbreak to\_\allowbreak 60.\allowbreak json}) partitions the \(194\) raw leaves cleanly without remainder:
+\[
+  194 \text{ raw leaves}
+  = \underbrace{16}_{\substack{\text{structurally dead}\\(\text{0 proj., 0 ext.\ calls})}}
+  + \underbrace{37}_{\text{derived leaves}}
+  + \underbrace{141}_{\text{live classical leaves}}
+  \;\xrightarrow{\;\text{group}\;}\;
+  58 + 2 = 60 \text{ clusters}.
+\]
+The \(16\) structurally dead leaves remain syntactically reachable in the uncut cone only because Lean's \texttt{Prop} record constructors require every field; cross-checking zero-projection fields against the global DAG separates locally unused fields invoked elsewhere from these \(16\) dead landmarks (including \texttt{metaplectic\allowbreak Representation\_\allowbreak holds}, \texttt{rallis\_of\_dm}, \texttt{kudla\allowbreak Splitting\allowbreak Split\allowbreak Unitary}, \texttt{Stone\allowbreak Von\allowbreak Neumann\_\allowbreak holds}, \texttt{linnik}, and \texttt{gelfand\allowbreak Kazhdan\allowbreak Dual\_\allowbreak of\_\allowbreak multiplicity\allowbreak One}).
+Among the \(37\) derived leaves, the largest exclusive dominators are \texttt{galois\allowbreak Representations\_\allowbreak of\_\allowbreak theta\allowbreak Lift} (\(\mathrm{dom} = 86{,}160\)) and \texttt{Th\allowbreak KR.\allowbreak theorem\allowbreak K\_\allowbreak head2} (\(\mathrm{dom} = 11{,}578\)).
+Grouping the \(141\) live leaves from \texttt{Principal\allowbreak Direct.\allowbreak lean} into \(58\) clusters (\texttt{T1\_01}--\texttt{T5\_06}) and the \(4\) Selmer/Iwasawa leaves from \texttt{principal\_\allowbreak host\_\allowbreak bound} into \(2\) clusters (\texttt{T5\_07}--\texttt{T5\_08}) yields \(145\) distinct live leaves across \(60\) topical clusters (\(18\) singletons and \(42\) conjunctions) spanning five pillars (\(23 + 12 + 9 + 8 + 8 = 60\)), tabulated with classical interface calibration in Appendix~\ref{app:catalogue}.
+
+\subsection{Principal-character collapse and archive-linked autopsies (A1--A3)}
+\label{sec:blueprint-autopsies}
+
+Source inspection of revision \texttt{79c751e0} (Tier~(C), accompanied by elementary integer lemmas in \texttt{Alpoge\allowbreak Human\allowbreak Core}) shows that specializing to \(\psi = \texttt{PChar.one}\) sets the odd conductor factor \(o = 1\), identifies the character-weighted ramp sum \((\texttt{Level.\allowbreak cyc PChar.\allowbreak one}).\mathrm{Gm}(y)\) with the centered prime-power sum \(\Gz(y)\) of Section~\ref{sec:selberg}, forces exact dyadic frame order \(\mathrm{ord} = 2^e\), and empties Selmer Case~III uniquely among the six Selmer cases (Case~IV collapses to \(\psi = 1\); Cases~I, II, V, and~Z persist because \(3 \in B_{\texttt{PChar.one}}\) and quadratic twists modulo the auxiliary primes \(q, d\) remain active, leaving the three real quadratic order-\(2\) comparison characters \(\chi_{-q}, \chi_{-d}\) [odd] and \(\chi_{qd}\) [even]).
+
+Five archive-linked Lean~4.33.1 autopsy files (\texttt{ClaudeAutopsy}, \(684\) lines, \(24\) declared and \(19\) printed theorems, all passing \texttt{lean.exe} and \texttt{leanchecker.\allowbreak exe} exit~\(0\), Tier~(A*)) establish three sharp structural results:
+\begin{enumerate}
+\item \emph{A1 --- Hironaka necessity and partial redundancy (\texttt{A1Redundancy}, \texttt{A1\allowbreak Redundancy\allowbreak Top}):} Characteristic-zero resolution and principalization (\(10{,}203\) declarations for the four-leaf cut) has zero DAG paths to \texttt{PChar} or \texttt{PChar.one} and operates in unbounded dimension (via \([E:\QQ] = 4n \ge 4x^{2+8\varepsilon}\) and the associated flag dimension, Tier~(C)). Yet two of its four entry leaves (\texttt{resolution\allowbreak Char\allowbreak Zero} and \texttt{principalisation\allowbreak Char\allowbreak Zero\_\allowbreak closed}) are called at a single site solely to re-derive \texttt{ResKStatement}, already provided directly by \texttt{FromRes.resK}. The verified theorem \texttt{Claude\allowbreak Autopsy.\allowbreak top\allowbreak Covol\allowbreak Slim2\_\allowbreak use\_\allowbreak without\_\allowbreak res} removes both hypotheses cleanly.
+\item \emph{A2 --- Two-thick-place word-predicate dichotomy (\texttt{A2Obstruction}, \texttt{A2ChainII}):} In Chain~I, every \texttt{TextWord} contains at most two non-thin letters, whereas \texttt{PrimWord} and \texttt{ArcWord} obey the two-letter cap only when a \texttt{down} letter is present (the no-\texttt{down} branch allows arbitrarily many \texttt{up}s); at \(K = 2\), \texttt{text\allowbreak Word\_\allowbreak iff\_\allowbreak text\allowbreak Word\allowbreak K\_\allowbreak two} and \texttt{const\allowbreak Lift\allowbreak Word\allowbreak K\_\allowbreak two} recover the archive predicate and constant-lifting conclusion. In Chain~II, the alternating branch forbids run length \(R = 3\) at \(K = 2\) (\texttt{thm\allowbreak BAlt\allowbreak Run\_\allowbreak three}, one linter warning at line~58), while the constant-letter branch already allows general~\(R\).
+\item \emph{A3 --- Character-independent scaling barrier (\texttt{A3Barrier}):} In the archive parameter hierarchy (Tier~(C)), \(n = 2^e \asymp x^{2+8\varepsilon}\), \(m \asymp \sqrt{x}\,x^{-\varepsilon/16}\), and \(k \asymp x^{9/2+10\varepsilon}\) on iterated definite unitary theta lifts of rank \(N_j = k + j(t+1)\). Independently of the character~\(\chi\), \texttt{Claude\allowbreak Autopsy.\allowbreak growth\_\allowbreak inequality\_\allowbreak forces\_\allowbreak m} proves that for the defined extremal admissible error data (\texttt{Err}, \texttt{Gx}) the uniform inequality forces \(m \ge 4 x^{1/2 - 3\varepsilon}\) (a uniform-bound barrier over admissible extremal inputs rather than a pointwise claim for smaller actual errors), while \texttt{sizeWindows\_m} and the \texttt{RankVal} bounds connect this scaling to \texttt{SizeWindows}. Thus rank growth cannot be bounded at \(\psi = 1\) without an external source of the factor-\(m\) gain.
+\end{enumerate}
+
+\subsection{Decompressed \texttt{Formalism.*} interface and dual-layer grounding}
+\label{sec:blueprint-humancore}
+
+Between the classical leaves and the analytic \(\zeta\)-engine lies the \(278{,}201\)-declaration \texttt{Formalism.*} middleware.
+The archive-free suite \texttt{Alpoge\allowbreak Human\allowbreak Core} (\(4\) modules, \(825\) lines, \(21\) exported targets, Tier~(A)) exposes this outer interface cleanly:
+\texttt{TransportedAlt} packages four threshold components \((K_{\mathrm{out}}, K_{\mathrm{mid}_0}, K_{\mathrm{mid}}, K_{\mathrm{last}})\) as a join-semilattice under pointwise supremum \(K_1 \sqcup K_2\);
+\texttt{Closed} formalizes a uniform cofinal-threshold predicate on family bases \texttt{FamBase} closed under weakening and finite intersection;
+\texttt{decompressed\_\allowbreak top\allowbreak Des\allowbreak Win} (\(22\) lines) abstracts the nine-link assembly into one joint threshold \(K_1 \sqcup \dots \sqcup K_9\); and
+\texttt{RHAnd\allowbreak Sharp\allowbreak Primes} derives \(12\) conditional theorems (Mathlib's \texttt{Riemann\allowbreak Hypothesis}, \texttt{Zeta\allowbreak Automorphic\allowbreak Arakelov\allowbreak Supply}, sharp \(O(x^{1/2+\varepsilon})\) bounds for \(\Gz, \psi, \vartheta, \pi - \Li\), the Prime Number Theorem, and short-interval primes) from an explicit \texttt{Principal\allowbreak Arithmetic\allowbreak Engine S} record.
+
+\begin{remark}[Honest dependency boundary and dual-layer grounding]
+\label{rem:grounding-boundary}
+Because \texttt{S : Textbook\allowbreak Schema} is unconstrained in the archive-free layer, \texttt{h\allowbreak Lit : Classical\allowbreak Textbook\allowbreak Core S} is forwarded opaquely to \texttt{connected\_\allowbreak of\_\allowbreak textbook} (and is trivial when all \(60\) slots are \texttt{True}). Together with \texttt{Certificate\allowbreak Grounding\allowbreak Fam\allowbreak P.\allowbreak fam\allowbreak PSkel\allowbreak Engine} (\(156\) lines, \(5\) targets, Tier~(A), supplying a parametric \texttt{Type 1} skeleton showing \texttt{PUnit.\{2\}} was not universe-forced) and \texttt{RH\_\allowbreak iff\_\allowbreak Gz\_\allowbreak rpow\_\allowbreak bound}, one obtains as a Tier~(C) hand corollary \texttt{Nonempty (Principal\allowbreak Arithmetic\allowbreak Engine S)} \(\leftrightarrow\) \texttt{Riemann\allowbreak Hypothesis} for trivial-slot~\texttt{S}. Thus the \(12\) archive-free theorems are interface reductions from an RH-equivalent record rather than standalone proofs of RH.
+In the archive-linked module \texttt{Certificate\allowbreak Grounding.\allowbreak lean} (\(288\) lines, Tier~(A*)), \texttt{Certificate\allowbreak Schema} binds all \(60\) cluster fields one-to-one to the \(145\) live leaves in \texttt{Principal\allowbreak Surface.\allowbreak olean} and supplies witnesses for all \(60\) propositions, while \texttt{certificate\_\allowbreak arithmetic\_\allowbreak engine} still uses the dummy family \(\{\texttt{\_dummy} : \texttt{PUnit.\{2\}} \mid 0 < \varepsilon\}\), ignores \texttt{hLit} (\texttt{intro \_hLit}), and delegates directly to \texttt{Alpoge\allowbreak Principal\allowbreak Direct.\allowbreak windows\_\allowbreak constant\_\allowbreak one} (local source inspection verifies it calls \texttt{principal\_\allowbreak family}, whose uncut baseline cone reaches all \(145/145\) live leaves---source-plus-subcone reachability, distinct from a proof of logical necessity). Neither layer re-proves the \(1.02 \times 10^6\)-declaration internal arithmetic core; legacy working-draft docstrings in byte-preserved \texttt{Certificate\allowbreak Grounding.\allowbreak lean} are explicitly superseded in \texttt{lean/\allowbreak archive\_\allowbreak linked/\allowbreak README.\allowbreak md}.
+\end{remark}
+
+% ============================================================================
+\section{Reproducible three-stage live zero-commit cuts and Stickelberger elimination}
+\label{sec:livecuts}
+% ============================================================================
+
+Auditing twelve top-level GRH hypothesis records in \texttt{Principal\allowbreak Direct.\allowbreak lean} (\texttt{receipts/\allowbreak structural/\allowbreak fat\_\allowbreak bundles\_\allowbreak audit.\allowbreak json} and \texttt{exact\_\allowbreak import\_\allowbreak closures.\allowbreak json}) exposes zero-projection fields inherited from general-character scaffolding:
+\(13/60\) zero-projection fields in \texttt{Unitary\allowbreak Group\allowbreak Third\allowbreak Place\allowbreak Hypotheses} (\(P\); \(14/60\) after replacing the singly-projected \texttt{siegel\allowbreak Eisenstein\allowbreak Simple\allowbreak Pole : Unused\allowbreak Slot72} by \texttt{trivial} at its sole call site across \(7\) archive modules),
+and \(33/53\) zero-projection fields in \texttt{Theta\allowbreak Local\allowbreak Inputs} (\(F\); \(489\) archive modules); separately (outside the twelve \texttt{fat\_\allowbreak structures} in \texttt{fat\_\allowbreak bundles\_\allowbreak audit.\allowbreak json}), local audit of \texttt{Literature\allowbreak CMHypothesis} (\(\mathrm{cm}\); \(400\) DAG archive modules plus \(2\) non-DAG import bridges) found \(11/11\) zero-projection fields.
+By contrast, \texttt{UnusedSlot80} (\(2{,}175\) declarations) and \texttt{UnusedSlot33} (\(298\) declarations) were both verified on the local DAG cache to be active renamed namespaces rather than dead slots (Tier~(C)).
+Because Lean's \texttt{Prop} structure constructors require every field, deleting dead fields unconditionally requires recompiling their transitive reverse-import closure rather than merely pruning a DAG cache.
+
+\subsection{Zero-archive-edit Stickelberger elimination at \texorpdfstring{\(\psi = 1\)}{psi = 1}}
+\label{sec:stickelberger-bypass}
+
+The cleanest mathematical simplification discovered by this audit requires \emph{zero edits to the upstream archive}.
+In revision \texttt{79c751e0}, \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Thm\allowbreak Bc} quantifies universally over every finite abelian field \texttt{M : AbF}, and its proof (\texttt{Thm\allowbreak Bc\allowbreak Of\allowbreak Psi\allowbreak Bound.\allowbreak lean}) invokes the Stickelberger odd-prime bound \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Odd.\allowbreak stick\allowbreak Bound} for every odd prime \(\ell \mid [E : \QQ]\), which the degree hypothesis forces to divide \texttt{M.deg}.
+At the principal character, however, \texttt{Principal\allowbreak VWin\allowbreak III.\allowbreak lean} instantiates \texttt{ThmBc} exclusively at \texttt{M := Ab\allowbreak F.\allowbreak of\allowbreak Char PChar.\allowbreak one}.
+Because \((\ZZ/1\ZZ)^\times\) is a subsingleton, \texttt{(Ab\allowbreak F.\allowbreak of\allowbreak Char PChar.\allowbreak one).\allowbreak deg = 1}, so no odd prime can divide \texttt{M.deg} and the Stickelberger branch is vacuously empty.
+In the bundled \(291\)-line module \texttt{lean/\allowbreak archive\_\allowbreak linked/\allowbreak live\_\allowbreak cuts/\allowbreak Principal\allowbreak Thm\allowbreak Bc\allowbreak One.\allowbreak lean} (lines~32--42 and~102--106; see \texttt{NOTICE} regarding adapted upstream helper lines), this observation takes \(16\) lines of elementary Lean~4 (shown below in ASCII transliteration of the staged Unicode source):
+\begin{quote}\footnotesize\begin{verbatim}
+theorem deg_ofChar_one : (AbF.ofChar Formalism.HC.PChar.one).deg = 1 := by
+  unfold AbF.deg
+  rw [Subgroup.index_eq_one]
+  ext x
+  simp only [Subgroup.mem_top, iff_true]
+  have hsub : Subsingleton (Units (ZMod (AbF.ofChar Formalism.HC.PChar.one).m)) := by
+    show Subsingleton (Units (ZMod 1))
+    infer_instance
+  have hx : x = 1 := hsub.elim x 1
+  rw [hx]
+  exact Subgroup.one_mem _
+
+-- Inside thmBcFreeAt_of (M : AbF) (hdeg1 : M.deg = 1) ...:
+have hnone : forall l : Nat,
+    l.Prime -> Ne l 2 -> Not (Dvd.dvd l (Module.finrank Rat E)) := by
+  intro l hl hl2 hld
+  have h1 := hdvd l hl hl2 hld
+  rw [hdeg1] at h1
+  exact hl.not_dvd_one h1
+\end{verbatim}\end{quote}
+Restating the two project-layer consumers (\texttt{principal\_\allowbreak vwin\_\allowbreak no\_\allowbreak case\allowbreak III\_\allowbreak at}, \texttt{window\_\allowbreak of\_\allowbreak principal\_\allowbreak counts\_\allowbreak at}) under the pointwise hypothesis \texttt{C3\allowbreak Check.\allowbreak Thm\allowbreak Bc\allowbreak At (Ab\allowbreak F.\allowbreak of\allowbreak Char PChar.\allowbreak one)} and updating the single call site in \texttt{Principal\allowbreak Direct\_\allowbreak PFCM\_\allowbreak Stick.\allowbreak lean} eliminates all \(6\) Stickelberger/\texttt{ThmBc} declarations (\texttt{stickBound}, \texttt{StickBound}, \texttt{thmBcFree\_of}, \texttt{ThmBc}, \texttt{ThmBcFree}, \texttt{thmBc\_iff}) and \(222\) archive-and-project declarations with zero archive recompilation.
+
+\subsection{Minimal five-file archive patch and three-stage live progression}
+\label{sec:live-progression}
+
+Across all \(897\) archive modules recompiled in Stage~2, \textbf{only \(5\) upstream files are edited} (\(+2/{-}50\) lines total, bundled as a \(124\)-line unified diff in \texttt{patches/\allowbreak live\_\allowbreak cuts/\allowbreak stage2\_\allowbreak PFCM\_\allowbreak archive\_\allowbreak 5files\_\allowbreak vs\_\allowbreak 79c751e0.\allowbreak patch}); the other \(892\) archive modules have identical LF text to revision \texttt{79c751e0} (written with Windows CRLF endings during the producer build; both LF and CRLF digests are recorded in \texttt{stage2\_\allowbreak 897\_\allowbreak modules.\allowbreak tsv}), recompiled solely to propagate the slimmer structure layouts of \(P\), \(F\), and \(\mathrm{cm}\) (Table~\ref{tab:5file-patch}).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\RA}p{1.2cm}>{\RA}p{7.8cm}r>{\RA}p{4.6cm}@{}}
+\toprule
+Slice & Upstream archive file under \texttt{src/\allowbreak Development/\allowbreak Automorphic\allowbreak Arithmetic/} & Diff & Exact edit vs.\ \texttt{79c751e0} \\
+\midrule
+\(F\) & \texttt{Theta\allowbreak Correspondence/\allowbreak Theta\allowbreak Pair\allowbreak Lifts/\allowbreak Local\allowbreak Type\allowbreak Dictionary/\allowbreak Bernstein\allowbreak Unitary\allowbreak Product\allowbreak Irreducible.\allowbreak lean} & \(+0/{-}33\) & Delete \(33/53\) zero-projection fields of \texttt{Theta\allowbreak Local\allowbreak Inputs} \\
+\(P\) & \texttt{Theta\allowbreak Correspondence/\allowbreak Theta\allowbreak Pair\allowbreak Lifts/\allowbreak Third\allowbreak Place\allowbreak Series/\allowbreak Bernstein\allowbreak Unitary\allowbreak Product\allowbreak Irreducible.\allowbreak lean} & \(+0/{-}14\) & Delete \(13\) zero-proj.\ fields + \texttt{siegel\allowbreak Eisenstein\allowbreak Simple\allowbreak Pole} of \(P\) \\
+\(P\) & \texttt{Theta\allowbreak Correspondence/\allowbreak Theta\allowbreak Pair\allowbreak Lifts/\allowbreak Third\allowbreak Place\allowbreak Series/\allowbreak Member\allowbreak Bundles\allowbreak Large\allowbreak Unramified\allowbreak Exponents.\allowbreak lean} & \(+1/{-}1\) & Replace \texttt{P.\allowbreak siegel\allowbreak Eisenstein\allowbreak Simple\allowbreak Pole} by \texttt{trivial} \\
+\(\mathrm{cm}\) & \texttt{Automorphic\allowbreak Varieties/\allowbreak Modularity\allowbreak Argument/\allowbreak Threshold\allowbreak Arguments/\allowbreak Dense\allowbreak Threshold\allowbreak Cases/\allowbreak Lit\allowbreak Aut.\allowbreak lean} & \(+0/{-}1\) & Delete \texttt{cm : Literature\allowbreak CMHypothesis} field \\
+\(\mathrm{cm}\) & \texttt{Automorphic\allowbreak Varieties/\allowbreak Modularity\allowbreak Argument/\allowbreak Threshold\allowbreak Arguments/\allowbreak Dense\allowbreak Threshold\allowbreak Cases/\allowbreak Top\allowbreak Main\allowbreak Zj.\allowbreak lean} & \(+1/{-}1\) & Drop trailing \texttt{cm} from constructor tuple \\
+\bottomrule
+\end{tabular}
+\caption{Complete set of \(5\) upstream archive files modified across all three live-cut stages (\(+2/{-}50\) lines total out of \(175{,}181\) files). Stage~1 applies only the two \(P\)-slice diffs; Stage~2 applies all five; Stage~3 adds zero archive edits.}
+\label{tab:5file-patch}
+\end{table}
+
+Because stock \texttt{lean.exe} exhausts Windows pagefile commit limits when mapping \(>100{,}000\) \texttt{.olean} files (\(\approx 94.3\,\mathrm{GB}\)), live compilations were executed via a zero-commit read-only Windows mapping frontend (\texttt{tools/\allowbreak live\_\allowbreak cuts/\allowbreak Slice\allowbreak Frontend\allowbreak V2.\allowbreak lean} linked against \texttt{tools/\allowbreak Readonly\allowbreak Archive\_\allowbreak portable.\allowbreak c}; low-level mapping telemetry and per-phase timings are recorded in Appendix~\ref{app:telemetry}), paired with an advisory native \texttt{.olean} structure auditor (\texttt{tools/\allowbreak Lean\allowbreak XRay\allowbreak Dump.\allowbreak lean}, validated by three compile-time selftests and confirming \(0/60\) \texttt{TextbookSchema} fields, \(0/5\) \texttt{Classical\allowbreak Textbook\allowbreak Core} fields, and \(1/8\) \texttt{FamBase} fields projected in the archive-free \texttt{human\allowbreak Core\_\allowbreak riemann\allowbreak Hypothesis} cone).
+Table~\ref{tab:live-cut-progression} records the measured progression across all three sequential live runs (Tier~(A*, reported)):
+\begin{itemize}
+\item \emph{Stage~1 (\texttt{cut\_\allowbreak P\_\allowbreak hironaka}):} Slims \(P\) (\(14/60\) fields across \(7\) archive modules) and eliminates Hironaka leaves~\(1\)--\(2\) via \texttt{top\allowbreak Covol\allowbreak Slim2\_\allowbreak use\_\allowbreak without\_\allowbreak res\_\allowbreak cut} in \texttt{Principal\allowbreak Direct\_\allowbreak P.\allowbreak lean}. \texttt{Environment.\allowbreak add\allowbreak Decl\allowbreak Core} accepts \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} and \texttt{Alpoge\allowbreak Live\allowbreak Cut\allowbreak P.\allowbreak closed\allowbreak RH} with standard axioms only and \(3/21\) landmarks absent.
+\item \emph{Stage~2 (\texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka}):} Recompiles all \(897\) archive modules (\(495\) \(P|F\) + \(400\) DAG \(\mathrm{cm}\) + \(2\) non-DAG import bridges \texttt{CarFillE} and \texttt{Window\allowbreak Bound\allowbreak Of\allowbreak Literature\allowbreak Level}), eliminating all \(33/53\) dead fields of \(F\) and \texttt{Literature\allowbreak Rank\allowbreak NHypothesis.\allowbreak cm}. Live kernel BFS verifies \textbf{\(21/21\) landmarks absent} (\(+18\) flipped, including all \(15\) dead \(F\)-landmarks, \texttt{cm\_\allowbreak abelian\_\allowbreak inputs\_\allowbreak from\_\allowbreak literature}, \texttt{Gauss\allowbreak Manin\allowbreak Top.\allowbreak main}, and \texttt{serre\allowbreak Tate\allowbreak Good\allowbreak Reduction}) and \(-3{,}862\) archive-and-project declarations vs.\ Stage~1 (exceeding the \(3{,}680\)-declaration \(F+\mathrm{cm}\) simulation in \texttt{joint\_\allowbreak multicut\_\allowbreak bfs.\allowbreak json} by \(182\) declarations, plausibly due to lazily generated equation lemmas and the two non-DAG bridges).
+\item \emph{Stage~3 (\texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka\_\allowbreak stick}):} Reuses all \(897\) cached Stage-2 archive \texttt{.olean}s with \textbf{zero archive edits}, compiling only \(4\) project modules (\texttt{Principal\allowbreak Thm\allowbreak Bc\allowbreak One}, \texttt{Principal\allowbreak Direct\_\allowbreak PFCM\_\allowbreak Stick}, \texttt{Principal\allowbreak Supply}, \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak PFCM\_\allowbreak Stick}). Live kernel BFS verifies \textbf{\(27/27\) landmarks absent} (complete \(27\)-row matrix in Table~\ref{tab:landmarks-27}) and \(-222\) marginal (\(-4{,}084\) cumulative vs.\ Stage~1) archive-and-project declarations.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}>{\RA}p{2.7cm}rrrrrr@{}}
+\toprule
+Live-cut stage & Arch.\ mods & Proj.\ & \texttt{arch+proj} & Total decls & \texttt{arch+proj} & Absent \\
+ & (cumul.) & mods & decls & (\texttt{hSup}/\texttt{closedRH}) & mods & landmarks \\
+\midrule
+Stage~1 (\texttt{cut\_\allowbreak P\_\allowbreak hironaka}) & \(7\) & \(3\) & \(1{,}263{,}979\) & \(1{,}477{,}330\)/\(1{,}477{,}360\) & \(146{,}187\) & \(3/21\) \\
+Stage~2 (\texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka}) & \(897\)\textsuperscript{\dag} & \(3\) & \(1{,}260{,}117\) & \(1{,}473{,}424\)/\(1{,}473{,}454\) & \(145{,}643\) & \(21/21\) \\
+Stage~3 (\texttt{...\allowbreak \_\allowbreak hironaka\_\allowbreak stick}) & \(897\) (\(0\) new)\textsuperscript{\ddag} & \(4\) & \(1{,}259{,}895\) & \(1{,}473{,}199\)/\(1{,}473{,}229\) & \(145{,}601\) & \(27/27\)\textsuperscript{\S} \\
+\midrule
+\(\Delta\) (Stage~1 \(\to\) Stage~2) & \(+890\) & \(0\) & \(-3{,}862\) & \(-3{,}906\)/\(-3{,}906\) & \(-544\) & \(+18\) of \(21\) \\
+\(\Delta\) (Stage~2 \(\to\) Stage~3) & \(0\) & \(+1\) & \(-222\) & \(-225\)/\(-225\) & \(-42\) & \(6\) new \\
+\(\Delta\) (Stage~1 \(\to\) Stage~3) & \(+890\) & \(+1\) & \(-4{,}084\) & \(-4{,}131\)/\(-4{,}131\) & \(-586\) & \(+18\); \(6\) new \\
+\bottomrule
+\end{tabular}
+\caption{Measured progression across the three live zero-commit compilation stages (Tier~(A*, reported); audited in \texttt{Cut\allowbreak Closed\allowbreak RH*.\allowbreak audit.\allowbreak json}). Both roots (\texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} and \texttt{closedRH}) share identical \texttt{arch+proj} counts, pass \texttt{Environment.\allowbreak add\allowbreak Decl\allowbreak Core}, and use only \texttt{[propext, Classical.\allowbreak choice, Quot.\allowbreak sound]}. \textsuperscript{\dag}\(495\) \(P|F\) + \(402\) \(\mathrm{cm}\) archive modules. \textsuperscript{\ddag}Zero extra archive edits/compiles. \textsuperscript{\S}Six Stickelberger/\texttt{ThmBc} landmarks newly tracked in Stage~3 (all \(27/27\) present in the uncut DAG; Table~\ref{tab:landmarks-27}).}
+\label{tab:live-cut-progression}
+\end{table}
+
+\subsection{Reproducibility package, honest epistemic boundaries, and post-Stage-3 closures}
+\label{sec:livecut-repro}
+
+Quantitatively, removing \(4{,}084\) declarations represents \(0.323\%\) of the \(1{,}264{,}848\)-node DAG (\(4{,}953\) or \(0.392\%\) comparing Stage~3 directly to the Phase-1 cache; without an uncut live audit JSON, the \(869\)-declaration Stage-1 gap combines the Stage-1 cut with the \texttt{is\allowbreak Archive\allowbreak Or\allowbreak Project\allowbreak Mod} classifier boundary). The significance is methodological and structural: demonstrating complete absence of \(27\) named classical landmarks in a live kernel-checked RH cone on a \(32\,\mathrm{GB}\) machine.
+
+To make all three live cuts independently auditable and patch-reconstructible against the public upstream archive \texttt{79c751e0}, this release bundles:
+(1)~the \(27\)-file author project layer (\texttt{lean/\allowbreak project\_\allowbreak layer/}, \(2{,}550\) lines, \(0\) forbidden tokens: \(18\) modules in the transitive import closure of \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} plus \(9\) auxiliary/bridge modules) alongside the \(5\) \texttt{Alpoge\allowbreak Simplified/} support modules;
+(2)~all \(8\) Stage~1--3 project cut sources (\texttt{Principal\allowbreak Direct\_\allowbreak \{P,PFCM,PFCM\_\allowbreak Stick\}.\allowbreak lean}, \texttt{Principal\allowbreak Supply\_\allowbreak live.\allowbreak lean}, \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak \{P,PFCM,PFCM\_\allowbreak Stick\}.\allowbreak lean}, \texttt{Principal\allowbreak Thm\allowbreak Bc\allowbreak One.\allowbreak lean}): across all \texttt{receipts/}, \(25/32\) \texttt{source\_sha256} entries match bundled files directly (\(18\) Tier~(A)/diagnostic plus \(7\) Stage-2/3 live-cut entries; Stage-1 \texttt{Principal\allowbreak Direct\_P} and \texttt{Cut\allowbreak Closed\allowbreak RH\_P} have no receipt hash), while the remaining \(7/32\) (\texttt{slice\_\allowbreak frontend\_\allowbreak receipt\_P.\allowbreak json}) reproduce byte-for-byte from \texttt{79c751e0} via the Stage-1 patch (\(2\) modified, \(5\) untouched) after LF\(\to\)CRLF conversion;
+(3)~exact unified diffs (\texttt{stage1\_\allowbreak P\_\allowbreak archive\_\allowbreak 2files\_\allowbreak vs\_\allowbreak 79c751e0.\allowbreak patch}, \texttt{stage2\_\allowbreak PFCM\_\allowbreak archive\_\allowbreak 5files\_\allowbreak vs\_\allowbreak 79c751e0.\allowbreak patch}) and the ordered \(897\)-module manifest (\texttt{stage2\_\allowbreak 897\_\allowbreak modules.\allowbreak tsv}, recording upstream LF, cut LF, and Windows CRLF digests);
+(4)~per-object \texttt{.olean} SHA-256 manifests covering all \(900\) Stage-2 and \(4\) Stage-3 compiled cut objects (\texttt{stage2\_\allowbreak 900\_\allowbreak oleans\_\allowbreak sha256.\allowbreak tsv}, \texttt{stage3\_\allowbreak 4\_\allowbreak oleans\_\allowbreak sha256.\allowbreak tsv}); and
+(5)~the exact producer zero-commit frontend source (\texttt{tools/\allowbreak live\_\allowbreak cuts/\allowbreak Slice\allowbreak Frontend\allowbreak V2.\allowbreak lean}, alongside the earlier \texttt{tools/\allowbreak Slice\allowbreak Frontend\allowbreak V2\_\allowbreak OSS.\allowbreak lean} copy) and relocatable verifier/source-preparer (\texttt{tools/\allowbreak live\_\allowbreak cuts/\allowbreak run\_\allowbreak live\_\allowbreak cuts\_\allowbreak repro.\allowbreak py --\allowbreak verify-\allowbreak bundle}).
+
+\emph{Remaining epistemic boundaries:} Even with the project layer, diffs, and \(900{+}4\) \texttt{.olean} manifests bundled, all three live runs remain \textbf{Tier~(A*, reported)} because full recompilation still requires obtaining the external \(94\,\mathrm{GB}\) upstream archive \texttt{79c751e0}, generating the local \(\approx 51.8\,\mathrm{MB}\) \texttt{ModuleSetup} JSON mapping (not bundled due to size; see \texttt{patches/\allowbreak live\_\allowbreak cuts/\allowbreak README.\allowbreak md}), and executing an independent clean-machine replay. Furthermore, no live receipt hashes \texttt{Architecture\allowbreak Simplified.\allowbreak lean} or the other prebuilt support/project \texttt{.olean}s loaded by each stage; the historical audit JSONs record declaration names, \texttt{accepted: true}, axioms, and BFS counts without serializing the printed type expression \texttt{Riemann\allowbreak Hypothesis} (which appears verbatim in the bundled byte-matched \texttt{Cut\allowbreak Closed\allowbreak RH\_*.\allowbreak lean} sources); the original unbundled producer runners checked reused Stage-2 \texttt{.olean}s by existence and nonzero size (the per-object SHA-256 manifests were generated post-hoc from the intact build objects); and all live checks use Lean~4.33.1's C++ kernel without external export replay.
+
+\paragraph{Post-Stage-3 closure autopsy (Tier~(C)).}
+Beyond Stage~3, graph-simulated multi-cut sweeps (\texttt{receipts/\allowbreak computational/\allowbreak joint\_\allowbreak multicut\_\allowbreak bfs.\allowbreak json}) and a post-PFCM closure autopsy (\texttt{receipts/\allowbreak structural/\allowbreak next\_\allowbreak live\_\allowbreak cuts\_\allowbreak closures.\allowbreak json}) evaluate four further candidate cuts stacked onto the historical \(S_{895}\) comparison baseline (\(-3{,}751\) simulated declarations):
+\texttt{litloc+litaut} (\(-14\) realistic decls, \(400\)-module DAG-capped closure; \texttt{LitAut} overlay passed while \texttt{TopMainZj} hit a Windows file-read limit across \(157{,}602\) imports),
+\texttt{unused33} (\(-41\) realistic decls; \(6/6\) semantic-closure overlays passed, DAG-capped closure \(17{,}308\) archive modules, uncapped up to \(20{,}877\)), and
+\texttt{fsch} (\(-23\) realistic decls; both overlays passed, DAG-capped closure \(3{,}146\) archive modules, uncapped up to \(6{,}458\)).
+Combined with \texttt{stick} (\(-231\) simulated vs.\ \(-222\) live-compiled in Stage~3), these reach \(4{,}060 = 3{,}751 + 309\) simulated vanished declarations and \(23 = 19 + 4\) of the \(1{,}887\) \texttt{Principal\allowbreak Surface} names, confirming diminishing returns beyond Stage~3 relative to the rebuild cost.
+
+% ============================================================================
+\section{Refined-DAG Mathlib extraction map}
+\label{sec:extraction}
+% ============================================================================
+
+A major practical payoff of auditing a million-declaration proof archive is locating self-contained mathematical libraries that can be extracted independently of the RH scaffolding and contributed upstream to Mathlib.
+A deterministic modularity scan (\texttt{tools/\allowbreak live\_\allowbreak cuts/\allowbreak mathlib\_\allowbreak extraction\_\allowbreak scanner.\allowbreak py}; compact summary in \texttt{receipts/\allowbreak structural/\allowbreak mathlib\_\allowbreak extraction\_\allowbreak summary.\allowbreak json}, Tier~(B)) first resolved a subtle artifact of Lean~4's compiler: \(15{,}876\) nodes in the raw DAG are lazily generated equation, congruence, or splitter lemmas (\texttt{.eq\_N}, \texttt{.congr\_simp}, \texttt{.splitter}, \texttt{.eq\_def}, \texttt{.induct}) attributed to the first importing module that forces them rather than to their defining module.
+Re-attributing \(8{,}249\) lazy lemmas to their base declaration's module (\(23{,}445\) raw edges, rule~R1) and removing \(96\) foreign sink artifacts (\(229\) raw edges, rule~R2) yields a refined DAG of \(1{,}264{,}752\) reachable declarations and \(14{,}075{,}317\) directed edges.
+Cross-checking actual Lean \texttt{import} headers across \(17\) uncapped candidates reduces impossible ``not covered by imports'' closure modules from \(7\) (raw DAG) to \textbf{\(0\)} (refined DAG).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}>{\RA}p{7.1cm}rrrrr@{}}
+\toprule
+Refined-DAG subgraph prefix (\texttt{sorry = 0, axiom = 0}) & Decls & Main & Mods & \(|\partial_{\mathrm{out}}|\) & Closure \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Headline near-isolated flagship library (\(1\) external archive dependency, \(806\)-byte module):}} \\
+\texttt{Development.\allowbreak Resolution\allowbreak Of\allowbreak Singularities} & \(10{,}308\) & \(8{,}731\) & \(499\) & \(1\) & \(4\) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Largest zero-external-archive-dependency subgraphs (\(14\) total; \(13\) non-nested, \(5{,}343\) decls):}} \\
+\texttt{Ground\allowbreak Theory.\allowbreak Tate\allowbreak Cohomology} & \(1{,}165\) & \(656\) & \(50\) & \(0\) & \(0\) \\
+\texttt{Development.\allowbreak Automorphic\allowbreak Arithmetic.\allowbreak Integral\allowbreak Casts.\allowbreak Crystalline\allowbreak Periods} & \(770\) & \(433\) & \(14\) & \(0\) & \(0\) \\
+\texttt{Formalism.\allowbreak Sharp\allowbreak Restriction....\allowbreak Quotient\allowbreak Shift\allowbreak Irreducible}\textsuperscript{\dag} & \(573\) & \(357\) & \(22\) & \(0\) & \(0\) \\
+\texttt{Development.\allowbreak Resolution\allowbreak Of\allowbreak Singularities.\allowbreak Foundations} & \(461\) & \(413\) & \(20\) & \(0\) & \(0\) \\
+\texttt{Reciprocity\allowbreak Theory.\allowbreak Reductive\allowbreak Groups....\allowbreak Semiabelian\allowbreak Schemes} & \(432\) & \(334\) & \(16\) & \(0\) & \(0\) \\
+\texttt{Ground\allowbreak Theory.\allowbreak Function\allowbreak Field} & \(312\) & \(194\) & \(10\) & \(0\) & \(0\) \\
+\texttt{Formalism.\allowbreak Local\allowbreak To\allowbreak Global....\allowbreak Hermitian\allowbreak Block\allowbreak Frames} & \(303\) & \(221\) & \(21\) & \(0\) & \(0\) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Selected high-value low-dependency candidates from Rule~A shortlist (\texttt{lit\_share = 0}):}} \\
+\texttt{Ground\allowbreak Theory.\allowbreak Arithmetic\allowbreak Geometry} & \(3{,}838\) & \(2{,}526\) & \(163\) & \(5\) & \(9\) \\
+\texttt{Reciprocity\allowbreak Theory.\allowbreak Dual\allowbreak Lattices} & \(2{,}282\) & \(1{,}752\) & \(172\) & \(2\) & \(2\) \\
+\texttt{Formalism.\allowbreak Mahler\allowbreak Measure} & \(1{,}855\) & \(1{,}373\) & \(46\) & \(6\) & \(11\) \\
+\texttt{Reciprocity\allowbreak Theory.\allowbreak L2\allowbreak Dbar\allowbreak Estimates} & \(1{,}499\) & \(1{,}352\) & \(158\) & \(4\) & \(16\) \\
+\texttt{Ground\allowbreak Theory.\allowbreak Automorphic\allowbreak Forms.\allowbreak Partial\allowbreak Differential} & \(744\) & \(539\) & \(22\) & \(2\) & \(2\) \\
+\texttt{Ground\allowbreak Theory.\allowbreak Local\allowbreak Fields.\allowbreak Abstract\allowbreak Local\allowbreak Reciprocity} & \(578\) & \(459\) & \(21\) & \(2\) & \(2\) \\
+\texttt{Development.\allowbreak Automorphic\allowbreak Arithmetic.\allowbreak Cyclotomic\allowbreak Bounds.\allowbreak Class\allowbreak Number\allowbreak Bounds} & \(542\) & \(422\) & \(67\) & \(3\) & \(6\) \\
+\bottomrule
+\end{tabular}
+\caption{Refined-DAG Mathlib extraction shortlist (\(|S| \ge 200\), Tier~(B); full \(14\) zero-dep and \(25\) Rule-A entries in \texttt{receipts/\allowbreak structural/\allowbreak mathlib\_\allowbreak extraction\_\allowbreak summary.\allowbreak json}). Column ``Main'' counts non-auxiliary declarations; \(|\partial_{\mathrm{out}}|\) and ``Closure'' count external archive declarations outside \(S\) (Mathlib/Std/Init/Lean excluded). \textsuperscript{\dag}Contains nested zero-dep subgraph \texttt{Noetherian\allowbreak Quotient\allowbreak Calc} (\(525\) decls, \(20\) mods).}
+\label{tab:extraction-map}
+\end{table}
+
+Three key findings emerge from Table~\ref{tab:extraction-map}:
+\begin{enumerate}
+\item \emph{Fourteen zero-external-archive-dependency subgraphs:} Deduplicated by node set with \(|S| \ge 200\), exactly \(14\) subgraphs satisfy \(|\partial_{\mathrm{out}}(S)| = 0\) with regex-audited \texttt{sorry = 0} and \texttt{axiom = 0} (removing one nested pair leaves \(13\) non-nested subgraphs covering \(5{,}343\) declarations; overall, \(70\) subgraphs have \(|\partial_{\mathrm{out}}| \le 20\), \(136\) have \(\le 50\), and \(243\) have \(\le 100\), alongside \(63\) single-entry Lengauer--Tarjan dominator cones with \(|\partial_{\mathrm{out}}| \le 20\) out of \(4{,}534\) cones with \(|D(v)| \ge 200\)).
+\item \emph{Hironaka's resolution library as a single-dependency unit:} \texttt{Development.\allowbreak Resolution\allowbreak Of\allowbreak Singularities} (\(10{,}308\) declarations, \(8{,}731\) non-auxiliary, \(499\) files, regex-audited \texttt{sorry = 0}, \texttt{axiom = 0}) depends on \emph{exactly one} external archive declaration on the refined DAG (\texttt{saturation\allowbreak By\allowbreak Powers}, transitive closure \(4\) declarations inside a single \(806\)-byte module; closure ratio \(10{,}308/10{,}312 \approx 0.9996\)), whereas the raw DAG showed a spurious second dependency (\texttt{Ideal\allowbreak Sheaf\allowbreak Data.\allowbreak mk\allowbreak Of\allowbreak Mem\allowbreak Support\allowbreak Iff.\allowbreak congr\_\allowbreak simp}) eliminated by rule~R1.
+\item \emph{Strict graph-versus-build caveat:} Declaration-DAG modularity is a necessary filter, not a standalone Lake compilation guarantee. The DAG does not track notations, macros, \texttt{@[simp]}/\texttt{@[instance]} attributes, or \texttt{open} scopes; among the \(10\) of \(14\) zero-dep subgraphs checked in \texttt{import\_\allowbreak crosscheck\_\allowbreak refined}, \(9\) still retain \(1\)--\(17\) direct outside archive \texttt{import} headers (requiring header cleanup before standalone compilation); every checked gem imports all of \texttt{Mathlib}; and statement-heavy \texttt{Published*} directories encode hypothesis interfaces rather than proofs. Standalone Lake compilation of extracted candidates remains an immediate engineering next step.
+\end{enumerate}
+
+% ============================================================================
+\section{Case Study~1: Fixed-base Moser host construction and \texorpdfstring{$K$-level $p$-adic lifting}{K-level p-adic lifting}}
+\label{sec:behrend}
+% ============================================================================
+
+Audit finding~A2 (Section~\ref{sec:blueprint-autopsies}) highlights two distinct appearances of the number two in Alp\"oge's Frobenius-orbit layer: the host construction excludes three collinear points with bounded signed coefficients (\texttt{NoRel}), and the downstream lattice argument uses the resulting cap of two thick places per short window.
+This first standalone case study extracts three archive-free, three-kernel (five-run) pure-Mathlib modules (\texttt{Sphere\allowbreak Free\allowbreak Behrend}, \texttt{KLevel\allowbreak PAdic\allowbreak Interpolation}, \texttt{KLevel\allowbreak Chain\allowbreak IIArcs}; \(1{,}325\) lines, \(37\) exported targets, Tier~(A)) analyzing both layers cleanly.
+
+\paragraph{Heuristic motivation for larger \(K\) (Tier~(C)).}
+In a Bernoulli subset of \(\ZZ/n\ZZ\) of density~\(p\), there are of order \(n^2\) choices of start and step; for windows of \(L\) distinct positions, a union bound over \((K+1)\)-subsets gives an expected bad-window count of at most \(n^2\binom{L}{K+1}p^{K+1}\), yielding density scale \(n^{-2/(K+1)}/L\) up to \(K\)-dependent factors.
+Ignoring \(1/L\), matching \(p = x^{-\varepsilon}\) at \(n \asymp x^{2+8\varepsilon}\) requires \(n^{-2/(K+1)} \ge p\), i.e.\ \(2(2+8\varepsilon)/(K+1) \le \varepsilon\), or equivalently \(K + 1 \ge 4/\varepsilon + 16\).
+This heuristic applies strictly to random hosts and gives no density upper bound for deterministic constructions.
+
+\subsection{A fixed-base Moser quadratic digit and the explicit constant \texorpdfstring{$C=12$}{C=12}}
+\label{sec:moser-c12}
+
+For a finite \(T \subset \NN\), the predicate \texttt{NoRel} requires
+\[
+  j(s_2 - s_1) \ne i(s_3 - s_1)
+\]
+for every ordered triple of distinct elements of~\(T\) and all distinct integers \(i, j\) with \(0 < |i|, |j| \le L\).
+Restricting to positive \(1 \le i < j \le L\) loses information: for \(T = \{0, 2, 5\}\), the positive proper ratios are \(2/5\) and \(3/5\) (denominator~\(5\)), yet at \(L = 3\) the triple \((2, 0, 5)\) satisfies \(3(0 - 2) = (-2)(5 - 2)\).
+
+\begin{lemma}[Balanced radix with unrestricted top coefficient; \texttt{balanced\_\allowbreak base\_\allowbreak unique}, Tier~(A)]
+Let \(B\) be a positive integer. If \(2|c_m| < B\) for \(0 \le m < r\) and \(\sum_{m<r} c_m B^m + t B^r = 0\) with integer coefficients, then every \(c_m\) and~\(t\) vanish.
+\end{lemma}
+
+\begin{proof}
+For \(r > 0\), reduction modulo~\(B\) gives \(B \mid c_0\), hence \(c_0 = 0\). Dividing by~\(B\) inductively removes all \(r\) lower coefficients, leaving \(t = 0\).
+\end{proof}
+
+\begin{theorem}[Signed digit construction; \texttt{Sphere\allowbreak Free\allowbreak Behrend}, Tier~(A)]
+For integers \(L, d \ge 1\), \(r \ge 0\), put \(B = 4Ld\). For \(a \in \{0, \dots, d-1\}^r\), define
+\[
+  Q(a) = \sum_{m<r} a_m^2, \qquad
+  s(a) = \sum_{m<r} a_m B^m + Q(a) B^r, \qquad
+  T_{L,d,r} = \operatorname{im}(s).
+\]
+Then \(|T_{L,d,r}| = d^r\), every element is strictly less than \((r+1)d^2 B^r\), and \texttt{NoRel} holds at level~\(L\). At \(L = 2\) the set contains no nonconstant three-term arithmetic progression.
+\end{theorem}
+
+\begin{proof}
+In \(s(a) - s(b)\) the lower coefficients have magnitude at most \(d - 1 < B/2\), so the radix lemma gives injectivity even when \(Q(a) \ge B\). The lower digits sum to less than \(B^r\) and \(Q(a) \le r(d-1)^2\), giving the range bound.
+If a forbidden relation held for \(s_\nu = s(a^\nu)\), setting \(u = a^2 - a^1\) and \(w = a^3 - a^1\) yields \(|j u_m - i w_m| \le 2L(d-1) < B/2\). The radix lemma forces \(ju = iw\) and \(D := j(Q(a^2) - Q(a^1)) - i(Q(a^3) - Q(a^1)) = 0\). Expanding about \(a^1\) cancels the linear terms and gives
+\[
+  0 = jD = j^2 \sum_{m<r} u_m^2 - ij \sum_{m<r} w_m^2 = i(i - j) \sum_{m<r} w_m^2,
+\]
+forcing \(w = 0\) contrary to \(s_3 \ne s_1\). Taking \(i = 1, j = 2\) excludes \(s_1 + s_3 = 2s_2\).
+\end{proof}
+
+\begin{theorem}[Host density; \texttt{sphere\allowbreak Free\_\allowbreak host\allowbreak Thick\allowbreak Exists\_\allowbreak const\_\allowbreak twelve}, Tier~(A)]
+\label{thm:host-c12}
+For every integer \(L \ge 2\) and \(n \in \NN\), there exists a finite \(T \subset \NN\) satisfying \texttt{NoRel} at level~\(L\), with
+\[
+  4Ls < n \quad (s \in T), \qquad
+  |T| \ge \frac{n}{L} \exp\!\left(-12\sqrt{\log n\,\log L}\right).
+\]
+At \(n = 0\) the right-hand side is interpreted as zero.
+\end{theorem}
+
+\begin{proof}
+At \(n = 0\) take \(T = \emptyset\). For \(n \ge 1\) with \(\log n \le 144\log L\), the singleton \(\{0\}\) suffices since \(12\sqrt{\log n\,\log L} \ge \log n\). Otherwise set
+\[
+  \begin{aligned}
+  H &= \log(4L), & A &= \sqrt{\log n / H}, & r &= \lfloor A \rfloor,\\
+  D &= (4L)^{r+1}(r+1), & M &= (n/D)^{1/(r+2)}, & d &= \lfloor M \rfloor.
+  \end{aligned}
+\]
+Because \(L \ge 2\) implies \(4L \le L^3\), one has \(H \le 3\log L\), so \(A > \sqrt{144/3} = 4\sqrt{3} > 6\).
+Since \(r + 1 \le (4L)^r\), \(\log D \le (2r+1)H\), giving \(\log(n/D) \ge (A^2 - 2A - 1)H \ge (r+2)\log 2\), so \(M \ge 2\) and \(d \ge M/2\).
+The range estimate together with \(D d^{r+2} \le n\) gives \(4Ls < n\).
+Using \(r \le A < r + 1\) and \(AH = \sqrt{H\log n} \le \sqrt{3}\sqrt{\log n\,\log L}\), the logarithmic density loss of \(d^r \ge (M/2)^r\) satisfies
+\[
+  \log n - r\log d
+  \le \frac{2\log n}{r+2} + \frac{r\log D}{r+2} + r\log 2
+  \le (2 + 3 + 1)AH
+  \le 6\sqrt{3}\sqrt{\log n\,\log L}.
+\]
+Because \(6\sqrt{3} \approx 10.3923\) and \(\log n > 144\log L\), the remaining margin satisfies
+\[
+  (12 - 6\sqrt{3})\sqrt{\log n\,\log L}
+  > 1.6 \cdot 12 \log L > \log L,
+\]
+which absorbs the factor \(1/L\) upon exponentiation.
+\end{proof}
+
+\paragraph{Comparison to classical constants and the archive witness.}
+Storing a sum of squares in higher radix blocks to avoid Euclidean sphere selection is a direct descendant of Moser's construction for non-averaging sets~\cite[\S2, pp.~246--248]{moser1953} (and see Ruzsa~\cite[Theorem~2.3]{ruzsa1993} for invariant linear equations of type \((\ell, 1)\), of which each single signed \texttt{NoRel} relation is an instance).
+Here that mechanism is formulated in fixed base \(B = 4Ld\) for the signed predicate \texttt{NoRel}, placing \(C = 12\) directly in the formal Lean type.
+As a Tier~(C) source-reference comparison (\texttt{receipts/\allowbreak computational/\allowbreak host\_\allowbreak thick\_\allowbreak archive\_\allowbreak ref.\allowbreak json}), revision \texttt{79c751e0} (\texttt{Thick\allowbreak Exists.\allowbreak lean:181--\allowbreak 184}) instantiates the same predicate with witness \(C = 32\) via Euclidean sphere selection.
+No claim of additive-combinatorial optimality is made: at \(L = 2\), Theorem~\ref{thm:host-c12} yields exponent \(12\sqrt{\log 2}\sqrt{\log n} \approx 9.99\sqrt{\log n}\), whereas Behrend's classical \(3\)-AP-free construction~\cite{behrend1946} achieves \(2\sqrt{2\log 2}\sqrt{\log n} \approx 2.35\sqrt{\log n}\) (improving \(C = 12\) over \(C = 32\) is a simple deterministic sharpening inside the archive's specification).
+
+\subsection{\texorpdfstring{$K$-level $p$-adic interpolation}{K-level p-adic interpolation}, Chain~II arc costs, and Smith normal forms}
+\label{sec:klevel}
+
+Let \(J\) be an ideal in a commutative ring~\(S\). Multiplying \(Ax \in J^K\) by \(\operatorname{adj}(A)\) gives \(\det(A)x \in J^K\); the same argument applies to a selected square minor when omitted coordinates lie in~\(J\), yielding Vandermonde divisibility \(\prod_{i<j}(\alpha_j - \alpha_i) c_k \in J\) for polynomial evaluations \(\sum_{k<K} c_k \alpha_i^k \in J\) (\texttt{KLevel\allowbreak PAdic\allowbreak Interpolation}, Tier~(A)).
+
+\begin{theorem}[Scaled simultaneous interpolation; \texttt{k\allowbreak Level\_\allowbreak const\allowbreak Lift\_\allowbreak of\_\allowbreak pairwise\_\allowbreak power}, Tier~(A)]
+For ideals \(J_0, \dots, J_{K-1}\) of \(S\) (\(K \ge 1\)), suppose \(\varpi^d \in J_i + J_j\) for all \(i \ne j\). Then every tuple \(c \in S^K\) admits a simultaneous lift \(f \in S\) satisfying
+\[
+  f \equiv \varpi^{(K-1)d} c_i \pmod{J_i} \qquad (0 \le i < K).
+\]
+\end{theorem}
+
+\begin{proof}
+Write \(r_{ij} = u_{ij} + v_{ij}\) with \(u_{ij} \in J_i\), \(v_{ij} \in J_j\) for \(i \ne j\). Then \(E_i := \prod_{j\ne i} v_{ij}\) vanishes modulo every \(J_j\) (\(j \ne i\)) and equals \(\prod_{j\ne i} r_{ij}\) modulo~\(J_i\). Setting \(f = \sum_i c_i E_i\) with \(r_{ij} = \varpi^d\) yields the claim.
+\end{proof}
+
+At \(K = 2\), unscaled lifting is equivalent to \(c_1 - c_0 \in J_0 + J_1\). At \(K = 3\) with ideals \((X), (X-2), (X-4) \subset \ZZ[X]\), the tuple \((0, 2, 0)\) passes every pairwise test yet has no unscaled interpolant (since \(X(X-4)\) evaluates to \(-4\) at \(X = 2\)), whereas the doubled tuple lifts via \(-X(X-4)\) (\texttt{k3\_\allowbreak pairwise\_\allowbreak compatible\_\allowbreak not\_\allowbreak globally\_\allowbreak liftable}, \texttt{k3\_\allowbreak scaled\_\allowbreak lift\_\allowbreak exists}, Tier~(A)).
+
+In \texttt{KLevel\allowbreak Chain\allowbreak IIArcs} (Tier~(A)), the Boolean predicate \texttt{WordShape} accepts constant words and words whose final letter is the sole exception to a constant prefix: it covers all words of length \(\le 2\), exactly \(4\) of \(2^k\) words for \(k = 3, 4, 5\) (\texttt{card\_\allowbreak shapes\_\allowbreak four}, \texttt{card\_\allowbreak shapes\_\allowbreak five}), and rejects alternating words of every length \(\ge 3\) (imposing no size inequalities).
+Cutting a cyclic word of length \(n > 0\) at thin positions when \(R\) consecutive thick positions are forbidden yields arc lengths \(d_c \le R\) with \(\sum_c d_c = n\), hence \(\sum_c m r_c (d_c + 1) \le (R+1)mn\) for \(0 \le r_c \le d_c\) and local count \(d_c + (d_c+1)j_c \le R + (R+1)RS_0\) when \(j_c \le d_c S_0\) (\texttt{arith\_R}, \texttt{kappa\_\allowbreak window\_\allowbreak card}).
+Both the alternating per-cut lattice bound \(\mathrm{PerCutAlt}(R, c_1)\) for \(R \ge 4\) and the passage to functorial lifts in \texttt{ThmEFull} remain open.
+
+\begin{proposition}[All-\(K\) Smith normal form of \(\Lambda_K\), Tier~(C)]
+\label{prop:smith-all-k}
+Let \(\Lambda_K \subset \ZZ_2^K\) be the evaluation image of \(\ZZ_2[[X]]\) at nodes \(x_i = 2i\) (\(0 \le i < K\)). For every \(K \ge 1\), the \(2\)-adic Smith invariant valuations of \(\Lambda_K\) are \(a_j = j + v_2(j!)\) (\(0 \le j < K\)), and the least \(e\) with \(2^e \ZZ_2^K \subseteq \Lambda_K\) is
+\[
+  e(K) = (K - 1) + v_2((K - 1)!) = 2(K - 1) - s_2(K - 1),
+\]
+where \(s_2\) is the binary digit sum.
+\end{proposition}
+
+\begin{proof}
+In the monic Newton basis \(P_j(X) = \prod_{m=0}^{j-1}(X - 2m)\) (\(0 \le j < K\)), which is unimodular over~\(\ZZ_2\), evaluation at \(x_i = 2i\) gives \(P_j(2i) = 2^j j! \binom{i}{j}\), factoring the \(K \times K\) evaluation matrix as \(L \cdot \operatorname{diag}(2^j j!)_{j=0}^{K-1}\) with \(L_{ij} = \binom{i}{j}\) lower unitriangular (specializing Miller and Stanton~\cite[arXiv:1704.03539 v1, \S7, Theorem~7]{miller2018} at \(a = 2, q = 1\)). Because \(2^j j! \mid 2^{j+1}(j+1)!\), the diagonal entries are the invariant factors, with valuations \(a_j = j + v_2(j!)\). Modulo \(\prod_{i=0}^{K-1}(X - 2i)\), every polynomial evaluation lies in this closed finite-rank \(\ZZ_2\)-lattice, so \(\Lambda_K\) equals the polynomial image; Legendre's formula gives \(e(K) = a_{K-1} = 2(K-1) - s_2(K-1)\).
+\end{proof}
+
+Table~\ref{tab:lambda-k} compares Proposition~\ref{prop:smith-all-k} against the uniform pairwise-resultant bound \((K-1)d\) through \(K = 8\).
+A companion Tier~(C) FLINT study of \texttt{PhiData} (\(133\) Smith normal form runs across three JSON receipts: \(109\) recursive-family runs for ideals \((p_{s_i}^{b_i})\) with \(p_0 = X\), \(p_{s+1} = \ell + (p_s - \ell)p_s^{\ell-1}\), and \(24\) cyclotomic runs over \(111\) distinct labelled inputs) exhibits cases where the uniform bound is sharp (e.g.\ \(\ell = 5\), levels \(0,1,2\), \(B = 3\) gives \(d = 3\) and valuations \(0, 3, 6\), defect~\(3\) for pairwise-compatible tuples).
+Finally, a Tier~(C) Mellin-continuation argument~\cite{titchmarsh1986} shows that \(\psi(x) - x = O_\varepsilon(x^{\theta+\varepsilon})\) forces \(\theta \ge 1/2\), so any free-parameter balance \(x^\varepsilon(x/m^a + m^c)\) requires \(c/(a+c) \ge 1/2\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}r l r r r@{}}
+\toprule
+\(K\) & Smith valuations of \(\Lambda_K\) & \(v_2(\mathrm{index})\) & \(e(K)\) & \((K-1)d\) \\
+\midrule
+2 & \(0,1\) & 1 & 1 & 1 \\
+3 & \(0,1,3\) & 4 & 3 & 4 \\
+4 & \(0,1,3,4\) & 8 & 4 & 6 \\
+5 & \(0,1,3,4,7\) & 15 & 7 & 12 \\
+6 & \(0,1,3,4,7,8\) & 23 & 8 & 15 \\
+7 & \(0,1,3,4,7,8,10\) & 33 & 10 & 18 \\
+8 & \(0,1,3,4,7,8,10,11\) & 44 & 11 & 21 \\
+\bottomrule
+\end{tabular}
+\caption{Exact \(2\)-adic Smith normal form valuations of \(\Lambda_K \subset \ZZ_2^K\) at \(x_i = 2i\) (Tier~(C)) versus the uniform pairwise bound \((K-1)d\) (\(d = \max_{i<j} v_2(x_i - x_j)\)).}
+\label{tab:lambda-k}
+\end{table}
+
+% ============================================================================
+\section{Case Study~2: Positive \texorpdfstring{$L$-function}{L-function} window criteria and sub-polynomial barriers}
+\label{sec:selberg}
+% ============================================================================
+
+This second standalone case study extracts six archive-free, three-kernel (five-run) modules (\texttt{Generalized\allowbreak Window\allowbreak RH}, \texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH}, \texttt{Dedekind\allowbreak And\allowbreak Dirichlet\allowbreak Windows}, \texttt{Abelian\allowbreak Dedekind\allowbreak Windows}, \texttt{Sub\allowbreak Polynomial\allowbreak Window\allowbreak RH}, \texttt{Sub\allowbreak Poly\allowbreak Zeta\allowbreak Density\allowbreak Barriers}; \(5{,}760\) lines, \(84\) exported targets, Tier~(A)) analyzing the analytic window half of Alp\"oge's architecture.
+Part~\ref{sec:pos-l-windows} formalizes localized Landau window criteria equivalent to RH for \(\zeta\) and conditional GRH transfers for positive \(L\)-functions and abelian products; Part~\ref{sec:subpoly} investigates the sub-polynomial regime \(W(U) = o(U)\), developing the superoscillation block construction and pole-budget width obstruction that constitute the paper's most original analytic material.
+
+\subsection{Localized Landau window criteria for \texorpdfstring{$\zeta$}{zeta} and positive \texorpdfstring{$L$-functions}{L-functions}}
+\label{sec:pos-l-windows}
+
+With von Mangoldt's function \(\Lambda\) and Euler's constant \(\gamma_{\mathrm{EM}}\), define the centered ramp sum for~\(\zeta\) at \(y \ge 1\) by
+\[
+  \Gz(y) = \sum_{1 \le n \le y} \Lambda(n)(y/n - 1) - y\log y + (1 + \gamma_{\mathrm{EM}})y.
+\]
+For \(\lambda > 1\), write \(\mathcal{W}_\lambda(G)\) if for every \(1/2 < \theta < 1\) there exists a uniform \(C_\theta\) such that for every \(Y_0\) some \(Y \ge \max(Y_0, 1)\) satisfies \(G(y) \le C_\theta y^\theta\) on \([Y, Y^\lambda]\).
+In classical literature, the contrapositive of Kaczorowski and Pintz's localized oscillation theory~\cite[Theorem~1]{kaczorowski1986} (extended in~\cite[Theorem, Corollary~1]{kaczorowski1987}) already gives ineffective power-interval zero-free transfers for arbitrary \(\lambda = 1/(1-\varepsilon) > 1\); within Alp\"oge's framework, both Jaswal~\cite[Theorem~3.2]{jaswal2026} and Slijep\v{c}evi\'c~\cite[Proposition~2.2]{hexagon2611} state the arbitrary \(\lambda > 1\) transfer (with Slijep\v{c}evi\'c highlighting \([Y, Y^{3/2}]\) in the outline).
+
+\begin{theorem}[Window criteria equivalent to RH for \(\zeta\); \texttt{RH\_\allowbreak iff\_\allowbreak one\allowbreak Sided\allowbreak Windows\allowbreak Lambda}, Tier~(A)]
+For every \(\lambda > 1\), \(\mathrm{RH}\) is equivalent to \(\mathcal{W}_\lambda(\Gz)\). More precisely, a cofinal upper bound with one fixed \(0 < \theta < 1\) and constant~\(C\) excludes every zero with \(\RePart s > \theta\), \(s \ne 1\).
+\end{theorem}
+
+\begin{proof}
+The forward implication follows from the global RH ramp bound \(|\Gz(y)| \ll_\varepsilon y^{1/2+\varepsilon}\). Conversely, \texttt{zeta\_\allowbreak zero\allowbreak Free\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows} applies the localized Landau argument to the Mellin transform of~\(\Gz\), excluding zeros with \(\RePart s > \theta\) for any \(1/2 < \theta < \min(1, \RePart s)\); functional-equation symmetry excludes \(\RePart s < 1/2\) as well.
+\end{proof}
+
+\paragraph{Explicit localization witnesses, Cram\'er threshold, and Erlang peak obstruction.}
+For \(\delta = \lambda - 1 > 0\), the existential theorem \texttt{landau\_\allowbreak tails\_\allowbreak general} constructs witnesses \(\ell = 2 + 6/\delta\), \(\sigma = \ell(1+\delta)(2+\ell) = 36/\delta^2 + 72/\delta + 44 + 8\delta\), \(k = \lceil(1+\delta/2)\sigma U\rceil\), and \(C_\delta = e/(\sigma - 2 - \ell) + 1/(\sigma - 2 + \ell)\), giving \(\int_{(0,\infty)\setminus[U,(1+\delta)U]} u^k e^{(2-\sigma)u}/k!\,du \le C_\delta \sigma^{-k}\).
+In Tier~(C) Cram\'er asymptotics with \(J(t) = t - 1 - \log t\), \(a_- = (1+\delta/2)^{-1}\), \(a_+ = (1+\delta)(1+\delta/2)^{-1}\), and \(t_\pm = a_\pm(1 - 2/\sigma)\), cancelling \(-\log(1 - 2/\sigma)\) against \(\log(\sigma/(\sigma-2))\) gives the exact identity \(J(t) - \log(\sigma/(\sigma-2)) = J(a) - 2a/\sigma\) and closed-form asymptotic rate boundary
+\[
+  \sigma_{\mathrm{rate}}(\delta) = \max\!\left\{\frac{2a_-}{J(a_-)},\; \frac{2a_+}{J(a_+)}\right\}.
+\]
+As \(\delta \downarrow 0\), \(\sigma_{\mathrm{rate}}(\delta) = (16/\delta^2)(1 + O(\delta))\) and \(\sigma/\sigma_{\mathrm{rate}}(\delta) = \frac{9}{4}(1 + \delta/6 + O(\delta^2)) \to 9/4\) (e.g.\ \(\sigma(1) = 160\) vs.\ \(\sigma_{\mathrm{rate}}(1) \approx 58.413867\), ratio \(2.739076\); \(\sigma(1/64) = 152{,}108.125\) vs.\ \(\sigma_{\mathrm{rate}}(1/64) \approx 67{,}426.443643\), ratio \(2.255912\); archived with finite-\(U\) log-space scans in \texttt{receipts/\allowbreak computational/\allowbreak ALPOGE\_\allowbreak FRONTIERS\_\allowbreak RECEIPT.\allowbreak json}).
+Two companion Tier~(A) facts in \texttt{Generalized\allowbreak Window\allowbreak RH} record: (i)~a minimax model \(\min_{m>0}\max(x/m, m^\gamma) = x^{\alpha^*(\gamma)}\) with \(\alpha^*(\gamma) = \gamma/(1+\gamma)\) transferring to zero-freeness above \(\alpha^*(\gamma)\); and (ii)~an elementary Erlang obstruction showing \(a_k = k^k e^{-k}/k! \le 2/\sqrt{k}\) (\texttt{poisson\_\allowbreak peak\_\allowbreak le}, via \(a_{k-r}/a_k \ge 1 - r(r-1)/(2k) \ge 1/2\) for \(r \le \lfloor\sqrt{k}\rfloor\)), so at fixed \(\sigma\) any log-interval of length \(h = o(\sqrt{k})\) carries Erlang mass at most \(2\sigma h/\sqrt{k} \to 0\).
+
+\paragraph{Universal arbitrary-pole (\(m \ge 1\)) Mellin--Laplace engine.}
+In \texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH} (cf.~\cite{landau1905,selberg1992}), a \texttt{Positive\allowbreak LFunction\allowbreak Data} record packages \(L(s)\), nonnegative weights \(\Lambda_D(n) \ge 0\) (\(\Lambda_D(0) = 0\)), pole order \(m \ge 1\), and \(\gamma_D \in \RR\) such that \(H(s) = (s-1)^m L(s)\) extends to an entire function with \(H(1) \ne 0\), \(H'(1)/H(1) = \gamma_D\), \(L(s) \ne 0\) on \(\RePart s \ge 1\) off \(s = 1\), \(-L'/L = \sum \Lambda_D(n) n^{-s}\) absolutely on \(\RePart s > 1\), and \(S_D(y) := \sum_{1 \le n \le y} \Lambda_D(n)(y/n - 1) = O(y^2)\), with centered ramp \(G_D(y) := S_D(y) - m y\log y + (m + \gamma_D)y\).
+
+\begin{lemma}[Center choice, unique nearest pole, and Cauchy remainder; Tier~(A) via dependency closure]
+\label{lem:landau-pole}
+(These three helper lemmas in \texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH.\allowbreak lean} are not listed as separate top-level export targets, but are pulled directly into the exported three-kernel dependency closure of Theorem~\ref{thm:mellin-transfer} below.)
+Let \(Z \subset \{0 < \RePart w < 1\}\) be the discrete zero set of \(L\), forming the simple-pole set of \(\Phi_D\) on \(\RePart s > 0\) with nonzero residues \(c_w\), and fix \(\sigma > 2\), \(0 < \theta < 1\). If \(\rho_0 \in Z\) has \(\RePart\rho_0 > \theta\), then:
+\begin{enumerate}
+\item[(a)] (\texttt{landau\_\allowbreak dichotomy\_\allowbreak s}) Either (i)~there exist \(D \le \sigma - \theta\) and \(\rho_1 \in Z\) with \(Z \cap B(\sigma, D) = \emptyset\) and \(\sigma - \RePart\rho_1 < D\), or (ii)~there exist a real zero \(\beta \in (\theta, 1)\) in~\(Z\) and \(r \in (\sigma - \beta, \sigma - \theta]\) with \(Z \cap B(\sigma, r) = \{\beta\}\).
+\item[(b)] (\texttt{landau\_\allowbreak nearest\_\allowbreak s}) In case~(i), with \(\varepsilon = \tfrac12\min(D - (\sigma - \RePart\rho_1), \sigma - D) > 0\), all but finitely many \(\gamma \in (\ImPart\rho_1 - \varepsilon, \ImPart\rho_1 + \varepsilon)\) avoid perpendicular-bisector ordinates of pairs in \(Z \cap \overline{B(\sigma + i\ImPart\rho_1, D + \varepsilon)}\), giving a center \(z = \sigma + i\gamma\), unique nearest pole \(\rho \in Z\), and radius \(r \le D\) with \(d := |z - \rho| < r\) and \(Z \cap B(z, r) = \{\rho\}\).
+\item[(c)] (\texttt{landau\_\allowbreak pole\_\allowbreak asym\_\allowbreak s}) At such a center~\(z\) with unique pole \(\rho \in B(z, r)\) of residue \(c_\rho\), for every \(r' \in (d, r)\) there exists \(M > 0\) such that for all \(k \ge 0\),
+\[
+  \left|\frac{(-1)^k \Phi_D^{(k)}(z)}{k!} - \frac{c_\rho}{(z - \rho)^{k+1}}\right| \le \frac{M}{(r')^k}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Mellin--Laplace identity and one-sided transfer; \texttt{selberg\_\allowbreak mellin\_\allowbreak identity} and \texttt{selberg\_\allowbreak zero\allowbreak Free\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows}, Tier~(A)]
+\label{thm:mellin-transfer}
+For \(\RePart s > 1\) (defining \(\Phi_D(s) = \int_0^\infty G_D(e^u) e^{-su}\,du\) initially on \(\RePart s > 2\) and extending to \(\RePart s > 1\) via positivity and absolute convergence of \(-L'/L\)),
+\[
+  s(s-1)\Phi_D(s)
+  = -\frac{L'(s)}{L(s)} - \frac{m}{s-1} - m + (m + \gamma_D)s
+  = -\frac{H'(s)}{H(s)} + s\gamma_D + m(s-1).
+\]
+For every \(\lambda > 1\) and \(0 < \theta < 1\), a cofinal upper bound \(G_D(y) \le C y^\theta\) on \([Y, Y^\lambda]\) with fixed \(C\) implies \(L(s) \ne 0\) for \(\RePart s > \theta\), \(s \ne 1\).
+\end{theorem}
+
+\begin{proof}
+Since \(\int_0^\infty (e^u/n - 1)_+ e^{-su}\,du = n^{-s}/[s(s-1)]\) and the centering terms contribute \(-m/(s-1)^2 + (m+\gamma_D)/(s-1)\), the numerator in the second line vanishes at \(s = 1\), so \(s = 1\) is removable for \(\Phi_D\). At a zero \(\rho\) of \(L\) in \(0 < \RePart\rho < 1\) of multiplicity~\(h\), \(\Phi_D\) has a simple pole of residue \(-h/[\rho(\rho-1)]\) (positive for a real zero).
+
+Assuming \(L(\rho_0) = 0\) with \(\theta < \RePart\rho_0 < 1\), pick \(C_0\) with \(|G_D(e^u)| \le C_0 e^{2u}\) and choose \(\sigma > 2\), \(C_\delta\) from \texttt{landau\_\allowbreak tails\_\allowbreak s} for \(\delta = \lambda - 1\). Writing \(A_k(z) := (-1)^k \Phi_D^{(k)}(z)/k! = \int_0^\infty G_D(e^u) u^k e^{-zu}/k!\,du\), the triangle inequality gives
+\[
+  |A_k(\sigma + i\gamma)| + \RePart A_k(\sigma)
+  \le \int_0^\infty \bigl(|G_D(e^u)| + G_D(e^u)\bigr)\frac{u^k e^{-\sigma u}}{k!}\,du.
+\]
+On a cofinal window \([U, (1+\delta)U]\), the ceiling gives \(|G_D| + G_D \le 2|C|e^{\theta u}\) and \(u^k e^{-(\sigma-\theta)u}/k! \le (\sigma-\theta)^{-k}\), bounding the window integral by \(2|C|\delta U (\sigma-\theta)^{-k} \le 2 e^{\eta U}(\sigma-\theta)^{-k}\) for large~\(U\); off the window, \texttt{landau\_\allowbreak tails\_\allowbreak s} contributes at most \(2 C_0 C_\delta \sigma^{-k} \le 2 C_0 C_\delta (\sigma-\theta)^{-k}\). Hence uniformly in~\(\gamma\), for \(k = \lceil(1+\delta/2)\sigma U\rceil \ge U\),
+\[
+  |A_k(\sigma + i\gamma)| + \RePart A_k(\sigma) \le C_1 e^{\eta U} (\sigma - \theta)^{-k}
+  \qquad (C_1 := 2 + 2 C_0 C_\delta).
+\]
+Applying Lemma~\ref{lem:landau-pole}: in case~(ii) (\(\beta\) real, \(c_\beta > 0\)), \(d := \sigma - \beta < r' := (d+r)/2 \le \sigma - \theta\) gives \(c_\beta d^{-(k+1)} - M(r')^{-k} \le \RePart A_k(\sigma)\); in case~(i), \(d := |z - \rho| < r' := (d+r)/2 < D \le \sigma - \theta\) combines Lemma~\ref{lem:landau-pole}(c) with Cauchy's estimate \(|A_k(\sigma)| \le M'(r')^{-k}\) on \(B(\sigma, D)\) to give \(|c_\rho| d^{-(k+1)} \le (M + M')(r')^{-k} + C_1 e^{\eta U}(\sigma - \theta)^{-k}\). Choosing \(\eta = \tfrac12\log(r'/d)\) contradicts \(k \ge U \to \infty\).
+\end{proof}
+
+\paragraph{Unconditional positive records and conditional GRH transfers for abelian products.}
+In \texttt{Dedekind\allowbreak And\allowbreak Dirichlet\allowbreak Windows} and \texttt{Abelian\allowbreak Dedekind\allowbreak Windows} (Tier~(A)), \texttt{Positive\allowbreak LFunction\allowbreak Data.\allowbreak mul} closes the structure under products (yielding \(\zeta^m\) for all \(m \ge 1\)), and \texttt{GRH\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows\_\allowbreak and\_\allowbreak zero\allowbreak Symmetry} combines \(\mathcal{W}_\lambda(G_D)\) with critical-strip reflection \(L(\rho) = 0 \Rightarrow L(1-\rho) = 0\) to place all strip zeros on \(\RePart\rho = 1/2\).
+Unconditional simple-pole (\(m = 1\)) records are constructed for \(\zeta(s)\), every nontrivial quadratic Dirichlet product \(\zeta(s)L(s,\chi)\), \(\zeta(s)L(s,\chi_{-4})\) (with verified primitivity of \(\chi_{-4}\)), and any finite list \(F\) of nontrivial quadratic characters satisfying \(1 + \sum_{\chi \in F} \RePart\chi(n) \ge 0\) for all~\(n\), instantiated unconditionally for the five abelian products in Table~\ref{tab:abelian-products} (all conditional on cofinal product windows for GRH; classical identification with Dedekind zeta functions \(\zeta_E\) is external to Mathlib).
+For comparison on the non-abelian \(S_3\) cubic field \(X^3 - X - 1\) (discriminant \(-23\)), where \(\zeta_E = \zeta L(s, \rho)\), Tier~(C) finite checks verify nonnegativity of the Dedekind weights \(1 + \mathrm{tr}\,\rho\) and Rankin--Selberg weights \(|\mathrm{tr}\,\rho|^2 = 1 + \chi_{-23}(p) + \mathrm{tr}\,\rho\) across all \(17{,}983\) unramified primes \(p < 200{,}000\) (despite negative \(\mathrm{tr}\,\rho\) at \(6{,}005\) primes) and agreement with \(\eta(z)\eta(23z)\) across all \(429\) unramified primes \(p < 3{,}000\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}l r l@{}}
+\toprule
+Classical field \(E\) & Degree & Discriminants \(d\) in \(\zeta\prod_d L(s,\chi_d)\) \\
+\midrule
+\(\QQ(\sqrt{-3})\) & 2 & \(-3\) \\
+\(\QQ(\sqrt{5})\) & 2 & \(5\) \\
+\(\QQ(\sqrt{-15})\) & 2 & \(-15\) \\
+\(\QQ(\zeta_{12})\) & 4 & \(-4, -3, 12\) \\
+\(\QQ(\sqrt{-3},\sqrt{5})\) & 4 & \(-3, 5, -15\) \\
+\bottomrule
+\end{tabular}
+\caption{Five abelian Dirichlet products unconditionally instantiated as simple-pole (\(m = 1\)) \texttt{Positive\allowbreak LFunction\allowbreak Data} records in \texttt{Abelian\allowbreak Dedekind\allowbreak Windows.\allowbreak lean} (Tier~(A)), each carrying a conditional \(\lambda\)-window GRH transfer for all primitive factors (classical Dedekind identification external to Mathlib).}
+\label{tab:abelian-products}
+\end{table}
+
+\subsection{Sub-polynomial windows, superoscillation carriers, and finite-band barriers}
+\label{sec:subpoly}
+
+Set \(U = \log Y\) and \(g(u) = \Gz(e^u)\). A sub-polynomial window \([Y, Y\exp W(\log Y)]\) has \(W(U) > 0\), \(W(U) = o(U)\), and one-sided ceiling \(g(u) \le C e^{\theta u}\) on \([U, U + W(U)]\) for cofinally many~\(U\).
+
+\paragraph{Attained-supremum mechanism and Gaussian scale lemmas.}
+Classically, Ingham~\cite{ingham1936} showed via Dirichlet/Bohr approximation that an attained rightmost real part \(B = \sup_\rho \RePart\rho\) forces bounded-gap sign changes of \(\pi(x) - \Li(x)\) on \((x, Ax)\) (and sign-change count \(V(T) \gg \log T\)), leaving open the unattained-supremum case; separately, Kaczorowski~\cite{kaczorowski1984} proved \(V(T) \gg \log T\) for \(\pi(x) - \Li(x)\) (and \(\psi(x) - x\)) unconditionally via a distinct method, though counting sign changes does not settle whether one-sided \(O(x^\theta)\) ceilings can persist on cofinal windows.
+\begin{theorem}[Finite-box almost periods; \texttt{bohr\_\allowbreak positive\_\allowbreak syndetic}, Tier~(A)]
+Suppose \(F(t) = \RePart\sum_j c_j e^{i\gamma_j t}\) with \(\gamma_j \in \RR\) and \(\sum_j |c_j| < \infty\). If \(F(t_0) > 0\), then there exist fixed \(L_{\mathrm{ap}} > 0\) and \(\eta > 0\) (specifically \(\eta = F(t_0)/2\) in the formal proof) such that every sufficiently late interval of length \(L_{\mathrm{ap}}\) contains \(u\) with \(F(u) \ge \eta\).
+\end{theorem}
+
+\begin{proof}
+Truncate to a finite set of frequencies with tail error \(< F(t_0)/4\), partition each unit phase interval into \(M\) bins, and map each \(n \in \NN\) to the finite box tuple \((\lfloor M\{\gamma_j n/(2\pi)\}\rfloor)_j\). Let \(R\) be the maximum of one representative per occupied box. For any \(V \ge 0\), taking \(k = \lceil V \rceil + R\) and the representative \(r\) of its box yields an almost-period \(p = k - r \in [V, V + R + 1]\) with \(|e^{i\gamma_j p} - 1| \le 2\pi/M\) on all retained modes; choosing \(M\) large makes \(\sup_t |F(t+p) - F(t)| \le F(t_0)/2\) (\texttt{trig\allowbreak Series\_\allowbreak almost\_\allowbreak periodic}, cf.~\cite{bohr1925}), and translating by~\(t_0\) gives the claim.
+\end{proof}
+
+Consequently, if \(e^{-Bu}g(u) - F(u) \to 0\) with \(B > \theta\), then \(g(u) \ge \tfrac14 F(t_0)e^{Bu} > Ce^{\theta u}\) on the syndetic spikes, contradicting cofinal ceilings whenever \(W(U) \ge L_{\mathrm{ap}}\) eventually (\texttt{attained\_\allowbreak supremum\_\allowbreak contradicts\_\allowbreak subpoly\_\allowbreak windows}, Tier~(A)).
+Applying this externally to the smoothed explicit formula \(g(u) = \log(2\pi) - \sum_\rho m_\rho e^{\rho u}/[\rho(\rho-1)] + O(e^{-2u})\)~\cite{ingham1932,titchmarsh1986} uses the classical fact that \(\zeta(s)\) has \emph{no real zeros in \((0,1)\)} (as \((1 - 2^{1-s})\zeta(s) = \sum_{n=1}^\infty (-1)^{n-1} n^{-s} > 0\) on \((0,1)\)), ensuring every boundary zero has \(\gamma = \ImPart\rho \ne 0\), so the boundary series \(F\) has mean zero and therefore attains a positive value. Consequently, cofinal ceilings with \(W(U) \to \infty\) force either zero-freeness above \(\theta\) or an \emph{unattained} supremum \(B > \theta\).
+
+Three companion Tier~(A) Gaussian lemmas (\texttt{gaussian\_\allowbreak mills\_\allowbreak tail\_\allowbreak le}: \(\int_h^\infty e^{-t^2/(2v)}\,dt \le (v/h)e^{-h^2/(2v)}\); \texttt{gaussian\_\allowbreak beta\_\allowbreak half\_\allowbreak dichotomy}: for \(W = cU^\beta\), \(W^2/U \to \infty \iff \beta > 1/2\); and \texttt{gaussian\_\allowbreak two\_\allowbreak mode\_\allowbreak obstruction}: \((b_1 - b_0)U + \tfrac12 v(U)(b_1^2 - b_0^2 - (\Delta\gamma)^2) \to +\infty\) whenever \(v(U)/U \to 0\) and \(b_1 > b_0\)) show under the Tier~(C) Gaussian test-function model that suppressing exponential tails while isolating a slower mode from a faster mode requires \(v\) simultaneously \(O(W^2/U)\) and \(\Omega(U)\), forcing \(W = \Omega(U)\) and contradicting \(W = o(U)\).
+
+\paragraph{Inductive superoscillation block series and pole-density transition.}
+For \(N \ge 1\), \(M \ge 0\), the maximally flat polynomial \(P_{N,M}(z) = z^N \sum_{j=0}^M \binom{N+j-1}{j}(1-z)^j\) (cf.~\cite{ferreira2006}) satisfies the Tier~(A) identity \(1 - P_{N,M}(z) = (1-z)^{M+1}\sum_{k=0}^{N-1}\binom{M+k}{k} z^k\) and, for \(M = 5N\) on \(|z| = 1\), \(|1-z| \le 1/2\), the Tier~(A) arc bound
+\[
+  |P_{N,5N}(z) - 1| \le \tfrac{1}{4}(729/1024)^N, \qquad
+  \RePart P_{N,5N}(z) > \tfrac{1}{2}.
+\]
+
+\begin{proposition}[Inductive superoscillation block series, Tier~(C)]
+\label{prop:superosc-series}
+Let \(W : (0,\infty) \to (0,\infty)\) satisfy \(W(U) = o(U)\). Set \(b_n = 1 - 1/(n+2)\) (\(n \ge 1\)), \(\delta_1 = 1/12\), and \(\delta_n = (b_n - b_{n-1})/4 = 1/[4(n+1)(n+2)]\) (\(n \ge 2\)). Define \(I_n = [U_n, U_n + W(U_n)]\), \(x_n = U_n + W(U_n)/2\), \(K_n = \max(1, W(U_n))\), \(L_n = \lceil n K_n \rceil\), \(a_n = e^{-\delta_n U_n} 2^{-14 L_n}\), and
+\[
+  f_n(u) = -a_n e^{b_n u}\,\RePart P_{L_n, 5L_n}\!\bigl(e^{i(u - x_n)/K_n}\bigr).
+\]
+Then \(U_1 < U_2 < \dots\) (\(U_1 \ge 1\), \(U_n \ge 2U_{n-1}\)) can be chosen inductively so that \(g_*(u) = \sum_{n=1}^\infty f_n(u)\) converges absolutely on \([0,\infty)\), satisfies \(|g_*(u)| \le e^u\) for all \(u \ge 0\) and \(g_*(u) \le 0\) on every window~\(I_n\), and its Laplace transform continues meromorphically to~\(\CC\) with simple poles exactly at \(b_n \pm i\ell/K_n\) (\(L_n \le \ell \le 6L_n\)), whose real parts \(b_n \uparrow 1\) have an unattained supremum.
+\end{proposition}
+
+\begin{proof}
+Since \(P_{L,5L}(z) = \sum_{k=0}^{5L} c_{L,k} z^{L+k}\) has alternating nonzero coefficients \(c_{L,k} = (-1)^k \allowbreak \binom{L+k-1}{k}\binom{6L}{5L-k}\) (Tier~(A)),
+\[
+  \sum_{k=0}^{5L}|c_{L,k}| = |P_{L,5L}(-1)| \le 2^{5L}\binom{6L}{L} \le 2^{11 L},
+\]
+giving \(|f_n(u)| \le e^{-\delta_n U_n} 2^{-3 L_n} e^{b_n u}\) everywhere, while on~\(I_n\) the Tier~(A) arc bound gives \(f_n(u) \le -\tfrac12 a_n e^{b_n u}\).
+Since \(L_n = o(U_n)\) for fixed~\(n\), given \(U_1, \dots, U_{n-1}\) with \(M_{n-1} = \max_{j<n}(U_j + W(U_j))\) and \(\mu_{n-1} = \min_{j<n}(\tfrac14 a_j e^{b_j U_j}) > 0\), choose \(U_n \ge 2U_{n-1}\) so that:
+(1)~\(14 L_n \log 2 \le \delta_n U_n\) and \(\delta_n U_n \ge n\log 2\);
+(2)~\(e^{-\delta_n U_n} 2^{-3 L_n} e^{b_n M_{n-1}} \le 2^{-(n+1)}\mu_{n-1}\) (for \(n \ge 2\)).
+Condition~(1) gives \(|f_n(u)| \le 2^{-n} e^{b_n u} \le 2^{-n} e^u\), hence absolute convergence and \(|g_*(u)| \le e^u\); condition~(2) bounds later blocks on \(I_j\) (\(j < n\)) by \(\tfrac14 a_j e^{b_j u}\); and \(b_n - b_j \ge 4\delta_n\) with~(1) bounds earlier blocks on~\(I_n\) by \(\sum_{j<n} 2^{-j} e^{(b_n - 4\delta_n)u} \le e^{-4\delta_n U_n} e^{b_n u} \allowbreak \le \tfrac14 a_n e^{b_n u}\). Combining all three gives \(g_*(u) \le 0\) on every~\(I_n\).
+On \(\RePart s > 1\), dominated convergence yields \(\mathcal{L}[g_*](s) = \sum_{n=1}^\infty \mathcal{L}[f_n](s)\), and on any compact \(\mathcal{K} \subset \CC\) avoiding the discrete pole set, once \(L_n/K_n \ge n > \max_{\mathcal{K}}|\ImPart s| + 1\) every denominator exceeds~\(1\) and \(\sup_{\mathcal{K}}|\mathcal{L}[f_n](s)| \le 2^{-n}\), giving locally normal convergence to a meromorphic continuation with disjoint simple poles at \(b_n \pm i\ell/K_n\). This construction concerns general Laplace transforms rather than \(\zeta(s)\) itself.
+\end{proof}
+
+Counting the poles of each block up to ordinate~\(T\) via \texttt{blockPoleCount}\((L_n, K_n, T) = 2\max(0, \min(5L_n + 1, \lfloor T K_n \rfloor - L_n + 1))\) in \texttt{Sub\allowbreak Poly\allowbreak Zeta\allowbreak Density\allowbreak Barriers} (Tier~(A)) reveals a sharp density phase transition:
+for \(L_n = \lceil n K_n \rceil\), the pole count is \(\ge (T/24)^2 = \Omega(T^2)\) and \(\sum |\rho(\rho-1)|^{-1}\) diverges regardless of window spacing.
+Replacing \(n\) by sparse frequencies \(q_n\) with \(q_0 \ge 2\), \(q_{n+1} > 6q_n + 6\), \(1 \le K_n \le C\log q_n\), and earlier count \(\le q_n \log q_n\) yields the Tier~(A) prefix bound \((10C + 13)T\log T\) and block reciprocal contribution \(\le 24 K_n/q_n\) (matching zeta-like \(O(T\log T)\) density and summable \(\sum |\rho(\rho-1)|^{-1}\) through \(W(U) = O(\log U)\) by choosing \(q_n = \sqrt{U_n}\), Tier~(C)).
+Conversely, an \(O(T\log T)\) count at \(T = 6q_n + 6\) forces \(K_n \le 4C_0 \log q_n \le 4C_0 \log U_n\), ruling out \(W(U)/\log U \to \infty\) for this binomial carrier family.
+
+\paragraph{Finite-band barriers via discrete shift averaging.}
+The following theorem is a direct adaptation and three-kernel (five-run) Lean formalization of Kozma and Oravecz's half-period translate-averaging argument~\cite[Theorem~1, \S\S1--2]{kozma2003} (no priority claimed), extended from symmetric integer spectra \(\pm n_j\) on the unit torus to arbitrary positive real frequencies \(\lambda_j > 0\).
+
+\begin{theorem}[Width bound by discrete shift averaging; \texttt{trig\allowbreak Poly\_\allowbreak nonneg\_\allowbreak width\_\allowbreak lt\_\allowbreak pi\_\allowbreak sum\_\allowbreak inv}, Tier~(A)]
+\label{thm:shift-avg}
+Let \(P(t) = \sum_{j=1}^M (c_j \cos(\lambda_j t) + d_j \sin(\lambda_j t))\) with \(\lambda_j > 0\) and real coefficients. If \(P \ge 0\) on \([a, a+W]\) and \(P(a) > 0\), then
+\[
+  W < \pi \sum_{j=1}^M \lambda_j^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Each positive averaging operator \(A_j f(t) = \tfrac12(f(t) + f(t + \pi/\lambda_j))\) annihilates the \(j\)-th mode and commutes with all others, so \((\prod_{j=1}^M A_j P)(a) = 0\). If \(W \ge \pi\sum \lambda_j^{-1}\), every subset sum of shifts stays in \([a, a+W]\), making every term nonnegative and the empty subset alone contribute \(2^{-M} P(a) > 0\), a contradiction. The constant \(\pi\) is sharp already for \(\cos t\) on \([-\pi/2+\varepsilon, \pi/2]\).
+\end{proof}
+
+Applying Theorem~\ref{thm:shift-avg} on a relative band \([q, Cq]\) with pole budget \(M \le C_0(Cq)\log(Cq)\) and \(Cq \le U^A\) yields the Tier~(A) single-band obstruction \(W < \pi M/q \le \pi C_0 C A \log U\) (\texttt{nonbinomial\_\allowbreak bandlimited\_\allowbreak log\_\allowbreak barrier}).
+Removing the single-band assumption at the cost of a second logarithm follows directly by Stieltjes partial summation (Tier~(C), no priority claimed):
+
+\begin{corollary}[Multi-band \(O((\log U)^2)\) barrier for finite trigonometric polynomials, Tier~(C)]
+\label{cor:multiband-log2}
+Let \(P(t) = \sum_{j=1}^M (c_j \cos(\lambda_j t) + d_j \sin(\lambda_j t))\) have distinct frequencies \(q_0 \le \lambda_j \le T\) (\(q_0 > 0\)), and suppose \(N(t) := \#\{j : \lambda_j \le t\}\) satisfies \(N(t) \le C_0 t\log(et/q_0)\) on \([q_0, T]\). If \(P \ge 0\) on \([a, a+W]\) with \(P(a) > 0\) and \(H := \log(T/q_0)\), then
+\[
+  W < \pi C_0 \!\left(1 + 2H + \frac{H^2}{2}\right),
+\]
+so \(T/q_0 \le U^A\) implies \(W < \pi C_0(1 + 2A\log U + \tfrac12 A^2 (\log U)^2)\). Under the absolute zeta-type budget \(N(t) \le C_0 t\log t\) with \(q_0 \ge e\), the same summation gives \(W < \pi C_0(\log T + \tfrac12(\log^2 T - \log^2 q_0))\).
+\end{corollary}
+
+\begin{proof}
+Since \(N(q_0^-) = 0\), Stieltjes summation gives \(\sum_{j=1}^M \lambda_j^{-1} = N(T)/T + \int_{q_0}^T N(t)\,t^{-2}\,dt\). Inserting the relative budget yields \(N(T)/T \le C_0(1 + H)\) and \(\int_{q_0}^T N(t)\,t^{-2}\,dt \le C_0(H + H^2/2)\); the absolute budget yields \(C_0\log T + \tfrac12 C_0(\log^2 T - \log^2 q_0)\). Applying Theorem~\ref{thm:shift-avg} completes the proof.
+\end{proof}
+
+A separate Tier~(C) sinc-power kernel bound gives \(\log(D/h) \ge c q W - C_1\) whenever \(|P| \le D\) globally and \(P \ge h > 0\) on an interval of length~\(W\) with frequencies \(\ge q\).
+Because the explicit formula for~\(\zeta\) carries time-varying amplitudes \(e^{(\RePart\rho - B)u}\) across distinct real parts, Corollary~\ref{cor:multiband-log2} applies strictly to finite constant-coefficient trigonometric polynomials; closing the super-logarithmic regime \(W/\log U \to \infty\), \(W/U \to 0\) (and the unattained-supremum case) for~\(\zeta(s)\) itself remains open.
+
+% ============================================================================
+\section{Three-kernel verification architecture, reproducibility, and pure-AI provenance}
+\label{sec:ai-provenance}
+% ============================================================================
+
+\subsection{Three-kernel pipeline and staged artifact reconciliation}
+\label{sec:verif-arch}
+
+All \(14\) archive-free primary modules were verified against pinned Lean~4.33.1 (commit \texttt{819816b2}) and Mathlib (commit \texttt{0df444a3}) across five checker runs spanning three independent kernel lineages consuming a single shared export from \texttt{lean4export} (commit \texttt{15f6055}, emitting export format~\texttt{3.1.0}):
+(1)~\texttt{lean} and \texttt{leanchecker} (Lean C++ kernel);
+(2)~\texttt{con-\allowbreak leche --\allowbreak verified}~\cite{conleche2026} and \texttt{con-\allowbreak ron --\allowbreak verified}~\cite{conron2026} (Lean~4 and Rust implementations of the same verified checker, binaries from Lean~\texttt{v4.36.0} matching~\cite{sutherland2026}; every primary export logs one in-process inductive model \texttt{Lean.Syntax} with \(30\) generated records); and
+(3)~\texttt{nanoda\_bin}~\cite{nanoda2026} (independent Rust kernel invoked with \texttt{unpermitted\_\allowbreak axiom\_\allowbreak hard\_\allowbreak error: true} and permitted whitelist \(\{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.sound}\}\); its stdout reports zero typechecker errors alongside a pretty-printer message \texttt{"Unable to print axioms"}, so axiom compliance is evidenced jointly by its hard-error whitelist, Lean \texttt{\#print axioms}, and JSONL export inspection).
+Exact binary sizes, SHA-256 digests, and per-phase build timings appear in Appendix~\ref{app:telemetry}.
+
+While auditing export-checker coverage, a \(31\)-line Lean reproducer (\texttt{lean/\allowbreak checker\_\allowbreak diag\allowbreak nostics/\allowbreak Princi\allowbreak palization\allowbreak Cert\allowbreak Repro.\allowbreak lean}) isolated a limitation of the archived \texttt{v4.36.0} \texttt{con-\allowbreak leche}/\allowbreak\texttt{con-\allowbreak ron} binaries: both decline reflexive inductive members with exit code~\(2\) (whereas \texttt{lean}, \texttt{lean\allowbreak checker}, and \texttt{nanoda\_\allowbreak bin} accept the module, and newer source builds of \texttt{con-\allowbreak leche} support them~\cite{sutherland2026}). Two companion controls (\texttt{Con\allowbreak Leche\allowbreak Nested\allowbreak Repro.\allowbreak lean} and \texttt{Con\allowbreak Leche\allowbreak Mutual\allowbreak Repro.\allowbreak lean}) pass all five runs with exit~\(0\).
+
+Table~\ref{tab:verification} reconciles all \(65\) staged \texttt{.lean} files (\(19{,}547\) lines) under \texttt{lean/} in release \texttt{v2.0.0}, separating three-kernel (five-run) exported targets from archive-linked and project-layer counts. Comment-stripped static scans across all \(65\) files under \texttt{lean/} report zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_\allowbreak by}, \texttt{extern}, \texttt{ofReduceBool}, or \texttt{trustCompiler}, and all staged JSON receipts parse strictly with zero \texttt{sorryAx}.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\RA}p{4.3cm}rrrr>{\RA}p{4.2cm}@{}}
+\toprule
+Staged Lean~4.33.1 group (\texttt{lean/}) & Files & Lines & 3-kern.\ tgts & Other items & Verification status \& hygiene \\
+\midrule
+Pure-Mathlib core (\texttt{core/}) & \(8\) & \(5{,}670\) & \(103\) & --- & \(5/5\) runs exit~\(0\); \(0\) warn \\
+Archive-free companion (\texttt{companion/}) & \(6\) & \(2{,}396\) & \(44\) & --- & \(5/5\) runs exit~\(0\); \(0\) warn \\
+Pure-Mathlib support (\texttt{support/}) & \(7\) & \(5{,}976\) & --- & \(5{+}2\) files & \(5\) \texttt{Alpoge\allowbreak Simplified} + \(2\) \texttt{HumanCore} bridge deps; \texttt{leanchecker} checked \\
+Author project layer (\texttt{project\_\allowbreak layer/}) & \(27\) & \(2{,}550\) & --- & \(18{+}9\) files & \(18\) in \texttt{hSup} import closure \(+\) \(9\) auxiliary/bridge files atop \texttt{79c751e0} \\
+Archive-linked (\texttt{archive\_\allowbreak linked/}) & \(14\) & \(2{,}868\) & --- & \(19\)\,pr., \(60\)\,cl., \(8\) cut src & \(6\) core \texttt{lean}+\texttt{leanchecker} exit~\(0\) + all Stage~1--3 cut sources \\
+Checker diagnostics (\texttt{checker\_\allowbreak diagnostics/}) & \(3\) & \(87\) & \(3\) & \(1\) exit-\(2\) repro & \(2/3\) pass \(5/5\); \(1\) \texttt{con-leche} reflexive-inductive repro \\
+\midrule
+\textbf{Total under \texttt{lean/}} & \textbf{\(65\)} & \textbf{\(19{,}547\)} & \textbf{\(147\)}\textsuperscript{\dag} & --- & \(0\) forbidden tokens; std.\ axioms only \\
+\bottomrule
+\end{tabular}
+\caption{Complete reconciliation of all \(65\) staged \texttt{.lean} files under \texttt{lean/} in release \texttt{v2.0.0} (excluding \(3\) standalone native tooling files in \texttt{tools/}), separating three-kernel (five-run) exported targets from other audited items (\(19\)\,pr.\ = \(19\) printed theorems of \(24\) declared in \texttt{ClaudeAutopsy}; \(60\)\,cl.\ = \(60\) grounded clusters in \texttt{Certificate\allowbreak Grounding}; \(8\) cut src = Stage~1--3 live-cut sources). \textsuperscript{\dag}Primary Tier~(A) three-kernel (five-run) targets across the \(14\) core and companion modules (\(9\) case-study modules / \(121\) targets + \(5\) interface-audit modules / \(26\) targets, excluding the \(3\) passing diagnostic targets).}
+\label{tab:verification}
+\end{table}
+
+\subsection{Pure-AI provenance, role separation, and human authorial responsibility}
+\label{sec:provenance-roles}
+
+As disclosed in the title footnote, this paper reports pure AI-generated research directed and supervised by the human author, who scoped the project, verified overall coherence and archival integrity, and takes full authorial responsibility for the published text, claims, and citations.
+No proof script, Lean module, audit tool, computation, or prose paragraph was hand-written by the human author; technical execution operated with explicit role separation across four AI systems:
+\begin{itemize}
+\item \emph{Antigravity / Gemini (\texttt{Gemini 4 Neon}):} DAG X-Ray and Lengauer--Tarjan pipeline, \texttt{Slice\allowbreak Frontend\allowbreak V2} zero-commit orchestration, \texttt{LeanXRayDump}, verification/packaging harnesses, \(12\) archive-free Lean modules plus the \(7\) pure-Mathlib support modules, manuscript synthesis, and release packaging.
+\item \emph{OpenAI Codex (\texttt{gpt-6.1-terra} / \texttt{gpt-6.2-astra}):} independent edge/cut audits, author project-layer construction, prior-art identification~\cite{jaswal2026,hexagon2611,kozma2003}, sub-polynomial and superoscillation derivations, FLINT/Arb frontier computations, initial drafting of Case Studies~1--2, and non-self-auditing review.
+\item \emph{OpenAI ChatGPT (Web \texttt{6 Pro -> Latest}, reasoning \(4/4\)):} independent non-Claude pre-release reviews (Rounds~1c, 2c, 3b, and 4b), identifying Moser~\cite{moser1953}, the exact closed-form Cram\'er threshold, Miller--Stanton~\cite{miller2018}, Kaczorowski--Pintz~\cite{kaczorowski1986,kaczorowski1987}, and verifying all Claude-authored modules without conflict of interest.
+\item \emph{Anthropic Claude Code (\texttt{sonnet-5-5} / \texttt{opus} / \texttt{fable}):} archive autopsies (\texttt{ClaudeAutopsy}), \texttt{KLevel\allowbreak Chain\allowbreak IIArcs}, \(133\) FLINT \texttt{PhiData} runs, \texttt{Certificate\allowbreak Grounding\allowbreak Fam\allowbreak P}, POSIX \texttt{Readonly\allowbreak Archive\_\allowbreak portable.\allowbreak c}, \texttt{Principalization\allowbreak Cert\allowbreak Repro}, the Stickelberger bypass (\texttt{Principal\allowbreak Thm\allowbreak Bc\allowbreak One}), the post-PFCM closure autopsy, the refined-DAG Mathlib extraction scanner, and deep pre-release audits with declared COI on Claude-authored modules.
+\end{itemize}
+All pre-release AI reviews are archived under \texttt{reviews/} and catalogued neutrally in Appendix~\ref{app:telemetry}. Because no language-model output is treated as proof, every Tier~(A) claim rests strictly on machine-checked Lean~4.33.1 proofs and receipts, Tier~(A*) claims rest on Lean~4.33.1 kernel checks against pinned revision \texttt{79c751e0}, and Tier~(B)/(C) claims rest on deterministic archived records authenticated by \texttt{SHA256SUMS.txt}. Formal journal peer review has not yet been performed.
+
+\subsection{Artifact availability, reproduction, and open problems}
+\label{sec:repro}
+
+This preprint corresponds to companion release \texttt{v2.0.0} (Apache-2.0 for original Lean, Python, and C sources, subject to \texttt{NOTICE} carving out short upstream context/adapted excerpts from \texttt{79c751e0}; CC~BY~4.0 for the manuscript and documentation), archived on Zenodo at versioned DOI \href{https://doi.org/10.5281/zenodo.24584643}{\texttt{10.\allowbreak 5281/\allowbreak zenodo.\allowbreak 24584643}} under all-versions concept DOI \href{https://doi.org/10.5281/zenodo.24555198}{\texttt{10.\allowbreak 5281/\allowbreak zenodo.\allowbreak 24555198}} (superseding \texttt{v1.0.0} \texttt{10.\allowbreak 5281/\allowbreak zenodo.\allowbreak 24555199} and \texttt{v1.1.0} \texttt{10.\allowbreak 5281/\allowbreak zenodo.\allowbreak 24558569}).
+Reproducing all \(14\) archive-free modules (plus \(7\) support and \(3\) diagnostic modules) from a clean checkout requires Lean~4.33.1 with pinned Mathlib commit \texttt{0df444a3} (\texttt{lake exe cache get \&\& lake build Mathlib}), followed by \texttt{python tools/\allowbreak reproduce\_\allowbreak lean4.\allowbreak py --\allowbreak packages-\allowbreak dir .\allowbreak lake/\allowbreak packages} (with optional \texttt{--\allowbreak external-\allowbreak check} to regenerate and verify external exports).
+Verifying the bundled live-cut patches, \(897\)-module TSV, \(27\)-file project layer, \(8\) cut sources, and \(900{+}4\) \texttt{.olean} manifests without external downloads runs via \texttt{python tools/\allowbreak live\_\allowbreak cuts/\allowbreak run\_\allowbreak live\_\allowbreak cuts\_\allowbreak repro.\allowbreak py --\allowbreak verify-\allowbreak bundle}; full Stage~1--3 live compilation additionally requires obtaining the external \(94\,\mathrm{GB}\) upstream archive \texttt{79c751e0} and generating the local \texttt{ModuleSetup} JSON map as documented in \texttt{patches/\allowbreak live\_\allowbreak cuts/\allowbreak README.\allowbreak md}.
+Note that \texttt{reproduce\_\allowbreak lean4.\allowbreak py} has been verified via \texttt{--dry-run} on the staged tree; a full clean-clone re-execution on an independent machine remains an open verification step.
+
+Four concrete open problems follow directly from this release:
+(i)~independent clean-machine replay of both \texttt{reproduce\_\allowbreak lean4.\allowbreak py --\allowbreak external-\allowbreak check} and the Stage~1--3 live-cut pipeline against upstream \texttt{79c751e0}, plus standalone Lake extraction builds of the shortlisted Mathlib candidates (starting with \texttt{Development.\allowbreak Resolution\allowbreak Of\allowbreak Singularities} + \texttt{Saturation\allowbreak By\allowbreak Powers} and \texttt{Ground\allowbreak Theory.\allowbreak Tate\allowbreak Cohomology});
+(ii)~wiring the \(K\)-level lifting algebra of Section~\ref{sec:behrend} into crystalline Wach-coordinate bounds (\texttt{ThmEFull}) alongside the open Chain~II bound \(\mathrm{PerCutAlt}(R \ge 4, c_1)\);
+(iii)~closing the super-logarithmic sub-polynomial gap \(W(U)/\log U \to \infty\), \(W(U)/U \to 0\) (and the unattained-supremum case) for \(\zeta(s)\) beyond finite constant-coefficient trigonometric polynomials; and
+(iv)~constructing cofinal one-sided windows for non-abelian Dedekind and Rankin--Selberg \(L\)-functions such as the \(S_3\) cubic field of discriminant~\(-23\).
+
+% ============================================================================
+\appendix
+\section{Complete \texorpdfstring{\(60\)}{60}-field classical catalogue, calibration, and \texorpdfstring{\(27\)}{27}-landmark matrix}
+\label{app:catalogue}
+% ============================================================================
+
+Table~\ref{tab:60-theorems} records the one-to-one mapping of all \(60\) topical fields of \texttt{Alpoge\allowbreak Human\allowbreak Core.\allowbreak Textbook\allowbreak Schema} onto \(60\) propositions grouping the \(145\) distinct live certificate leaves (\(141\) from \texttt{Principal\allowbreak Direct.\allowbreak lean} in \texttt{T1\_01}--\texttt{T5\_06} plus \(4\) Selmer/Iwasawa leaves from \texttt{principal\_\allowbreak host\_\allowbreak bound} in \texttt{T5\_07}--\texttt{T5\_08}; \(18\) singletons and \(42\) conjunctions across five pillars \(23 + 12 + 9 + 8 + 8 = 60\)). Full qualified Lean paths appear verbatim in \texttt{lean/\allowbreak archive\_\allowbreak linked/\allowbreak Alpoge\allowbreak Human\allowbreak Core/\allowbreak Certificate\allowbreak Grounding.\allowbreak lean}. Excluded are the \(16\) structurally dead leaves and \(37\) derived leaves.
+
+\begingroup\scriptsize
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}>{\RA}p{1.2cm}>{\RA}p{4.5cm}>{\RA}p{9.4cm}@{}}
+\caption{One-to-one mapping of all \(60\) topical clusters in \texttt{Alpoge\allowbreak Human\allowbreak Core.\allowbreak Textbook\allowbreak Schema} to the \(145\) distinct live certificate leaves in \texttt{Certificate\allowbreak Grounding.\allowbreak lean}. Entries marked \textsuperscript{\dag} are the two Hironaka leaves proved redundant in \texttt{A1\allowbreak Redundancy\allowbreak Top.\allowbreak lean} and removed across live cuts Stages~1--3. \textsuperscript{\ddag}Catalogue headings are topical labels, not claims of full classical equivalence; see Table~\ref{tab:calibration}.}\label{tab:60-theorems}\\
+\toprule
+ID & Classical textbook cluster & Live certificate leaves (abbreviated) \\
+\midrule
+\endfirsthead
+\toprule
+ID & Classical textbook cluster & Live certificate leaves (abbreviated) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{@{}r@{}}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{Pillar~I: Local \& global representation theory, Langlands \& automorphic forms (\(23\) clusters)}} \\
+\texttt{T1\_01} & Bernstein--Zelevinsky finiteness & \texttt{bernstein\allowbreak Zelevinsky\allowbreak Finiteness}, \texttt{Prw.\allowbreak bernstein\allowbreak Zelevinsky\allowbreak Finiteness\_\allowbreak holds}, \texttt{standard\allowbreak Functors\allowbreak Finite\allowbreak Length\_\allowbreak top}, \texttt{irreducible\allowbreak Admissible\allowbreak GL\_\allowbreak top} \\
+\texttt{T1\_02} & BZ geometric lemma & \texttt{Geo\allowbreak Link.\allowbreak geometric\allowbreak Lemma}, \texttt{Companion\allowbreak Theory.\allowbreak Geo.\allowbreak geometric\allowbreak Lemma\allowbreak Filtration}, \texttt{Positivity\allowbreak Theory.\allowbreak Geo.\allowbreak geometric\allowbreak Lemma\allowbreak Filtration} \\
+\texttt{T1\_03} & Zelevinsky segment classification & \texttt{segment\allowbreak Representation}, \texttt{langlands\allowbreak Multisegments\_\allowbreak outright}, \texttt{langlands\allowbreak Exhaustion\allowbreak GL\_\allowbreak holds}, \texttt{standard\allowbreak Cosocle\allowbreak GL\_\allowbreak holds}, \texttt{Mix.\allowbreak polynomial\allowbreak Ring} \\
+\texttt{T1\_04} & Bernstein--Tadi\'c unitary dual \(\mathrm{GL}_n\) & \texttt{bernstein\allowbreak Unitary\allowbreak Product\allowbreak Irreducible}, \texttt{generic\allowbreak Unlinked\allowbreak GL\_\allowbreak holds}, \texttt{generic\allowbreak Unitary\allowbreak Dual\allowbreak GL\_\allowbreak holds} \\
+\texttt{T1\_05} & Local converse theorem for \(\mathrm{GL}_n\) & \texttt{Discrete\allowbreak Groups.\allowbreak sglob.\allowbreak LConv.\allowbreak local\allowbreak Converse\allowbreak GL} \\
+\texttt{T1\_06} & Moy--Prasad depth-zero theory & \texttt{moy\allowbreak Prasad\allowbreak Jacquet\allowbreak Iso}, \texttt{Sm\allowbreak GL.\allowbreak depth\allowbreak Zero\allowbreak Support}, \texttt{depth\allowbreak Zero\allowbreak Jacquet\allowbreak Injective} \\
+\texttt{T1\_07} & Borel--Casselman Iwahori-spherical & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak Borel\allowbreak Casselman\_\allowbreak holds} \\
+\texttt{T1\_08} & Radford shuffle algebra & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak radford\allowbreak Shuffle\allowbreak Polynomial\_\allowbreak holds} \\
+\texttt{T1\_09} & Green finite \(\mathrm{GL}_n(\FF_q)\) characters & \texttt{green\allowbreak Regular\allowbreak Characters\_\allowbreak holds}, \texttt{Green\allowbreak Characters.\allowbreak green}, \texttt{...\allowbreak green\allowbreak Cuspidal}, \texttt{Stage1.\allowbreak PM.\allowbreak green\allowbreak Cuspidal} \\
+\texttt{T1\_10} & Brauer degree-0 \& Chevalley units & \texttt{Brauer\allowbreak Zero.\allowbreak brauer\allowbreak Degree\allowbreak Zero}, \texttt{Published.\allowbreak chevalley\allowbreak Units'} \\
+\texttt{T1\_11} & Flath restricted tensor product & \texttt{Rg.\allowbreak Fl.\allowbreak B.\allowbreak flath\allowbreak Tensor\allowbreak Product}, \texttt{Rg.\allowbreak Fl.\allowbreak B.\allowbreak unitary\allowbreak Irreducible\allowbreak Admissible} \\
+\texttt{T1\_12} & Harish-Chandra finiteness \& analyticity & \texttt{Rg\allowbreak Hf.\allowbreak harish\allowbreak Chandra\allowbreak Finite}, \texttt{print\_\allowbreak harish\allowbreak Chandra\allowbreak Modules}, \texttt{harish\allowbreak Chandra\_\allowbreak analyticity\_\allowbreak density}, \texttt{k\allowbreak Finite\allowbreak Vectors\_\allowbreak irreducible\allowbreak Unitary\_\allowbreak unitary\allowbreak Group\allowbreak PQ} \\
+\texttt{T1\_13} & Casselman--Wallach globalization & \texttt{Positivity\allowbreak Theory.\allowbreak CWB.\allowbreak casselman\allowbreak Wallach} \\
+\texttt{T1\_14} & Dixmier--Malliavin factorization & \texttt{Companion\allowbreak Theory.\allowbreak DM.\allowbreak dixmier\allowbreak Malliavin\allowbreak Factorisation\_\allowbreak holds}, \texttt{Prw.\allowbreak dixmier\allowbreak Malliavin\allowbreak Factorisation\_\allowbreak holds} \\
+\texttt{T1\_15} & Harish-Chandra discrete series & \texttt{discrete\allowbreak Series\allowbreak Exists}, \texttt{...UpqExists}, \texttt{...\allowbreak Cover\allowbreak Exists}, \texttt{...\allowbreak Classification}, \texttt{...Cover}, \texttt{...\allowbreak Hermitian\allowbreak Unique}, \texttt{formal\allowbreak Degree\allowbreak Compact\allowbreak Dual} \\
+\texttt{T1\_16} & Schur orthogonality for \(L^2\) reps & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak schur\allowbreak Orthogonality\allowbreak Square\allowbreak Integrable'} \\
+\texttt{T1\_17} & Harish-Chandra cusp rapid decay & \texttt{cusp\allowbreak Decay\allowbreak Bound}, \texttt{cusp\allowbreak Rapid\allowbreak Decay}, \texttt{cusp\allowbreak Decay\allowbreak Sobolev}, \texttt{cuspBounded}, \texttt{cusp\allowbreak Forms\allowbreak Bounded\allowbreak GL} \\
+\texttt{T1\_18} & Jacquet--Shalika rigidity & \texttt{JSW.\allowbreak jacquet\allowbreak Shalika\allowbreak Rigidity\_\allowbreak holds}, \texttt{Adelic\allowbreak Quotient\allowbreak Data.\allowbreak jacquet\allowbreak Shalika} \\
+\texttt{T1\_19} & Arthur--Clozel base change & \texttt{Upper\allowbreak Theory.\allowbreak Base\allowbreak Change\allowbreak Identities.\allowbreak base\allowbreak Change\allowbreak N} \\
+\texttt{T1\_20} & Strong approximation for \(\mathrm{SU}\) & \texttt{Global\allowbreak Theory.\allowbreak Strong\allowbreak Approx\allowbreak SUProof.\allowbreak strong\allowbreak Approx\allowbreak SU} \\
+\texttt{T1\_21} & Hasse norm theorem \& Landherr & \texttt{QNorm.\allowbreak hasse\allowbreak Norm\allowbreak St}, \texttt{QNorm.\allowbreak landherr\_\allowbreak and\_\allowbreak landherr\allowbreak St}, \texttt{hermitian\allowbreak Hasse\allowbreak Principle\_\allowbreak holds} \\
+\texttt{T1\_22} & Hecke--Tate \(L\)-functions & \texttt{hecke\allowbreak Tate\allowbreak Functional\allowbreak Equation}, \texttt{partial\allowbreak Zeta\allowbreak Functional\allowbreak Equation}, \texttt{Hecke\allowbreak LPartial\allowbreak Continuation\_\allowbreak holds}, \texttt{Hecke\allowbreak LEntire\allowbreak And\allowbreak Nonzero\allowbreak At\allowbreak One\_\allowbreak holds} \\
+\texttt{T1\_23} & Hecke \(\ell\)-adic chars \& lowest alcove & \texttt{Stage1.\allowbreak PM.\allowbreak hecke\allowbreak LAdic\allowbreak Character}, \texttt{Alc.\allowbreak induced\allowbreak Simple\allowbreak Lowest\allowbreak Alcove} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Pillar~II: Arakelov heights, toroidal compactifications \& birational geometry (\(12\) clusters)}} \\
+\texttt{T2\_01} & Hironaka resolution \& principalisation & \texttt{principalisation\_\allowbreak closed}, \texttt{principalisation\allowbreak Char\allowbreak Zero\_\allowbreak closed}\textsuperscript{\dag}, \texttt{resolution\allowbreak Char\allowbreak Zero}\textsuperscript{\dag}, \texttt{FromRes.resK} \\
+\texttt{T2\_02} & PEL/Siegel toroidal compactification & \texttt{toroidal\allowbreak Compactification\_\allowbreak holds}, \texttt{toroidal\allowbreak For\allowbreak Fan\allowbreak KS}, \texttt{siegel\allowbreak Toroidal\allowbreak Integral\_\allowbreak holds} \\
+\texttt{T2\_03} & Serre GAGA \& formal algebraisation & \texttt{serre\allowbreak Holomorphic\allowbreak Sections\_\allowbreak holds}, \texttt{Formal\allowbreak Thickening.\allowbreak formal\allowbreak Algebraisation} \\
+\texttt{T2\_04} & Moriwaki arithmetic Hilbert--Samuel & \texttt{Hilbert\allowbreak Samuel\allowbreak Moriwaki.\allowbreak hs\allowbreak Use\_\allowbreak outright}, \texttt{...\allowbreak moriwaki\allowbreak Big\_\allowbreak outright} \\
+\texttt{T2\_05} & Nef Riemann--Roch \& Chern degree & \texttt{Tls2.\allowbreak Nef.\allowbreak nef\allowbreak RR}, \texttt{nef\allowbreak Numerics\_\allowbreak outright}, \texttt{Tls2.\allowbreak Chern2.\allowbreak chern\allowbreak Degree\allowbreak Complex} \\
+\texttt{T2\_06} & Poincar\'e--Lelong \& Chern--Weil & \texttt{Tls2.\allowbreak Pl.\allowbreak poincare\allowbreak Lelong}, \texttt{...\allowbreak poincare\allowbreak Lelong\allowbreak Inv}, \texttt{Good\allowbreak Metric.\allowbreak good\allowbreak Chern\allowbreak Weil} \\
+\texttt{T2\_07} & Nadel vanishing \& Angehrn--Siu sep. & \texttt{NSI.\allowbreak nadel\allowbreak Vanishing\allowbreak And\allowbreak Non\allowbreak Klt\allowbreak Divisor}, \texttt{NSI.\allowbreak point\allowbreak Separation\allowbreak Pair} \\
+\texttt{T2\_08} & Ohsawa--Takegoshi \(L^2\) extension & \texttt{Global\allowbreak Theory.\allowbreak l2\allowbreak Extension\allowbreak Log\allowbreak Canonical'} \\
+\texttt{T2\_09} & Chow forms \& height cardinality & \texttt{Published.\allowbreak chow\allowbreak Form\allowbreak Exists\_\allowbreak holds}, \texttt{Ht\allowbreak Card\allowbreak Proof.\allowbreak ht\allowbreak Card} \\
+\texttt{T2\_10} & Abelian scheme duality \& polarisation & \texttt{dual\allowbreak Abelian\allowbreak Scheme}, \texttt{principal\allowbreak Polarisation\_\allowbreak unique\_\allowbreak section}, \texttt{abMulN\_holds} \\
+\texttt{T2\_11} & Grothendieck semistable reduction & \texttt{SS.\allowbreak semistable\allowbreak Reduction\allowbreak St}, \texttt{SAH.\allowbreak semi\allowbreak Abelian\allowbreak Hom\allowbreak Extension}, \texttt{Nef.\allowbreak semi\allowbreak Abelian\allowbreak Lie\allowbreak Seminegative} \\
+\texttt{T2\_12} & Abelian de~Rham \& deformation & \texttt{Dual\allowbreak RT.\allowbreak abelian\allowbreak De\allowbreak Rham}, \texttt{HTFirst\allowbreak Order\allowbreak Iso.\allowbreak gd} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Pillar~III: Galois representations, \(p\)-adic Hodge theory, CM \& class field theory (\(9\) clusters)}} \\
+\texttt{T3\_01} & Local Langlands surrogate for \(\mathrm{GL}_n\)\textsuperscript{\ddag} & \texttt{Upper\allowbreak Theory.\allowbreak Zero.\allowbreak LLC.\allowbreak rec\allowbreak TExists} \\
+\texttt{T3\_02} & Bhatt--Scholze integral/prismatic & \texttt{BSP.\allowbreak bhatt\allowbreak Scholze\allowbreak Integral}, \texttt{Lit.\allowbreak prismatic\allowbreak Dieudonne\allowbreak Hodge} \\
+\texttt{T3\_03} & Fontaine--Berger--Fargues \(p\)-adic Hodge & \texttt{Mem\allowbreak Loc.\allowbreak fontaine\allowbreak Bcris}, \texttt{de\allowbreak Rham\_\allowbreak potentially\allowbreak Semistable}, \texttt{Lit.\allowbreak fargues\allowbreak Exact} \\
+\texttt{T3\_04} & Clozel purity \& cohomological reps & \texttt{Clozel\allowbreak Purity.\allowbreak clozel\allowbreak Purity}, \texttt{Rg.\allowbreak Cz.\allowbreak clozel\allowbreak Cohomological} \\
+\texttt{T3\_05} & Global Artin reciprocity \& ray class & \texttt{Fam\allowbreak Inh.\allowbreak global\allowbreak Artin}, \texttt{Stage1.\allowbreak PM.\allowbreak ray\allowbreak Class\allowbreak Field\allowbreak St} \\
+\texttt{T3\_06} & Chebotarev density theorem & \texttt{Published.\allowbreak chebotarev\allowbreak Degree\allowbreak One'}, \texttt{Published.\allowbreak cheb\_\allowbreak holds} \\
+\texttt{T3\_07} & Main theorem of CM \& Weber ray fields & \texttt{elliptic\allowbreak Main\allowbreak Theorem\allowbreak CM}, \texttt{hilbert\allowbreak Class\allowbreak Field\allowbreak J}, \texttt{complex\allowbreak Multiplication\allowbreak J}, \texttt{weber\allowbreak Ray\allowbreak Field}, \texttt{cm\allowbreak Curve\allowbreak Good\allowbreak Outside\allowbreak Prime} \\
+\texttt{T3\_08} & Deligne--Ribet \(p\)-adic \(L\)-values & \texttt{Positivity\allowbreak Theory.\allowbreak Pf\allowbreak DRL.\allowbreak deligne\allowbreak Ribet} \\
+\texttt{T3\_09} & Gelfand--Kazhdan \& algebraic Hecke & \texttt{Abelian\allowbreak Galois\allowbreak Normality.\allowbreak gk\_\allowbreak holds}, \texttt{Gal.\allowbreak Int.\allowbreak Inp.\allowbreak alg}, \texttt{Gal.\allowbreak Int.\allowbreak Inp.\allowbreak hk} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Pillar~IV: Theta correspondence, Siegel--Weil formula \& doubling method (\(8\) clusters)}} \\
+\texttt{T4\_01} & Weil representation for unitary pairs & \texttt{weil\allowbreak Representation\allowbreak Unitary\allowbreak Pair}, \texttt{weil\allowbreak Representation\allowbreak Exists\_\allowbreak pair}, \texttt{real\allowbreak Metaplectic\allowbreak Representation\_\allowbreak holds} \\
+\texttt{T4\_02} & Howe duality (real \& \(\mathrm{GL}\)) & \texttt{howe\allowbreak Duality\allowbreak Real\_\allowbreak holds}, \texttt{Published.\allowbreak gl\allowbreak Howe\allowbreak Duality\_\allowbreak holds} \\
+\texttt{T4\_03} & Convergent unitary Siegel--Weil & \texttt{SW.\allowbreak siegel\allowbreak Weil\allowbreak Unitary\allowbreak Convergent}, \texttt{Sw47.\allowbreak convergent}, \texttt{Sw47.\allowbreak weil\allowbreak Unitary}, \texttt{Siegel\allowbreak Weil\allowbreak Coefficients.\allowbreak field}, \texttt{Sw.Glob.wtc}, \texttt{siegel\allowbreak Weil\allowbreak Std} \\
+\texttt{T4\_04} & Siegel reduction for unitary groups & \texttt{Companion\allowbreak Theory.\allowbreak Siegel\allowbreak Red.\allowbreak siegel\allowbreak Set\allowbreak Unitary} \\
+\texttt{T4\_05} & Siegel Eisenstein continuation & \texttt{Rg\allowbreak Eis.\allowbreak Sp.\allowbreak Hd.\allowbreak siegel\allowbreak Eisenstein\allowbreak Continuation}, \texttt{Rg\allowbreak Eis.\allowbreak Hd.\allowbreak eis\allowbreak BL} \\
+\texttt{T4\_06} & Unramified doubling for \(\mathrm{GL}_n\) & \texttt{Unram\allowbreak Doubling\allowbreak Proof.\allowbreak unramified\allowbreak Doubling\allowbreak GL} \\
+\texttt{T4\_07} & Siegel--Klingen rationality & \texttt{Positivity\allowbreak Theory.\allowbreak Prw.\allowbreak siegel\allowbreak Klingen\_\allowbreak holds} \\
+\texttt{T4\_08} & Theta lift nonvanishing kernel & \texttt{Upper\allowbreak Theory.\allowbreak TP.\allowbreak K.\allowbreak t\allowbreak Lift\allowbreak K} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Pillar~V: Galois cohomology, Poitou--Tate, Bloch--Kato \& Iwasawa/Selmer theory (\(8\) clusters)}} \\
+\texttt{T5\_01} & Poitou--Tate global duality & \texttt{Positivity\allowbreak Theory.\allowbreak Lit1.\allowbreak PTN.\allowbreak poitou\allowbreak Tate\allowbreak Normalised\_\allowbreak holds} \\
+\texttt{T5\_02} & Local Tate duality & \texttt{Local\allowbreak Duality\allowbreak All.\allowbreak local\allowbreak Tate\allowbreak Duality}, \texttt{Local\allowbreak Tate\allowbreak Orthogonality.\allowbreak Gcoh.\allowbreak top\_\allowbreak tate} \\
+\texttt{T5\_03} & Local \& global Euler characteristic & \texttt{Local\allowbreak Euler.\allowbreak local\allowbreak Euler\allowbreak Char\_\allowbreak holds}, \texttt{Gcoh.\allowbreak top\_\allowbreak euler}, \texttt{GEN.\allowbreak global\allowbreak Euler\allowbreak Char\_\allowbreak full} \\
+\texttt{T5\_04} & Local \& global finiteness & \texttt{Hypotheses\textsubscript{2}.\allowbreak local\allowbreak Finiteness}, \texttt{Gcoh.\allowbreak top\_\allowbreak locfin}, \texttt{GF.\allowbreak global\allowbreak Finiteness} \\
+\texttt{T5\_05} & Unramified local orthogonality & \texttt{Hypotheses\textsubscript{2}.\allowbreak unramified\allowbreak Orthogonality} \\
+\texttt{T5\_06} & Bloch--Kato local exponential & \texttt{Hypotheses\textsubscript{2}.\allowbreak BK.\allowbreak bloch\allowbreak Kato\allowbreak Local} \\
+\texttt{T5\_07} & Ferrero--Washington \(\mu = 0\) & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak FW.\allowbreak ferrero\allowbreak Washington} \\
+\texttt{T5\_08} & Taylor--Wiles--Kisin / Kato Selmer & \texttt{published\_\allowbreak hypotheses\_\allowbreak from\_\allowbreak patching\_\allowbreak alt}, \texttt{kato\allowbreak Two\allowbreak W\_\allowbreak of\_\allowbreak prints\allowbreak H}, \texttt{sp4In0\_alt} \\
+\end{longtable}
+\endgroup
+
+Table~\ref{tab:calibration} calibrates five representative clusters against their classical counterparts (highlighting Jaswal's distinction~\cite[pp.~3, 40--42]{jaswal2026} between \texttt{RecTExists} and full local Langlands for \(\mathrm{GL}_n\)).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\RA}p{1.0cm}>{\RA}p{2.7cm}>{\RA}p{2.7cm}>{\RA}p{2.8cm}>{\RA}p{3.2cm}>{\RA}p{1.9cm}@{}}
+\toprule
+Cluster & Archive declaration & Classical counterpart & Relationship & Actual role in \(\psi = 1\) proof & Evidence \\
+\midrule
+\texttt{T3\_01} & \texttt{Upper\allowbreak Theory.\allowbreak Zero.\allowbreak LLC.\allowbreak rec\allowbreak TExists} (proves \texttt{RecTExists}) & Full local Langlands correspondence for \(\mathrm{GL}_n\) & Weaker surrogate interface (cf.\ Jaswal \cite[pp.~3, 40--42]{jaswal2026}): assigns parameters satisfying restricted laws & Supplies local Galois--automorphic compatibility bounds without full bijective LLC & Tier~(C) lit.\ \& source audit \\
+\addlinespace
+\texttt{T2\_01} & \texttt{FromRes.resK} vs.\ \texttt{resolution\allowbreak Char\allowbreak Zero}, \texttt{principalisation\allowbreak Char\allowbreak Zero\_\allowbreak closed} & Hironaka resolution \& principalisation in char.~\(0\) & \texttt{FromRes.resK} provides \texttt{ResKStatement} directly; the two marked leaves are strictly redundant & Only \texttt{FromRes.resK} and \texttt{principalisation\_\allowbreak closed} remain across Stages~1--3 & Tier~(A*) \texttt{A1\allowbreak Redundancy\allowbreak Top} + live cuts \\
+\addlinespace
+\texttt{T4\_08} & \texttt{Upper\allowbreak Theory.\allowbreak TP.\allowbreak K.\allowbreak t\allowbreak Lift\allowbreak K} & Nonvanishing of iterated definite unitary theta lifts & Specialized quantitative wrapper bundled with archimedean/local inputs & Primary \texttt{principal\_row} chokepoint feeding \(K = 2\) Galois-representation lifts & Tier~(C) source audit \\
+\addlinespace
+\texttt{T1\_22} & \texttt{Hecke\allowbreak LEntire\allowbreak And\allowbreak Nonzero\allowbreak At\allowbreak One\_\allowbreak holds} (+ \(3\) leaves) & Hecke--Tate functional equation \& nonvanishing on \(\RePart s = 1\) & Specialized interface for the CM/Hecke \(L\)-functions used in the archive & Analytic continuation and nonvanishing inputs for Hecke character twists & Tier~(C) source audit \\
+\addlinespace
+\texttt{T5\_08} & \texttt{published\_\allowbreak hypotheses\_\allowbreak from\_\allowbreak patching\_\allowbreak alt}, \texttt{kato\allowbreak Two\allowbreak W\_\allowbreak of\_\allowbreak prints\allowbreak H}, \texttt{sp4In0\_alt} & Taylor--Wiles--Kisin patching \& Kato Euler system bounds & Bundled Selmer-bounding consequences tailored to Cases~I, II, V, Z & Bounds Selmer groups inside \texttt{principal\_\allowbreak host\_\allowbreak bound} (Case~III empty at \(\psi = 1\)) & Tier~(C) source audit \\
+\bottomrule
+\end{tabular}
+\caption{Interface-versus-classical calibration for five representative clusters in Table~\ref{tab:60-theorems}.}
+\label{tab:calibration}
+\end{table}
+
+Table~\ref{tab:landmarks-27} lists all \(27\) tracked classical and architectural landmarks across the unbundled local uncut DAG (\texttt{dag\_names.tsv}, \(27/27\) present; verified locally, not bundled due to file size) and live-cut Stages~1--3 (\texttt{Cut\allowbreak Closed\allowbreak RH*.\allowbreak audit.\allowbreak json}).
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}r>{\RA}p{1.3cm}>{\RA}p{8.5cm}cccc@{}}
+\toprule
+\# & Cut group & Fully-qualified archive declaration & Uncut & Stg~1 & Stg~2 & Stg~3 \\
+\midrule
+1 & Hironaka & \texttt{Positivity\allowbreak Theory.\allowbreak Resplug.\allowbreak Resolution\allowbreak Blowup.\allowbreak resolution\allowbreak Char\allowbreak Zero} & P & \textbf{A} & \textbf{A} & \textbf{A} \\
+2 & Hironaka & \texttt{Positivity\allowbreak Theory.\allowbreak Res\allowbreak Plug.\allowbreak Weights\allowbreak Compact\allowbreak Stabilizer.\allowbreak principalisation\allowbreak Char\allowbreak Zero\_\allowbreak closed} & P & \textbf{A} & \textbf{A} & \textbf{A} \\
+3 & \(P\) & \texttt{Positivity\allowbreak Theory.\allowbreak PRW.\allowbreak GKD.\allowbreak gelfand\allowbreak Kazhdan\allowbreak Dual\_\allowbreak of\_\allowbreak multiplicity\allowbreak One} & P & \textbf{A} & \textbf{A} & \textbf{A} \\
+\midrule
+4 & \(F\) & \texttt{Companion\allowbreak Theory.\allowbreak Mirab.\allowbreak cuspidal\allowbreak Mirabolic} & P & P & \textbf{A} & \textbf{A} \\
+5 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Companion\allowbreak Theory.\allowbreak CM.\allowbreak ideal\allowbreak Invariants\allowbreak One\allowbreak Orbit} & P & P & \textbf{A} & \textbf{A} \\
+6 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Companion\allowbreak Theory.\allowbreak Glob.\allowbreak discrete\allowbreak Series\allowbreak Lowest\allowbreak KType} & P & P & \textbf{A} & \textbf{A} \\
+7 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Hol\allowbreak DS.\allowbreak holomorphic\allowbreak Discrete\allowbreak Series\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+8 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Log\allowbreak Der\allowbreak One\allowbreak Proof.\allowbreak log\allowbreak Der\allowbreak One\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+9 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak Stone\allowbreak Von\allowbreak Neumann\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+10 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak hermitian\allowbreak Local\allowbreak Global\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+11 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak quadratic\allowbreak Class\allowbreak Field\allowbreak Theory\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+12 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak theta\allowbreak Rational\allowbreak Invariance\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+13 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak Published.\allowbreak weyl\allowbreak Branching\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+14 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak gk\allowbreak Globalisation\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+15 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak kudla\allowbreak Splitting\allowbreak Split\allowbreak Unitary} & P & P & \textbf{A} & \textbf{A} \\
+16 & \(F\) & \texttt{Global\allowbreak Theory.\allowbreak metaplectic\allowbreak Representation\_\allowbreak holds} & P & P & \textbf{A} & \textbf{A} \\
+17 & \(F\) & \texttt{Upper\allowbreak Theory.\allowbreak Lit.\allowbreak linnik} & P & P & \textbf{A} & \textbf{A} \\
+18 & \(F\) & \texttt{Upper\allowbreak Theory.\allowbreak Lit.\allowbreak Rallis.\allowbreak Rallis\allowbreak IPProof.\allowbreak rallis\_\allowbreak of\_\allowbreak dm} & P & P & \textbf{A} & \textbf{A} \\
+19 & \(\mathrm{cm}\) & \texttt{Upper\allowbreak Theory.\allowbreak One.\allowbreak Join.\allowbreak cm\_\allowbreak abelian\_\allowbreak inputs\_\allowbreak from\_\allowbreak literature} & P & P & \textbf{A} & \textbf{A} \\
+20 & \(\mathrm{cm}\) & \texttt{Global\allowbreak Theory.\allowbreak Gauss\allowbreak Manin\allowbreak Top.\allowbreak main} & P & P & \textbf{A} & \textbf{A} \\
+21 & \(\mathrm{cm}\) & \texttt{Upper\allowbreak Theory.\allowbreak Lit.\allowbreak serre\allowbreak Tate\allowbreak Good\allowbreak Reduction} & P & P & \textbf{A} & \textbf{A} \\
+\midrule
+22 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Odd.\allowbreak stick\allowbreak Bound} & P & --- & --- & \textbf{A} \\
+23 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Odd.\allowbreak Stick\allowbreak Bound} & P & --- & --- & \textbf{A} \\
+24 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Odd.\allowbreak thm\allowbreak Bc\allowbreak Free\_\allowbreak of} & P & --- & --- & \textbf{A} \\
+25 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Thm\allowbreak Bc} & P & --- & --- & \textbf{A} \\
+26 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak Thm\allowbreak Bc\allowbreak Free} & P & --- & --- & \textbf{A} \\
+27 & Stickel.\ & \texttt{Upper\allowbreak Theory.\allowbreak V.\allowbreak thm\allowbreak Bc\_\allowbreak iff} & P & --- & --- & \textbf{A} \\
+\bottomrule
+\end{tabular}
+\caption{Complete \(27\)-landmark elimination matrix across the unbundled local uncut DAG (\texttt{dag\_names.tsv}) and live-cut Stages~1--3 (\texttt{P} = present, \textbf{\texttt{A}} = absent in live kernel BFS, ``---'' = not yet included in the \(21\)-landmark audit list of Stages~1--2; upstream casing \texttt{Resplug} vs.\ \texttt{ResPlug} in rows~1--2 preserved verbatim from \texttt{79c751e0}; all \(27\) are present in the uncut cone and absent in Stage~3).}
+\label{tab:landmarks-27}
+\end{table}
+
+% ============================================================================
+\section{Cryptographic SHA-256 verification ledger and formal signatures}
+\label{app:ledger}
+% ============================================================================
+
+Table~\ref{tab:lean-signatures} lists the fully-qualified Lean~4.33.1 theorem identifiers and faithful paraphrases for the principal-character supply root and all headline Tier~(A) results (separating the RH-equivalent interface reduction in \texttt{Alpoge\allowbreak Human\allowbreak Core}), and Table~\ref{tab:ledger} gives the cryptographic SHA-256 ledger matching \texttt{SHA256SUMS.txt} byte-for-byte.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\RA}p{4.6cm}>{\RA}p{2.8cm}>{\RA}p{7.3cm}@{}}
+\toprule
+Fully-qualified Lean identifier & Module & Faithful paraphrase of formal statement \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Project-layer \(\psi = 1\) supply root (Tier~(A*), bundled in \texttt{lean/\allowbreak project\_\allowbreak layer/}):}} \\
+\texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} & \texttt{Principal\allowbreak Supply} & Inhabits \texttt{Alpoge\allowbreak Simplified.\allowbreak Architecture.\allowbreak Zeta\allowbreak Automorphic\allowbreak Arakelov\allowbreak Supply} (exact type in \S\ref{sec:hsup-reconcile}), feeding \texttt{closed\allowbreak RH : Riemann\allowbreak Hypothesis} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Standalone Tier~(A) mathematical theorems (three-kernel, five-run verified):}} \\
+\texttt{Alpoge\allowbreak Sphere\allowbreak Free\allowbreak Behrend.\allowbreak sphere\allowbreak Free\_\allowbreak host\allowbreak Thick\allowbreak Exists\_\allowbreak const\_\allowbreak twelve} & \texttt{Sphere\allowbreak Free\allowbreak Behrend} & \(\forall n, L \in \NN,\; 2 \le L \to \exists T \subset \NN,\; (\forall s \in T,\, 4Ls < n) \wedge \texttt{NoRel}\,T\,L \wedge (n/L)\exp(-12\sqrt{\log n\log L}) \le |T|\) \\
+\texttt{KLevel\allowbreak PAdic\allowbreak Interpolation.\allowbreak k\allowbreak Level\_\allowbreak const\allowbreak Lift\_\allowbreak of\_\allowbreak pairwise\_\allowbreak power} & \texttt{KLevel\allowbreak PAdic\allowbreak Interpolation} & Commutative ring \(R\), ideals \(I_i\) (\(i < K\)), \(\forall i \ne j,\, \varpi^d \in I_i + I_j \implies \forall c,\, \exists f,\, \forall i,\, f - \varpi^{(K-1)d} c_i \in I_i\) \\
+\texttt{KLevel\allowbreak Chain\allowbreak IIArcs.\allowbreak word\allowbreak Shape\_\allowbreak of\_\allowbreak card\_\allowbreak le\_\allowbreak two} & \texttt{KLevel\allowbreak Chain\allowbreak IIArcs} & \(\forall k \le 2,\; \forall t : \mathrm{Fin}\,k \to \mathrm{Bool},\; \texttt{WordShape}\,t\) (paired with \texttt{arith\_R} giving constant \(c_1 + 15\)) \\
+\texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH.\allowbreak selberg\_\allowbreak zero\allowbreak Free\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows} & \texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH} & \texttt{D : Positive\allowbreak LFunction\allowbreak Data}, \(\lambda > 1\), \(0 < \theta < 1\), cofinal \(G_D(y) \le C_w y^\theta\) on \([Y, Y^\lambda] \implies \forall s,\, \RePart s > \theta,\, s \ne 1 \to D.L(s) \ne 0\) \\
+\texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH.\allowbreak GRH\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows\_\allowbreak and\_\allowbreak zero\allowbreak Symmetry} & \texttt{Dedekind\allowbreak And\allowbreak Dirichlet\allowbreak Windows} & \(\lambda > 1\), strip zero reflection \(L(\rho) = 0 \to L(1-\rho) = 0\), \(\mathcal{W}_\lambda(G_D) \implies\) critical-line zeros on \(0 < \RePart\rho < 1\) \\
+\texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH.\allowbreak gaussian\allowbreak Dedekind\allowbreak Zeta\_\allowbreak full\_\allowbreak GRH\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows} & \texttt{Dedekind\allowbreak And\allowbreak Dirichlet\allowbreak Windows} & \(\lambda > 1\), \(\mathcal{W}_\lambda(G_{\zeta L(\chi_{-4})}) \implies\) every strip zero of \(\zeta\) and of \(L(\cdot, \chi_{-4})\) has \(\RePart\rho = 1/2\) \\
+\texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH.\allowbreak abelian\allowbreak Quad\allowbreak Family\_\allowbreak full\_\allowbreak GRH\_\allowbreak of\_\allowbreak lambda\_\allowbreak windows} & \texttt{Abelian\allowbreak Dedekind\allowbreak Windows} & Nonnegative primitive quadratic list \(F\), \(\lambda > 1\), \(\mathcal{W}_\lambda(G_{\zeta\prod F}) \implies\) critical-line zeros for \(\zeta\) and every \(L(\cdot, \chi)\), \(\chi \in F\) \\
+\texttt{Alpoge\allowbreak Generalized\allowbreak Windows.\allowbreak RH\_\allowbreak iff\_\allowbreak one\allowbreak Sided\allowbreak Windows\allowbreak Lambda} & \texttt{Generalized\allowbreak Window\allowbreak RH} & \(\forall \lambda > 1,\; \texttt{Riemann\allowbreak Hypothesis} \leftrightarrow \texttt{One\allowbreak Sided\allowbreak Windows\allowbreak Lambda}\,\lambda\,\texttt{Gz}\) \\
+\texttt{Alpoge\allowbreak Sub\allowbreak Poly\allowbreak Windows.\allowbreak attained\_\allowbreak supremum\_\allowbreak contradicts\_\allowbreak subpoly\_\allowbreak windows} & \texttt{Sub\allowbreak Polynomial\allowbreak Window\allowbreak RH} & Bohr almost-periodic \(F\), \(F(t_0) > 0\), \(\theta < B\), \(e^{-Bu}g(u) - F(u) \to 0 \implies \exists L_{\mathrm{ap}} > 0,\; (W \ge L_{\mathrm{ap}}\text{ ev.}) \to \neg\texttt{Subpoly\allowbreak One\allowbreak Sided\allowbreak Windows}\,W\,\theta\,C\,g\) \\
+\texttt{Sub\allowbreak Poly\allowbreak Zeta\allowbreak Density\allowbreak Barriers.\allowbreak trig\allowbreak Poly\_\allowbreak nonneg\_\allowbreak width\_\allowbreak lt\_\allowbreak pi\_\allowbreak sum\_\allowbreak inv} & \texttt{Sub\allowbreak Poly\allowbreak Zeta\allowbreak Density\allowbreak Barriers} & \(\lambda_j > 0\), \(P \ge 0\) on \([a, a+W]\), \(P(a) > 0 \implies W < \pi\sum_{j<M}\lambda_j^{-1}\) (feeding \texttt{nonbinomial\_\allowbreak bandlimited\_\allowbreak log\_\allowbreak barrier}) \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Interface reduction from an RH-equivalent record (not a standalone proof of RH):}} \\
+\texttt{Alpoge\allowbreak Human\allowbreak Core.\allowbreak human\allowbreak Core\_\allowbreak riemann\allowbreak Hypothesis} & \texttt{Alpoge\allowbreak Human\allowbreak Core.\allowbreak RHAnd\allowbreak Sharp\allowbreak Primes} & Given \texttt{Principal\allowbreak Arithmetic\allowbreak Engine S} and \texttt{Classical\allowbreak Textbook\allowbreak Core S}, derives \texttt{Riemann\allowbreak Hypothesis} (\S\ref{sec:blueprint-humancore}) \\
+\bottomrule
+\end{tabular}
+\caption{Fully-qualified Lean~4.33.1 signatures for \texttt{Principal\allowbreak Supply.\allowbreak h\allowbreak Sup} and all headline Tier~(A) theorems.}
+\label{tab:lean-signatures}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}>{\RA}p{3.8cm}rrrrrl@{}}
+\toprule
+Module / Artifact & Lines & Targets & \texttt{con-leche}/\texttt{ron} & \texttt{nanoda} & Export (MB) & SHA-256 (16 hex, obj.) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Tier~(A) Pure-Mathlib core (\(8\) files, \(5{,}670\)\,L, \(103\) targets):}} \\
+\texttt{Sphere\allowbreak Free\allowbreak Behrend} & \(645\) & \(10\) & \(16{,}598\) & \(17{,}780\) & \(77.82\) & \texttt{4389eb45f936aaca} (src) \\
+\texttt{KLevel\allowbreak PAdic\allowbreak Interpolation} & \(288\) & \(8\) & \(12{,}106\) & \(13{,}067\) & \(60.00\) & \texttt{8964e032fe65d77d} (src) \\
+\texttt{KLevel\allowbreak Chain\allowbreak IIArcs} & \(392\) & \(19\) & \(11{,}710\) & \(12{,}678\) & \(50.24\) & \texttt{1e015cde6518fe1f} (src) \\
+\texttt{Selberg\allowbreak Positive\allowbreak Window\allowbreak RH} & \(1{,}287\) & \(13\) & \(59{,}326\) & \(61{,}480\) & \(435.31\) & \texttt{148c1e6e4e13a153} (src) \\
+\texttt{Dedekind\allowbreak And\allowbreak Dirichlet\allowbreak Windows} & \(594\) & \(13\) & \(59{,}921\) & \(62{,}079\) & \(439.74\) & \texttt{97574298129d4b65} (src) \\
+\texttt{Abelian\allowbreak Dedekind\allowbreak Windows} & \(919\) & \(14\) & \(60{,}050\) & \(62{,}210\) & \(440.67\) & \texttt{ccb08c3f258eff8e} (src) \\
+\texttt{Sub\allowbreak Polynomial\allowbreak Window\allowbreak RH} & \(687\) & \(11\) & \(36{,}387\) & \(38{,}165\) & \(213.14\) & \texttt{c246b851efe8df41} (src) \\
+\texttt{Sub\allowbreak Poly\allowbreak Zeta\allowbreak Density\allowbreak Barriers} & \(858\) & \(15\) & \(26{,}983\) & \(28{,}464\) & \(156.78\) & \texttt{6b1a788d3076b1cd} (src) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Tier~(A) Archive-free companion (\(6\) files, \(2{,}396\)\,L, \(44\) targets):}} \\
+\texttt{Generalized\allowbreak Window\allowbreak RH} & \(1{,}415\) & \(18\) & \(60{,}610\) & \(62{,}788\) & \(461.67\) & \texttt{8810491dbe299174} (src) \\
+\texttt{Alpoge\allowbreak Human\allowbreak Core} (\(4\) clean)\textsuperscript{\dag} & \(825\) & \(21\) & \(60{,}878\) & \(63{,}076\) & \(462.36\) & \(4\) src digests\textsuperscript{\dag} \\
+\texttt{Certificate\allowbreak Grounding\allowbreak Fam\allowbreak P} & \(156\) & \(5\) & \(16{,}226\) & \(17{,}391\) & \(72.83\) & \texttt{6455c90cc7fa75ce} (src) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Checker-diagnostic controls and minimal \texttt{con-leche} reproducer (\(3\) files, \(87\)\,L):}} \\
+\texttt{Con\allowbreak Leche\allowbreak Nested\allowbreak Repro} & \(27\) & \(2\) & \(16\) & \(35\) & \(0.03\) & \texttt{f03025f854a1bfd8} (src) \\
+\texttt{Con\allowbreak Leche\allowbreak Mutual\allowbreak Repro} & \(29\) & \(1\) & \(24\) & \(46\) & \(0.05\) & \texttt{d986f902e2199bed} (src) \\
+\texttt{Principalization\allowbreak Cert\allowbreak Repro} & \(31\) & \(1\) & exit~\(2\) & \(16\) & \(0.02\) & \texttt{3a6e11d938406dc9} (src) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Tier~(A*) Archive-linked modules, live-cut sources \& project layer (trusted \texttt{79c751e0}):}} \\
+\texttt{Certificate\allowbreak Grounding} & \(288\) & \(60\)\,cl. & --- & --- & --- & \texttt{7efcb348d6879ad5} (src) \\
+\texttt{ClaudeAutopsy} (\(5\) files) & \(684\) & \(19\)\,pr. & --- & --- & --- & \texttt{8fee128f0b51fe2f} (rcpt) \\
+Project layer (\texttt{lean/\allowbreak project\_\allowbreak layer/}) & \(2{,}550\) & \(27\)\,files & --- & --- & --- & \texttt{SHA256SUMS.txt} \\
+Stage~1 live cut (\texttt{P}+\texttt{Hironaka})\textsuperscript{\ddag} & \(577\) & \(2\)\,rep. & --- & --- & --- & \texttt{78f2045af39d2cde} (rcpt) \\
+Stage~2 live cut (\texttt{PFCM}+\texttt{Hironaka})\textsuperscript{\ddag} & \(543\) & \(2\)\,rep. & --- & --- & --- & \texttt{96d2b52015d4cc63} (rcpt) \\
+Stage~3 live cut (\texttt{PFCM}+\texttt{Stick.})\textsuperscript{\ddag} & \(834\) & \(2\)\,rep. & --- & --- & --- & \texttt{1c7d55edde84b8aa} (rcpt) \\
+\bottomrule
+\end{tabular}
+\caption{Cryptographic SHA-256 verification ledger (decimal MB \(= 10^6\) bytes; total across the \(11 + 3\) recorded exports \(= 2{,}870{,}657{,}457\) bytes; raw multi-hundred-MB \texttt{.export} files are not bundled; seven path-bearing JSON receipts anonymize local workstation prefixes to \texttt{<WORKSTATION\_HOME>} while preserving all embedded source/object/export digests and recording \texttt{original\_raw\_receipt\_sha256}). \textsuperscript{\dag}Clean \texttt{Alpoge\allowbreak Human\allowbreak Core} digests: \texttt{Textbook\allowbreak Catalogue} (\texttt{5beff79af169764b}), \texttt{Formalism\allowbreak Decompressed} (\texttt{df9a4f4393d5d56a}), \texttt{Principal\allowbreak Reduction\allowbreak Engine} (\texttt{8a7cb8eddb11b821}), \texttt{RHAnd\allowbreak Sharp\allowbreak Primes} (\texttt{181f0557f31fe9d0}); combined \(21\)-target export digest \texttt{628f48c2c7bb01bb}. \textsuperscript{\ddag}Stage~1--3 bundled cut-source digests: \texttt{Principal\allowbreak Supply\_\allowbreak live.\allowbreak lean} (\texttt{a04b78f1978285d6}, shared by Stages~1--3), \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak P.\allowbreak lean} (\texttt{ffb54070c087b682}), \texttt{Principal\allowbreak Direct\_\allowbreak P.\allowbreak lean} (\texttt{0a13abd1481fea3b}), \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak PFCM.\allowbreak lean} (\texttt{2394496b8feaec8e}), \texttt{Principal\allowbreak Direct\_\allowbreak PFCM.\allowbreak lean} (\texttt{1b39bda82ebb6dc5}), \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak PFCM\_\allowbreak Stick.\allowbreak lean} (\texttt{213ecf5d4954922c}), \texttt{Principal\allowbreak Direct\_\allowbreak PFCM\_\allowbreak Stick.\allowbreak lean} (\texttt{ef83bc1d8fb51a4e}), \texttt{Principal\allowbreak Thm\allowbreak Bc\allowbreak One.\allowbreak lean} (\texttt{98e05e86a5b20a72}); per-object \texttt{.olean} manifests archived in \texttt{stage2\_\allowbreak 900\_\allowbreak oleans\_\allowbreak sha256.\allowbreak tsv} and \texttt{stage3\_\allowbreak 4\_\allowbreak oleans\_\allowbreak sha256.\allowbreak tsv}.}
+\label{tab:ledger}
+\end{table}
+
+% ============================================================================
+\section{Technical provenance, build telemetry, and pre-release review log}
+\label{app:telemetry}
+% ============================================================================
+
+\paragraph{Checker binary provenance.}
+All verification runs were executed on a \(32\,\mathrm{GB}\) Windows workstation using:
+\texttt{lean.\allowbreak exe 4.\allowbreak 33.\allowbreak 1} (\(83{,}456\)\,B, SHA-256 \texttt{af49bacfabaa1fea}),
+\texttt{leanchecker.\allowbreak exe 4.\allowbreak 33.\allowbreak 1} (\(115{,}200\)\,B, \texttt{31b506f83737b7d6}),
+\texttt{lean4export.\allowbreak exe} built from \texttt{leanprover/\allowbreak lean4export} commit \texttt{15f6055} emitting export format~\texttt{3.1.0} (\(333{,}312\)\,B, \texttt{cd51ec5333203959}),
+\texttt{con-\allowbreak leche.\allowbreak exe --\allowbreak verified} from Lean~\texttt{v4.36.0} (\(23{,}436{,}288\)\,B, \texttt{5dc6d10f2608e217}),
+\texttt{con-\allowbreak ron.\allowbreak exe --\allowbreak verified} from Lean~\texttt{v4.36.0} (\(3{,}703{,}808\)\,B, \texttt{d9cfda21442da3b5}), and
+\texttt{nanoda\_\allowbreak bin.\allowbreak exe} (\(1{,}088{,}512\)\,B, \texttt{a76bed8bc1091842}).
+Unbundled local DAG caches referenced in Sections~\ref{sec:anatomy} and~\ref{sec:extraction} carry digests \texttt{f2930365b5baede1} (\texttt{dag\_cache.npz}), \texttt{69fef22fcc549c02} (\texttt{dag\_names.tsv}), and \texttt{5b53a40cfce587e3} (\texttt{dominators\_cache.npz}, \(10{,}119{,}294\)\,B, \texttt{int32} arrays \texttt{idom} and \texttt{dom\_size} of length \(1{,}264{,}848\)), with the first two recorded in \texttt{tools/\allowbreak joint\_\allowbreak multicut\_\allowbreak bfs.\allowbreak py}. The cited PDF snapshot of Jaswal~\cite{jaswal2026} (version~2, server file updated November~25, 2026, \(899{,}971\)\,B) carries SHA-256 prefix \texttt{58901a93fae92e92}.
+
+\paragraph{Zero-commit mapping telemetry and Stage~1--3 wall-clock breakdown.}
+Linking \texttt{Slice\allowbreak Frontend\allowbreak V2.\allowbreak lean} against Windows \texttt{PAGE\_READONLY} mappings (portable C implementation with POSIX \texttt{MAP\_PRIVATE}/\texttt{MAP\_NORESERVE} reference in \texttt{tools/\allowbreak Readonly\allowbreak Archive\_\allowbreak portable.\allowbreak c}) mapped \(175{,}042\) standalone archive objects totaling \(94.32\,\mathrm{GB}\) with \(124\) address fallbacks and zero commit charge on successful mappings, sweeping live dependency cones in reverse topological order at \(\approx 1{,}850\) declarations/s.
+Exact recorded timings across the three live stages are:
+\begin{itemize}
+\item \emph{Stage~1 (\texttt{cut\_\allowbreak P\_\allowbreak hironaka}):} \(139.43\,\mathrm{s}\) for the \(7\)-module \(P\)-slice (\texttt{slice\_\allowbreak frontend\_\allowbreak receipt\_\allowbreak P.\allowbreak json}); in the downstream \(3\)-module + live-audit run (total \(3{,}141.48\,\mathrm{s}\) in the unarchived producer log), module compilations took \(279.03\,\mathrm{s}\) (\texttt{Principal\allowbreak Direct}), \(382.71\,\mathrm{s}\) (\texttt{Principal\allowbreak Supply}), and \(399.31\,\mathrm{s}\) (\texttt{CutClosedRH}; subtotal \(1{,}061.05\,\mathrm{s}\)), the two reverse-topological kernel BFS sweeps took \(799.28\,\mathrm{s}\) (\texttt{hSup}, \(1{,}477{,}330\) constants) and \(760.46\,\mathrm{s}\) (\texttt{closedRH}, \(1{,}477{,}360\) constants; subtotal \(1{,}559.74\,\mathrm{s}\)), and the remaining \(\approx 520.69\,\mathrm{s}\) covered parallel preload of \(175{,}166\) read-only \texttt{.olean}s, loading the \(51.8\,\mathrm{MB}\) setup JSON, and \texttt{addDeclCore} replays.
+\item \emph{Stage~2 (\texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka}):} \(28{,}357.04\,\mathrm{s}\) (\texttt{cm\_sec}, \(402\) chunked \(\mathrm{cm}\) modules) + \(2{,}743.43\,\mathrm{s}\) (\texttt{final\_sec}, \(3\) project modules + two kernel sweeps) \(= 31{,}100.47\,\mathrm{s}\) within \(31{,}103.44\,\mathrm{s}\) total wall time (\(\approx 2.96\,\mathrm{s}\) orchestration overhead) (\texttt{pf\_sec} \(= 0.01\,\mathrm{s}\), reusing the \(495\) cached \(P|F\) \texttt{.olean}s from an earlier build; separate \(15\)-module \(F\)-prefix benchmark \(104.96\,\mathrm{s}\) slice / \(107.77\,\mathrm{s}\) wall).
+\item \emph{Stage~3 (\texttt{cut\_\allowbreak PFCM\_\allowbreak hironaka\_\allowbreak stick}):} \(3{,}896.7\,\mathrm{s}\) total wall time (\(0\) archive compiles, \(4\) project modules + two kernel sweeps).
+\end{itemize}
+
+\paragraph{Sanitized receipt hash mapping.}
+Prior to public \texttt{v2.0.0} release, seven JSON receipts that originally embedded local Windows user-home paths had their path prefixes deterministically replaced with \texttt{<WORKSTATION\_HOME>} while preserving every embedded \texttt{source\_sha256}, \texttt{olean\_sha256}, export SHA-256, exit code, and count verbatim (verifiable via \texttt{python tools/\allowbreak verify\_\allowbreak receipt\_\allowbreak redaction.\allowbreak py}, including \texttt{--compare-raw} against earlier \texttt{v1.0.0}/\texttt{v1.1.0} deposits). Table~\ref{tab:redacted-receipts} maps each raw producer receipt digest to its distributed \texttt{v2.0.0} digest; note that \texttt{v1.1.0} Table~14 indexed the standalone audit JSONs \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak PFCM\_\allowbreak hironaka.\allowbreak audit.\allowbreak json} (\texttt{f645d41450c9f9e9}) and \texttt{Cut\allowbreak Closed\allowbreak RH\_\allowbreak PFCM\_\allowbreak hironaka\_\allowbreak stick.\allowbreak audit.\allowbreak json} (\texttt{afe51d5a8480c445}), which contain no workstation paths and remain byte-identical in \texttt{v2.0.0}, whereas Table~\ref{tab:ledger} indexes the outer Stage~2/3 wrapper receipts below.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\RA}p{6.6cm}llr@{}}
+\toprule
+Sanitized JSON receipt (\texttt{receipts/}) & Raw SHA-256 (v1.x) & Dist.\ SHA-256 (v2.0) & Paths \\
+\midrule
+\texttt{archive\_\allowbreak linked/\allowbreak CLAUDE\_\allowbreak AUTOPSY\_\allowbreak VERIFICATION.\allowbreak json} & \texttt{c30d43f36cbad53b} & \texttt{8fee128f0b51fe2f} & 6 \\
+\texttt{archive\_\allowbreak linked/\allowbreak LIVE\_\allowbreak UNCONDITIONAL\_\allowbreak PFCM\_\allowbreak HIRONAKA\_\allowbreak RECEIPT.\allowbreak json} & \texttt{4c5af5de8292dcfe} & \texttt{96d2b52015d4cc63} & 3 \\
+\texttt{archive\_\allowbreak linked/\allowbreak LIVE\_\allowbreak UNCONDITIONAL\_\allowbreak PFCM\_\allowbreak HIRONAKA\_\allowbreak STICK\_\allowbreak RECEIPT.\allowbreak json} & \texttt{97e8e0ff464bf56b} & \texttt{1c7d55edde84b8aa} & 4 \\
+\texttt{archive\_\allowbreak linked/\allowbreak slice\_\allowbreak frontend\_\allowbreak receipt\_\allowbreak F\_\allowbreak bench15.\allowbreak json} & \texttt{969378ca320717a8} & \texttt{c4ea8527df5cd4d9} & 15 \\
+\texttt{archive\_\allowbreak linked/\allowbreak slice\_\allowbreak frontend\_\allowbreak receipt\_\allowbreak P.\allowbreak json} & \texttt{8ff9f92883955968} & \texttt{469a3d468da83d6d} & 7 \\
+\texttt{five\_\allowbreak kernel/\allowbreak GOAL\_\allowbreak B\_\allowbreak DUAL\_\allowbreak LAYER\_\allowbreak VERIFICATION.\allowbreak json} & \texttt{37365576850c7266} & \texttt{4e65dfe6c8f58544} & 1 \\
+\texttt{structural/\allowbreak next\_\allowbreak live\_\allowbreak cuts\_\allowbreak closures.\allowbreak json} & \texttt{3939f78f91657b9a} & \texttt{ce4486c3eb0d2d4c} & 17 \\
+\bottomrule
+\end{tabular}
+\caption{Exact mapping between raw producer JSON SHA-256 prefixes (stored inside each file's \texttt{path\_\allowbreak redaction.\allowbreak original\_\allowbreak raw\_\allowbreak receipt\_\allowbreak sha256}) and distributed \texttt{v2.0.0} SHA-256 prefixes across all seven sanitized receipts (\(53\) path-prefix substitutions total; verified by \texttt{tools/\allowbreak verify\_\allowbreak receipt\_\allowbreak redaction.\allowbreak py}).}
+\label{tab:redacted-receipts}
+\end{table}
+
+\paragraph{Pre-release review log.}
+Table~\ref{tab:review-history} catalogues all \(12\) pre-release AI reviews archived under \texttt{reviews/} (with privacy redactions logged in \texttt{reviews/\allowbreak README.\allowbreak md}). Following publication of \texttt{v1.1.0}, an external PDF-only AI review via Claude (Anthropic, \texttt{claude.ai}, November~26, 2026; PDF inspected with Python/online checks, no Lean code executed; archived as \texttt{R3c}) recommended an audit-first structural reorganization (or splitting the manuscript), a shorter jargon-free abstract, public bundling of the project layer, archive patch diffs, and per-object \texttt{.olean} manifests, and an independent clean-machine replay; a follow-up PDF-only Claude review on November~27, 2026 (archived as \texttt{R4c}) re-checked the revised tables and flagged the attribution correction, title/abstract scope, novelty alignment, receipt-redaction mapping, and clean-machine replay items addressed in this release.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\RA}p{0.9cm}>{\RA}p{3.0cm}>{\RA}p{3.1cm}>{\RA}p{7.4cm}@{}}
+\toprule
+Round & System & Scope & Archived record (\texttt{reviews/}) \& principal changes implemented \\
+\midrule
+R1a & Claude Code (\texttt{sonnet-5-5}) & Full v1 paper + bundle (COI) & \texttt{R1a\_\allowbreak Claude\_\allowbreak Sonnet\_\allowbreak Audit.\allowbreak md}; added archive source ref.\ \texttt{host\_\allowbreak thick\_\allowbreak archive\_\allowbreak ref.\allowbreak json} and epistemic tiering \\
+R1b & OpenAI Codex (\texttt{codex-cli}) & v1 \S\S 1, 5--6, Apps.\ (non-self) & \texttt{R1b\_\allowbreak Open\allowbreak AI\_\allowbreak Codex\_\allowbreak Audit.\allowbreak md}; tightened DAG and receipt provenance \\
+R1c & OpenAI ChatGPT (Web) & Full v1 PDF & \texttt{R1c\_\allowbreak Web\_\allowbreak Chat\allowbreak GPT\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; added Moser, Miller--Stanton, Kaczorowski--Pintz, Cram\'er closed form, Tables~\ref{tab:calibration} \&~\ref{tab:lean-signatures} \\
+R2a & Claude Code (\texttt{fable}, max) & Full v2 paper + bundle (COI) & \texttt{R2a\_\allowbreak Claude\_\allowbreak Fable\_\allowbreak Audit.\allowbreak md}; tightened Theorem~\ref{thm:mellin-transfer} proof, Corollary~\ref{cor:multiband-log2}, and scope errata \\
+R2b & Claude Code (\texttt{fable}, max) & Full v3 paper + bundle (COI) & \texttt{R2b\_\allowbreak Claude\_\allowbreak Fable\_\allowbreak R2\_\allowbreak Audit.\allowbreak md}; closed remaining minor citation and receipt alignment items \\
+R2c & OpenAI ChatGPT (Web \texttt{6 Pro}, \(4/4\)) & Full v4 PDF + ZIP (non-Claude) & \texttt{R2c\_\allowbreak Web\_\allowbreak Chat\allowbreak GPT\_\allowbreak R2\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; verified COI modules, Kaczorowski--Pintz scope, relocatable runners (\texttt{v1.0.0}) \\
+R3a & Claude Code (\texttt{fable}, max) & Full \texttt{v1.1.0} delta (COI) & \texttt{R3a\_\allowbreak Claude\_\allowbreak Fable\_\allowbreak R3\_\allowbreak Audit.\allowbreak md}; reconciled Stage~2--3 receipts, C2/C3 counts, and errata \\
+R3b & OpenAI ChatGPT (Web \texttt{6 Pro}, \(4/4\)) & Full \texttt{v1.1.0} PDF + ZIP (non-Claude) & \texttt{R3b\_\allowbreak Web\_\allowbreak Chat\allowbreak GPT\_\allowbreak R3\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; independent verification of \texttt{Principal\allowbreak Thm\allowbreak Bc\allowbreak One}, C2, and C3 \\
+R3c & Claude (\texttt{claude.ai}, Web) & \texttt{v1.1.0} PDF only (no code) & \texttt{R3c\_\allowbreak Claude\_\allowbreak Web\_\allowbreak PDF\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; prompted audit-first restructure, glossary, project-layer/patch/manifest bundling \\
+R4a & Claude Code (\texttt{fable}, max) & Full \texttt{v2.0.0} candidate + bundle (COI) & \texttt{R4a\_\allowbreak Claude\_\allowbreak Fable\_\allowbreak R4\_\allowbreak Audit.\allowbreak md}; fixed scanner import, ASCII excerpts, LF/CRLF TSV, \texttt{NOTICE}, and qualifiers \\
+R4b & OpenAI ChatGPT (Web \texttt{6 Pro}, \(4/4\)) & Full \texttt{v2.0.0} PDF + ZIP + meta (non-Claude) & \texttt{R4b\_\allowbreak Web\_\allowbreak Chat\allowbreak GPT\_\allowbreak R4\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; strict manifest check, scanner CLI/\texttt{dominators\_cache}, receipt path redaction, \texttt{NOTICE} expansion, wording sync \\
+R4c & Claude (\texttt{claude.ai}, Web) & Revised \texttt{v2.0.0} PDF only (no code) & \texttt{R4c\_\allowbreak Claude\_\allowbreak Web\_\allowbreak PDF\_\allowbreak Revision\_\allowbreak Review\_\allowbreak CZ.\allowbreak md}; fixed R3c AI attribution, title/abstract counts, novelty alignment, Table~\ref{tab:redacted-receipts}, clean-replay packaging \\
+\bottomrule
+\end{tabular}
+\caption{Catalogue of all \(12\) pre-release AI review reports archived under \texttt{reviews/} (Rounds~R1a--R4c). Formal journal peer review has not yet been performed.}
+\label{tab:review-history}
+\end{table}
+
+% ============================================================================
+\clearpage
+\begingroup\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{alpoge2026note}
+L.~Alp\"oge,
+\emph{Untitled announcement note on the formalization of the Riemann Hypothesis},
+4~pp., November~2026, \url{https://alpo.ge/remark.pdf}.
+
+\bibitem{alpoge2026repo}
+L.~Alp\"oge and the Lean community,
+\emph{\texttt{leanprover-\allowbreak community/\allowbreak riemann-\allowbreak hypothesis}: Lean~4.33.1 formalization of the Riemann Hypothesis and GRH for Dirichlet $L$-functions},
+pinned revision \texttt{79c751e0\allowbreak b0a5ea3b\allowbreak bfc20198\allowbreak c852fa85\allowbreak f28661e6}, 2026,
+\url{https://github.com/leanprover-community/riemann-hypothesis/tree/79c751e0b0a5ea3bbfc20198c852fa85f28661e6}.
+
+\bibitem{nanoda2026}
+C.~Bailey,
+\emph{\texttt{nanoda\_lib} / \texttt{nanoda\_bin}: independent Rust typechecker for Lean~4 kernel exports},
+\url{https://github.com/ammkrn/nanoda_lib}.
+
+\bibitem{behrend1946}
+F.~A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proceedings of the National Academy of Sciences of the USA \textbf{32} (1946), 331--332.
+
+\bibitem{bohr1925}
+H.~Bohr,
+\emph{Zur Theorie der fast periodischen Funktionen.~I. Eine Verallgemeinerung der Theorie der Fourierreihen},
+Acta Mathematica \textbf{45} (1925), 29--127.
+
+\bibitem{demoura2021}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 theorem prover and programming language},
+in Automated Deduction --- CADE~28, LNCS 12699, pp.~625--635, Springer, 2021.
+
+\bibitem{ferreira2006}
+P.~J.~S.~G. Ferreira and A.~Kempf,
+\emph{Superoscillations: faster than the Nyquist rate},
+IEEE Transactions on Signal Processing \textbf{54} (2006), no.~10, 3732--3740;
+DOI \texttt{10.\allowbreak 1109/\allowbreak TSP.\allowbreak 2006.\allowbreak 877642}.
+
+\bibitem{ingham1932}
+A.~E. Ingham,
+\emph{The Distribution of Prime Numbers},
+Cambridge Tracts in Mathematics and Mathematical Physics No.~30,
+Cambridge University Press, 1932.
+
+\bibitem{ingham1936}
+A.~E. Ingham,
+\emph{A note on the distribution of primes},
+Acta Arithmetica \textbf{1} (1936), no.~2, 201--211.
+
+\bibitem{jaswal2026}
+M.~Jaswal,
+\emph{The Riemann hypothesis for Dirichlet $L$-functions [after Levent Alp\"oge]},
+version~2, November~2026,
+\url{https://manvirjaswal.github.io/papers/rh-dirichlet-after-alpoge/jaswal-rh-dirichlet-after-alpoge.pdf}.
+
+\bibitem{johansson2017}
+F.~Johansson,
+\emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Transactions on Computers \textbf{66} (2017), 1281--1292.
+
+\bibitem{kaczorowski1984}
+J.~Kaczorowski,
+\emph{On sign-changes in the remainder-term of the prime-number formula,~I},
+Acta Arithmetica \textbf{44} (1984), no.~4, 365--377.
+
+\bibitem{kaczorowski1986}
+J.~Kaczorowski and J.~Pintz,
+\emph{Oscillatory properties of arithmetical functions.~I},
+Acta Mathematica Hungarica \textbf{48} (1986), 173--185;
+DOI \texttt{10.\allowbreak 1007/\allowbreak BF01949062}.
+
+\bibitem{kaczorowski1987}
+J.~Kaczorowski and J.~Pintz,
+\emph{Oscillatory properties of arithmetical functions.~II},
+Acta Mathematica Hungarica \textbf{49} (1987), 441--453;
+DOI \texttt{10.\allowbreak 1007/\allowbreak BF01951008}.
+
+\bibitem{kozma2003}
+G.~Kozma and F.~Oravecz,
+\emph{On the gaps between zeros of trigonometric polynomials},
+Real Analysis Exchange \textbf{28} (2002/2003), no.~2, 447--454;
+arXiv:\texttt{math/0601021}, DOI \texttt{10.\allowbreak 14321/\allowbreak realanalexch.\allowbreak 28.\allowbreak 2.\allowbreak 0447}.
+
+\bibitem{landau1905}
+E.~Landau,
+\emph{\"Uber einen Satz von Tschebyschef},
+Mathematische Annalen \textbf{61} (1905), 527--550.
+
+\bibitem{conleche2026}
+Lean FRO (\texttt{leanprover}; supervised by J.~Breitner),
+\emph{\texttt{con-leche}: external Lean~4 export typechecker in Lean~4},
+\url{https://github.com/leanprover/con-leche}, 2026.
+
+\bibitem{conron2026}
+Lean FRO (\texttt{leanprover}; supervised by J.~Breitner),
+\emph{\texttt{con-ron}: Rust port of the \texttt{con-leche} Lean~4 export checker},
+\url{https://github.com/leanprover/con-ron}, 2026.
+
+\bibitem{lengauer1979}
+T.~Lengauer and R.~E. Tarjan,
+\emph{A fast algorithm for finding dominators in a flowgraph},
+ACM Transactions on Programming Languages and Systems \textbf{1} (1979), 121--141.
+
+\bibitem{mathlib2020}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP), pp.~367--381, 2020.
+
+\bibitem{miller2018}
+A.~R. Miller and D.~Stanton,
+\emph{Orthogonal polynomials and Smith normal form},
+Monatshefte f\"ur Mathematik \textbf{187} (2018), 125--145;
+DOI \texttt{10.\allowbreak 1007/\allowbreak s00605-\allowbreak 017-\allowbreak 1082-\allowbreak 6}, arXiv:\texttt{1704.03539}.
+
+\bibitem{moser1953}
+L.~Moser,
+\emph{On non-averaging sets of integers},
+Canadian Journal of Mathematics \textbf{5} (1953), 245--252;
+DOI \texttt{10.\allowbreak 4153/\allowbreak CJM-\allowbreak 1953-\allowbreak 027-\allowbreak 0}.
+
+\bibitem{ruzsa1993}
+I.~Z. Ruzsa,
+\emph{Solving a linear equation in a set of integers~I},
+Acta Arithmetica \textbf{65} (1993), no.~3, 259--282.
+
+\bibitem{selberg1992}
+A.~Selberg,
+\emph{Old and new conjectures and results about a class of Dirichlet series},
+in Proceedings of the Amalfi Conference on Analytic Number Theory (Maiori, 1989), pp.~367--385, Universit\`a di Salerno, 1992.
+
+\bibitem{hexagon2611}
+S.~Slijep\v{c}evi\'c,
+\emph{Outline of Alp\"oge's proof of the generalised Riemann hypothesis},
+Hexagon \texttt{2611.00812v1}, November~21, 2026,
+\url{https://hexagonmath.org/2611.00812v1}.
+
+\bibitem{sutherland2026}
+A.~V. Sutherland,
+\emph{Verification files for the Lean proof of the Riemann Hypothesis},
+\url{https://math.mit.edu/~drew/grh/index.html}, 2026.
+
+\bibitem{titchmarsh1986}
+E.~C. Titchmarsh,
+\emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D.~R. Heath-Brown, Oxford University Press, 1986.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

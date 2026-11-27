@@ -1,0 +1,13 @@
+# Third-Party / Upstream Attribution Notice
+
+Unless explicitly carved out below, original Lean 4, Python, and C code in this release is licensed under Apache License 2.0 (`LICENSE`), and original manuscript and documentation files are licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`).
+
+## Upstream Excerpts Excluded from the Apache-2.0 License Grant
+
+Levent Alpöge's Lean 4.33.1 Riemann Hypothesis archive (`leanprover-community/riemann-hypothesis`, pinned revision `79c751e0b0a5ea3bbfc20198c852fa85f28661e6`) states in its repository README that it is published **without an open-source license, for verification only**. No unmodified upstream archive files are redistributed in this release; however, the following excerpts and proof-body adaptations derive from upstream `79c751e0` and are **explicitly carved out of this release's Apache-2.0 grant**, included solely for auditable verification and diff context:
+
+1. `patches/live_cuts/stage1_P_archive_2files_vs_79c751e0.patch` and `patches/live_cuts/stage2_PFCM_archive_5files_vs_79c751e0.patch`: approximately `106` lines of unified-diff context and deleted/edited lines from 5 files of `leanprover-community/riemann-hypothesis@79c751e0`.
+2. `lean/archive_linked/live_cuts/PrincipalThmBcOne.lean`: lines `44–80` verbatim helper copy `log_bnd_le_mul_log'`, and lines `83–155` adaptation of upstream `ThmBcOfPsiBound.lean` with the odd-prime Stickelberger branch replaced by the `deg = 1` vacuity proof.
+3. Adapted Hironaka-redundancy wrappers derived from upstream `SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt` (with its first two resolution arguments removed and replaced by a direct `PositivityTheory.ResPlug.FromRes.resK` call): `lean/archive_linked/ClaudeAutopsy/A1RedundancyTop.lean` (lines `39–46`) and its corresponding live-cut copies in `lean/archive_linked/live_cuts/PrincipalDirect_P.lean` (lines `457–480`), `lean/archive_linked/live_cuts/PrincipalDirect_PFCM.lean` (lines `423–446`), and `lean/archive_linked/live_cuts/PrincipalDirect_PFCM_Stick.lean` (lines `423–446`).
+
+More generally, any short proof-body excerpt or type signature quoted or adapted from `leanprover-community/riemann-hypothesis@79c751e0` anywhere under `lean/archive_linked/`, `lean/project_layer/`, or `patches/live_cuts/` remains subject to the upstream repository's verification-only notice and is excluded from this release's Apache-2.0 license grant.

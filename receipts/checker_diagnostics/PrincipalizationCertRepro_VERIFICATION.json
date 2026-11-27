@@ -1,0 +1,48 @@
+{
+  "module": "PrincipalizationCertRepro",
+  "targets": [
+    "PrincipalizationRepro.witness"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 0.77,
+    "stdout": "",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 19.621,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 0.994,
+    "stdout": "<written to PrincipalizationCertRepro.export>",
+    "stderr": "",
+    "bytes": 22669,
+    "sha256": "c658c0596622d9d1cfe6a7d3d25682b29ac74dda61c1b3d530fd5a9ff9df202a"
+  },
+  "con_leche_verified": {
+    "exit": 2,
+    "sec": 0.058,
+    "stdout": "",
+    "stderr": "con-leche: declined: in-process model of PrincipalizationRepro.PCert: reflexive member PrincipalizationRepro.PCert (--verified)\n"
+  },
+  "con_ron_verified": {
+    "exit": 2,
+    "sec": 0.039,
+    "stdout": "",
+    "stderr": "con-ron: declined: in-process model of PrincipalizationRepro.PCert: reflexive member PrincipalizationRepro.PCert (--verified)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 0.054,
+    "stdout": "Checked 16 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 31,
+  "source_sha256": "3a6e11d938406dc9a71d433d1ecc71136d777af31e3af6674215bdaee11d447f",
+  "olean_sha256": "b01d8463ac6ff6ac5a719e8d1306bb55adf3028475ad83e4d5e1b85a63b32125",
+  "all_five_passed": false
+}

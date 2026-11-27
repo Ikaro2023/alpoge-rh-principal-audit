@@ -1,0 +1,43 @@
+{
+  "lean": {
+    "exit": 0,
+    "sec": 30.493,
+    "stdout": "'AlpogeGeneralizedWindows.erlang_density_integral_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.landau_tails_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.zeta_zeroFree_of_lambda_windows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.RH_iff_oneSidedWindowsLambda' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.oneSidedWindowsLambda_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.primeCounting_suite_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeGeneralizedWindows.sharp_primeCounting_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeGeneralizedWindows.glued_chain_gamma_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.glued_chain_gamma_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.glued_chain_gamma_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.glued_chain_sqrt_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.quasiRH_zeroFree_of_gamma_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.RH_of_gamma_one_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.poisson_peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.erlang_density_le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeGeneralizedWindows.sub_sqrt_window_kernel_mass_vanishes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_vanishes' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 27.476,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 30.269,
+    "stdout": "<written to GeneralizedWindowRH.export>",
+    "stderr": "",
+    "bytes": 461668179,
+    "sha256": "dc57967bb4345cde92bed1b063936e2db56e29b67b237cf17bc1c3e207254c4c"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 13.274,
+    "stdout": "con-leche: accepted 60610 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 31.722,
+    "stdout": "con-ron: accepted 60610 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 58.357,
+    "stdout": "Checked 62788 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 1415,
+  "source_sha256": "8810491dbe299174b6e604f10d2f8bc6bbb772426c89487eb304c2c15004af53",
+  "olean_sha256": "8f91e557344841495c594b0c85f889920392c026ec792d07fac43597cb40ea35"
+}

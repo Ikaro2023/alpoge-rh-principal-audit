@@ -1,0 +1,10 @@
+# Python >= 3.10 dependencies for optional Tier (B)/(C) scripts under tools/
+# - tools/reproduce_lean4.py, tools/verify_lean5.py, and tools/live_cuts/run_live_cuts_repro.py
+#   require only the Python >= 3.10 standard library.
+# - tools/live_cuts/mathlib_extraction_scanner.py and tools/joint_multicut_bfs.py require numpy>=1.26.
+numpy>=1.26
+scipy>=1.11
+sympy>=1.12
+mpmath>=1.3
+python-flint>=0.6
+numba>=0.59

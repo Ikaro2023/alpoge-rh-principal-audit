@@ -1,0 +1,899 @@
+{
+  "raw_leaves_total": 194,
+  "globally_dead_leaves_count": 16,
+  "glue_adapters_count": 37,
+  "live_raw_leaves_clustered": 141,
+  "canonical_textbook_theorems_from_194": 58,
+  "host_bound_additional_pillars": [
+    [
+      "T5_07_FerreroWashington",
+      "Ferrero-Washington vanishing of Iwasawa mu-invariant in cyclotomic Z_p-extensions",
+      [
+        "UpperTheory.V.FW.ferreroWashington"
+      ]
+    ],
+    [
+      "T5_08_TaylorWilesKatoSelmerBounds",
+      "Taylor-Wiles-Kisin patching, Kato Euler system & Sp_4 / Galois Selmer rank bounds (principal_host_bound)",
+      [
+        "UpperTheory.V.HV.DescentVanishingReductions.published_hypotheses_from_patching_alt",
+        "UpperTheory.V.Z.Kato.WeilSphericalRecords.katoTwoW_of_printsH",
+        "UpperTheory.V.HV.DescentVanishingReductions.sp4In0_alt"
+      ]
+    ]
+  ],
+  "total_canonical_textbook_theorems": 60,
+  "globally_dead_leaves": {
+    "GlobalTheory.metaplecticRepresentation_holds": "Globally dead: only caller is dead ThetaLocalInputs.metaplecticRepresentation",
+    "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": "Globally dead: only caller is dead ThetaLocalInputs.rallisInnerProductConvergent",
+    "GlobalTheory.kudlaSplittingSplitUnitary": "Globally dead: only caller is dead ThetaLocalInputs.kudlaSplittingSplitUnitary",
+    "GlobalTheory.Published.StoneVonNeumann_holds": "Globally dead: only caller is dead ThetaLocalInputs.stoneVonNeumann",
+    "UpperTheory.Lit.linnik": "Globally dead: only caller is dead ThetaLocalInputs.linnik",
+    "GlobalTheory.Published.weylBranching_holds": "Globally dead: only caller is dead ThetaLocalInputs.weylBranching",
+    "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": "Globally dead: only caller is dead ThetaLocalInputs.holomorphicDiscreteSeries",
+    "GlobalTheory.gkGlobalisation_holds": "Globally dead: only caller is dead ThetaLocalInputs.gKGlobalisation",
+    "CompanionTheory.Mirab.cuspidalMirabolic": "Globally dead: only caller is dead ThetaLocalInputs.cuspidalMirabolic",
+    "GlobalTheory.Published.thetaRationalInvariance_holds": "Globally dead: only caller is dead ThetaLocalInputs.thetaRationalInvariance",
+    "GlobalTheory.Published.hermitianLocalGlobal_holds": "Globally dead: only caller is dead ThetaLocalInputs.hermitianLocalGlobal",
+    "GlobalTheory.Published.quadraticClassFieldTheory_holds": "Globally dead: only caller is dead ThetaLocalInputs.quadraticClassFieldTheory",
+    "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": "Globally dead: only caller is dead ThetaLocalInputs.idealInvariantsOneOrbitSt",
+    "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": "Globally dead: only caller is dead ThetaLocalInputs.discreteSeriesLowestKType",
+    "GlobalTheory.LogDerOneProof.logDerOne_holds": "Globally dead: only caller is dead ThetaLocalInputs.logDerOne",
+    "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": "Globally dead: only caller is dead UnitaryGroupThirdPlaceHypotheses.localGlobalAboveL"
+  },
+  "glue_adapters": {
+    "UpperTheory.Lit.Cas.temperedProduct": "Adapter: derives TemperedProductOfSquareIntegrable from BZ + Segments + Langlands",
+    "UpperTheory.BaseChangeIdentities.definiteN_of": "Adapter: derives BaseChangeDefiniteUnitaryGroup from BaseChangeIsobaricN",
+    "GlobalTheory.DepthZeroPass.depthZeroInduction": "Adapter: derives DepthZeroInduction from GeometricLemma + BZ + Zelevinsky",
+    "GlobalTheory.heckeLAdicParameterAbove_of_algebraicCharacterWD_alt": "Adapter: derives HeckeLAdicParameterAboveAlt from AlgebraicCharacterWD",
+    "GlobalTheory.TotDisjUnlinked.main": "Adapter: derives UnlinkedProductIrreducible from TotallyDisjointProductIrreducible",
+    "PositivityTheory.Exh.langlandsExhaustionGL_of_seg": "Adapter: derives LanglandsExhaustionGL from SegmentRepresentation",
+    "PositivityTheory.Exh.essSquareIntegrableSegments_of_seg": "Adapter: derives EssSquareIntegrableSegments from SegmentRepresentation",
+    "GlobalTheory.geometricLemma_of_filtration": "Adapter: derives GeometricLemma from BZ + GeometricLemmaFiltration",
+    "PositivityTheory.Prw.flathFactorisation_of": "Adapter: derives FlathFactorisation from FlathTensorProduct + UnitaryIrreducibleAdmissible",
+    "PositivityTheory.Prw.cuspTraceClass_of": "Adapter: derives CuspTraceClass from DixmierMalliavinFactorisation",
+    "PositivityTheory.Prw.greenSeriesSt_of": "Adapter: derives GreenSeriesSt from GreenCuspidal",
+    "PositivityTheory.Prw.squareIntegrableSegment_of": "Adapter: derives SquareIntegrableSegment from EssSquareIntegrableSegments",
+    "PositivityTheory.SlGl.totallyDisjointProductIrreducible_of_parts": "Adapter: derives TotallyDisjointProductIrreducible from Geo + Seg + Groth",
+    "GlobalTheory.VolBr.volGe_of_hilbertSamuel": "Adapter: derives VolGe from ArithHilbertSamuel + ArCalc + NefNumerics",
+    "GlobalTheory.Published.ArithHilbertSamuel.volNef": "Adapter: projection from ArithHilbertSamuel to VolNef",
+    "GlobalTheory.KVFromPair.kawamataViehweg_of_nadelVanishingPair": "Adapter: derives KawamataViehweg from NefNumerics + NadelVanishingPair",
+    "GlobalTheory.ArithmeticHeightTower.ArakelovDirectHeights.arCalc_direct": "Adapter: derives ArCalc from PoincareLelong + ResK",
+    "GlobalTheory.Published.CycleHeights.heightProjection": "Adapter: projection from CycleHeights to HeightProjection",
+    "GlobalTheory.arithHilbertSamuel_of_principalisation": "Adapter: derives ArithHilbertSamuel from Principalisation",
+    "GlobalTheory.ArithmeticHeightTower.ArakelovDirectHeights.cycleHeights_direct": "Adapter: derives CycleHeights from PoincareLelong + ResK",
+    "PositivityTheory.Prw.arDegree_of": "Adapter: derives ArDegree from HeightProjection + ChernDegreeComplex",
+    "PositivityTheory.HtPt.Narrow.zarhin": "Adapter: derives ZarhinStatement from DualAbelianScheme",
+    "GlobalTheory.bhattScholze_coeff": "Adapter: derives BhattScholzeCrystallineLattices from BhattScholzeIntegral",
+    "GlobalTheory.Published.GlobalArtinReciprocity.rayCharacterArtin": "Adapter: derives RayCharacterArtin from GlobalArtinReciprocity",
+    "GlobalTheory.regularAlgebraicPurity_of_clozel": "Adapter: derives RegularAlgebraicPurity from ClozelPurity + ClozelCohomological",
+    "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing": "Adapter: derives GrothendieckMessing from GrothendieckDeformation",
+    "PositivityTheory.Groth.grothendieckRingPolynomial_of_seg": "Adapter: derives GrothendieckRingPolynomial from SegmentRepresentation",
+    "GlobalTheory.JoinFun.joinOut_of_five": "Adapter: combines 5 CM/Hecke theorems into JoinOut",
+    "UpperTheory.GalS.bridgeStar_alt": "Adapter: derives CuspUAlt from GelfandKazhdanDual + PairUAlt",
+    "UpperTheory.GalS.field_of_starFull_alt": "Adapter: derives PairUAlt from RecTExists + LocalConverseGL + Exhaustion + Row0b",
+    "UpperTheory.GalS.ofDual_star_alt": "Adapter: derives CarUAlt from GelfandKazhdanDual + Row0b",
+    "UpperTheory.GalS.carU_of_finite_gl_recT": "Adapter: derives CarUAlt above l from FormsFiniteGL + RecTExists",
+    "ResidueKilled.dm_of_two": "Adapter: derives DoublingMethod DM from CuspRapidDecay + SiegelEisensteinContinuation (+ dead True)",
+    "PositivityTheory.ThKR.theoremK_head2": "Adapter: derives ThetaIntegralsAgree & LocalMatching from EisBL + SiegelWeilStd",
+    "PositivityTheory.Prw.siegelKlingenDeligneRibet_of": "Adapter: combines SiegelKlingen + DeligneRibet",
+    "UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift": "Adapter: constructs Row0b Galois representations from TLiftK",
+    "UpperTheory.Lit.greenbergWiles": "Adapter: derives Greenberg-Wiles formula from Poitou-Tate + Local/Global Euler & Tate duality"
+  },
+  "canonical_pillars": {
+    "Pillar1_RepTheoryLanglands": [
+      {
+        "id": "T1_01_BernsteinZelevinskyFiniteness",
+        "description": "Bernstein-Zelevinsky finiteness & finite length of parabolic induction on GL_n(F)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Published.bernsteinZelevinskyFiniteness",
+          "PositivityTheory.Prw.bernsteinZelevinskyFiniteness_holds",
+          "PositivityTheory.Tls2.BZGL.standardFunctorsFiniteLength_top",
+          "PositivityTheory.Tls2.BZGL.irreducibleAdmissibleGL_top"
+        ],
+        "blocks": [
+          414,
+          433,
+          511,
+          425
+        ],
+        "total_val_dag_nodes": 1668
+      },
+      {
+        "id": "T1_02_BernsteinZelevinskyGeometricLemma",
+        "description": "Bernstein-Zelevinsky geometric lemma & Jacquet filtration on GL_n(F)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.GeoLink.geometricLemma",
+          "CompanionTheory.Geo.geometricLemmaFiltration",
+          "PositivityTheory.Geo.geometricLemmaFiltration"
+        ],
+        "blocks": [
+          415,
+          493,
+          429
+        ],
+        "total_val_dag_nodes": 151
+      },
+      {
+        "id": "T1_03_ZelevinskySegmentClassification",
+        "description": "Zelevinsky classification of smooth irreps of GL_n(F) by multisegments & cosocles",
+        "raw_certificate_leaves": [
+          "PositivityTheory.RgGu.segmentRepresentation",
+          "GlobalTheory.langlandsMultisegments_outright",
+          "GlobalTheory.langlandsExhaustionGL_holds",
+          "GlobalTheory.standardCosocleGL_holds",
+          "UpperTheory.Lit.Mix.polynomialRing"
+        ],
+        "blocks": [
+          431,
+          1558,
+          1558,
+          1511,
+          569
+        ],
+        "total_val_dag_nodes": 34
+      },
+      {
+        "id": "T1_04_BernsteinTadicUnitaryDualGL",
+        "description": "Bernstein-Tadic generic unitary dual & irreducibility of unitary/unlinked parabolic products on GL_n",
+        "raw_certificate_leaves": [
+          "PositivityTheory.RgUd.All.bernsteinUnitaryProductIrreducible",
+          "GlobalTheory.RgGu.Holds.genericUnlinkedGL_holds",
+          "PositivityTheory.Gud.Fin.genericUnitaryDualGL_holds"
+        ],
+        "blocks": [
+          673,
+          492,
+          516
+        ],
+        "total_val_dag_nodes": 14522
+      },
+      {
+        "id": "T1_05_LocalConverseGL",
+        "description": "Henniart / Jacquet-Piatetski-Shapiro-Shalika local converse theorem for GL_n",
+        "raw_certificate_leaves": [
+          "DiscreteGroups.sglob.LConv.localConverseGL"
+        ],
+        "blocks": [
+          490
+        ],
+        "total_val_dag_nodes": 25
+      },
+      {
+        "id": "T1_06_MoyPrasadDepthZero",
+        "description": "Moy-Prasad depth-zero Jacquet isomorphism, injectivity & supercuspidal support",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.MoyPrasadTop.moyPrasadJacquetIso",
+          "GlobalTheory.SmGL.depthZeroSupport",
+          "GlobalTheory.DepthZeroJac.depthZeroJacquetInjective"
+        ],
+        "blocks": [
+          636,
+          486,
+          635
+        ],
+        "total_val_dag_nodes": 9136
+      },
+      {
+        "id": "T1_07_BorelCasselmanIwahori",
+        "description": "Borel-Casselman Iwahori-spherical representation theory & Satake parameters",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.BorelCasselman_holds"
+        ],
+        "blocks": [
+          435
+        ],
+        "total_val_dag_nodes": 992
+      },
+      {
+        "id": "T1_08_RadfordShuffleAlgebra",
+        "description": "Radford polynomiality of shuffle algebras (for unramified Jacquet support)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.radfordShufflePolynomial_holds"
+        ],
+        "blocks": [
+          1611
+        ],
+        "total_val_dag_nodes": 182
+      },
+      {
+        "id": "T1_09_GreenFiniteGLCharacters",
+        "description": "Green's character theory of GL_n(F_q) (cuspidal & regular characters)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.greenRegularCharacters_holds",
+          "PositivityTheory.GreenCharacters.green",
+          "PositivityTheory.GreenCharacters.greenCuspidal",
+          "PositivityTheory.Stage1.PM.greenCuspidal"
+        ],
+        "blocks": [
+          483,
+          366,
+          366,
+          1603
+        ],
+        "total_val_dag_nodes": 9941
+      },
+      {
+        "id": "T1_10_BrauerChevalleyFiniteGroups",
+        "description": "Brauer degree-zero induction & Chevalley units theorem",
+        "raw_certificate_leaves": [
+          "GlobalTheory.BrauerZero.brauerDegreeZero",
+          "GlobalTheory.Published.chevalleyUnits'"
+        ],
+        "blocks": [
+          1559,
+          474
+        ],
+        "total_val_dag_nodes": 2217
+      },
+      {
+        "id": "T1_11_FlathRestrictedTensorProduct",
+        "description": "Flath's restricted tensor product theorem for irreducible admissible automorphic reps",
+        "raw_certificate_leaves": [
+          "CompanionTheory.Rg.Fl.B.flathTensorProduct",
+          "CompanionTheory.Rg.Fl.B.unitaryIrreducibleAdmissible"
+        ],
+        "blocks": [
+          1539,
+          1539
+        ],
+        "total_val_dag_nodes": 22
+      },
+      {
+        "id": "T1_12_HarishChandraFiniteAndAnalyticity",
+        "description": "Harish-Chandra finiteness, admissible (g,K)-modules, analyticity & K-finite vectors",
+        "raw_certificate_leaves": [
+          "PositivityTheory.RgHf.harishChandraFinite",
+          "GlobalTheory.HcPort.print_harishChandraModules",
+          "GlobalTheory.CompanionTheory.Hypotheses₂.harishChandra_analyticity_density",
+          "GlobalTheory.KFinLinkPort.kFiniteVectors_irreducibleUnitary_unitaryGroupPQ"
+        ],
+        "blocks": [
+          1511,
+          1513,
+          1534,
+          1611
+        ],
+        "total_val_dag_nodes": 1438
+      },
+      {
+        "id": "T1_13_CasselmanWallachGlobalization",
+        "description": "Casselman-Wallach smooth Frechet globalization theorem",
+        "raw_certificate_leaves": [
+          "PositivityTheory.CWB.casselmanWallach"
+        ],
+        "blocks": [
+          1530
+        ],
+        "total_val_dag_nodes": 3
+      },
+      {
+        "id": "T1_14_DixmierMalliavinFactorization",
+        "description": "Dixmier-Malliavin smooth convolution factorization theorem",
+        "raw_certificate_leaves": [
+          "CompanionTheory.DM.dixmierMalliavinFactorisation_holds",
+          "PositivityTheory.Prw.dixmierMalliavinFactorisation_holds"
+        ],
+        "blocks": [
+          1534,
+          1534
+        ],
+        "total_val_dag_nodes": 1738
+      },
+      {
+        "id": "T1_15_HarishChandraDiscreteSeries",
+        "description": "Harish-Chandra discrete series existence, classification, uniqueness & formal degrees",
+        "raw_certificate_leaves": [
+          "CompanionTheory.RgDs.B.discreteSeriesExists",
+          "CompanionTheory.RgDs.B.discreteSeriesUpqExists",
+          "CompanionTheory.RgDs.B.discreteSeriesCoverExists",
+          "CompanionTheory.RgExh.discreteSeriesClassification",
+          "CompanionTheory.RgExh.discreteSeriesCover",
+          "GlobalTheory.CompanionTheory.Front.discreteSeriesHermitianUnique",
+          "PositivityTheory.RgFd.B.formalDegreeCompactDual"
+        ],
+        "blocks": [
+          1530,
+          1621,
+          1557,
+          1530,
+          1527,
+          1624,
+          1491
+        ],
+        "total_val_dag_nodes": 27
+      },
+      {
+        "id": "T1_16_SchurOrthogonalityL2",
+        "description": "Schur orthogonality relations for square-integrable representations",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.schurOrthogonalitySquareIntegrable'"
+        ],
+        "blocks": [
+          1557
+        ],
+        "total_val_dag_nodes": 2351
+      },
+      {
+        "id": "T1_17_HarishChandraCuspRapidDecay",
+        "description": "Harish-Chandra rapid decay, boundedness & Sobolev bounds for cusp forms",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CuspGeo.cuspDecayBound",
+          "GlobalTheory.RapidDecay.cuspRapidDecay",
+          "PositivityTheory.Stage1.PM.cuspDecaySobolev",
+          "PositivityTheory.Stage1.PM.cuspBounded",
+          "GlobalTheory.CompanionTheory.CuspFinGL.cuspFormsBoundedGL"
+        ],
+        "blocks": [
+          1423,
+          1423,
+          1624,
+          1611,
+          342
+        ],
+        "total_val_dag_nodes": 24405
+      },
+      {
+        "id": "T1_18_JacquetShalikaAndMultiplicityOne",
+        "description": "Jacquet-Shalika L-function rigidity & strong multiplicity one on GL_n",
+        "raw_certificate_leaves": [
+          "GlobalTheory.JSW.jacquetShalikaRigidity_holds",
+          "PositivityTheory.AdelicQuotientData.jacquetShalika"
+        ],
+        "blocks": [
+          1501,
+          466
+        ],
+        "total_val_dag_nodes": 6232
+      },
+      {
+        "id": "T1_19_ArthurClozelBaseChange",
+        "description": "Arthur-Clozel / Labesse isobaric base change to GL_n & definite unitary groups",
+        "raw_certificate_leaves": [
+          "UpperTheory.BaseChangeIdentities.baseChangeN"
+        ],
+        "blocks": [
+          1413
+        ],
+        "total_val_dag_nodes": 3
+      },
+      {
+        "id": "T1_20_StrongApproximationSU",
+        "description": "Kneser-Platonov strong approximation for simply connected SU(n)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.StrongApproxSUProof.strongApproxSU"
+        ],
+        "blocks": [
+          1532
+        ],
+        "total_val_dag_nodes": 4027
+      },
+      {
+        "id": "T1_21_HasseNormAndLandherr",
+        "description": "Hasse norm theorem, Landherr classification & Hermitian Hasse principle",
+        "raw_certificate_leaves": [
+          "GlobalTheory.QNorm.hasseNormSt",
+          "GlobalTheory.QNorm.landherr_and_landherrSt",
+          "GlobalTheory.Published.hermitianHassePrinciple_holds"
+        ],
+        "blocks": [
+          284,
+          1356,
+          1620
+        ],
+        "total_val_dag_nodes": 2919
+      },
+      {
+        "id": "T1_22_HeckeTateLFunctions",
+        "description": "Hecke-Tate meromorphic continuation, functional equation & nonvanishing at s = 1",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.HeckeFE.heckeTateFunctionalEquation",
+          "GlobalTheory.CompanionTheory.Hypotheses₂.partialZetaFunctionalEquation",
+          "GlobalTheory.Published.HeckeLPartialContinuation_holds",
+          "GlobalTheory.Published.HeckeLEntireAndNonzeroAtOne_holds"
+        ],
+        "blocks": [
+          1601,
+          1600,
+          1601,
+          1601
+        ],
+        "total_val_dag_nodes": 12394
+      },
+      {
+        "id": "T1_23_HeckeLAdicCharacterAndAlcove",
+        "description": "Weil-Hecke algebraic l-adic Galois characters & highest-weight alcove induction",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Stage1.PM.heckeLAdicCharacter",
+          "GlobalTheory.Alc.inducedSimpleLowestAlcove"
+        ],
+        "blocks": [
+          399,
+          2375
+        ],
+        "total_val_dag_nodes": 1371
+      }
+    ],
+    "Pillar2_ArakelovBirationalGeo": [
+      {
+        "id": "T2_01_HironakaResolutionPrincipalisation",
+        "description": "Hironaka's characteristic-zero resolution of singularities & embedded principalization",
+        "raw_certificate_leaves": [
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisation_closed",
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed",
+          "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero",
+          "PositivityTheory.ResPlug.FromRes.resK"
+        ],
+        "blocks": [
+          2349,
+          2219,
+          2219,
+          1902
+        ],
+        "total_val_dag_nodes": 3466
+      },
+      {
+        "id": "T2_02_ToroidalCompactificationPEL",
+        "description": "Ash-Mumford-Rapoport-Tai / Lan smooth toroidal compactifications of PEL/Siegel Shimura varieties",
+        "raw_certificate_leaves": [
+          "GlobalTheory.toroidalCompactification_holds",
+          "GlobalTheory.TorKSField.toroidalForFanKS",
+          "GlobalTheory.siegelToroidalIntegral_holds"
+        ],
+        "blocks": [
+          2354,
+          2337,
+          2317
+        ],
+        "total_val_dag_nodes": 7789
+      },
+      {
+        "id": "T2_03_SerreGAGAAndFormalAlgebraisation",
+        "description": "Serre GAGA (holomorphic vs algebraic sections) & Grothendieck formal algebraisation (GFGA)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.serreHolomorphicSections_holds",
+          "PositivityTheory.FormalThickening.formalAlgebraisation"
+        ],
+        "blocks": [
+          1202,
+          2381
+        ],
+        "total_val_dag_nodes": 13966
+      },
+      {
+        "id": "T2_04_MoriwakiArithmeticHilbertSamuel",
+        "description": "Moriwaki / Gillet-Soule arithmetic Hilbert-Samuel & arithmetic bigness criterion",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Pf1.HilbertSamuelMoriwaki.hsUse_outright",
+          "PositivityTheory.Pf1.HilbertSamuelMoriwaki.moriwakiBig_outright"
+        ],
+        "blocks": [
+          2247,
+          2247
+        ],
+        "total_val_dag_nodes": 20
+      },
+      {
+        "id": "T2_05_NefRiemannRochAndNumerics",
+        "description": "Asymptotic Riemann-Roch & intersection numerics for nef line bundles",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Tls2.Nef.nefRR",
+          "GlobalTheory.nefNumerics_outright",
+          "PositivityTheory.Tls2.Chern2.chernDegreeComplex"
+        ],
+        "blocks": [
+          2256,
+          2349,
+          2354
+        ],
+        "total_val_dag_nodes": 10159
+      },
+      {
+        "id": "T2_06_PoincareLelongAndChernWeil",
+        "description": "Poincare-Lelong equation & Mumford good-metric Chern-Weil theory on toroidal compactifications",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Tls2.Pl.poincareLelong",
+          "PositivityTheory.Tls2.Pl.poincareLelongInv",
+          "GlobalTheory.GoodMetric.goodChernWeil"
+        ],
+        "blocks": [
+          2247,
+          2231,
+          2375
+        ],
+        "total_val_dag_nodes": 37
+      },
+      {
+        "id": "T2_07_NadelVanishingAndPointSeparation",
+        "description": "Nadel multiplier-ideal vanishing & Angehrn-Siu log-canonical point separation",
+        "raw_certificate_leaves": [
+          "NadelVanishingSeparation.NSI.nadelVanishingAndNonKltDivisor",
+          "NadelVanishingSeparation.NSI.pointSeparationPair"
+        ],
+        "blocks": [
+          2375,
+          2349
+        ],
+        "total_val_dag_nodes": 12
+      },
+      {
+        "id": "T2_08_OhsawaTakegoshiL2Extension",
+        "description": "Ohsawa-Takegoshi / Demailly L^2 extension theorem for log-canonical centers",
+        "raw_certificate_leaves": [
+          "GlobalTheory.l2ExtensionLogCanonical'"
+        ],
+        "blocks": [
+          2377
+        ],
+        "total_val_dag_nodes": 2025
+      },
+      {
+        "id": "T2_09_ChowFormExistence",
+        "description": "Chow forms of projective subvarieties & Northcott/height counting",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.chowFormExists_holds",
+          "GlobalTheory.HtCardProof.htCard"
+        ],
+        "blocks": [
+          2377,
+          1601
+        ],
+        "total_val_dag_nodes": 395
+      },
+      {
+        "id": "T2_10_AbelianSchemeDualityAndPolarisation",
+        "description": "Dual abelian schemes, principal polarisation uniqueness, and multiplication-by-n isogenies",
+        "raw_certificate_leaves": [
+          "GlobalTheory.dualAbelianScheme",
+          "GlobalTheory.AbLaw.principalPolarisation_unique_section",
+          "GlobalTheory.abMulN_holds"
+        ],
+        "blocks": [
+          1127,
+          2375,
+          1110
+        ],
+        "total_val_dag_nodes": 890
+      },
+      {
+        "id": "T2_11_GrothendieckSemistableReduction",
+        "description": "Grothendieck semistable reduction, semi-abelian hom extension & Lie seminegativity",
+        "raw_certificate_leaves": [
+          "GlobalTheory.SS.semistableReductionSt",
+          "GlobalTheory.CompanionTheory.SAH.semiAbelianHomExtension",
+          "GlobalTheory.Nef.semiAbelianLieSeminegative"
+        ],
+        "blocks": [
+          1241,
+          1247,
+          2340
+        ],
+        "total_val_dag_nodes": 1620
+      },
+      {
+        "id": "T2_12_AbelianDeRhamAndGrothendieckDeformation",
+        "description": "De Rham cohomology of abelian schemes & Grothendieck-Messing first-order deformation theory",
+        "raw_certificate_leaves": [
+          "PositivityTheory.DualRT.abelianDeRham",
+          "GlobalTheory.HTFirstOrderIso.gd"
+        ],
+        "blocks": [
+          2369,
+          1207
+        ],
+        "total_val_dag_nodes": 62
+      }
+    ],
+    "Pillar3_GaloisPadicHodgeCFT": [
+      {
+        "id": "T3_01_LocalLanglandsGLn",
+        "description": "Harris-Taylor / Henniart / Scholze local Langlands correspondence for GL_n (RecTExists)",
+        "raw_certificate_leaves": [
+          "UpperTheory.Zero.LLC.recTExists"
+        ],
+        "blocks": [
+          486
+        ],
+        "total_val_dag_nodes": 6987
+      },
+      {
+        "id": "T3_02_BhattScholzePrismaticCrystalline",
+        "description": "Bhatt-Scholze integral p-adic Hodge theory & prismatic Dieudonne-Hodge equivalence",
+        "raw_certificate_leaves": [
+          "GlobalTheory.BSP.bhattScholzeIntegral",
+          "UpperTheory.Lit.prismaticDieudonneHodge"
+        ],
+        "blocks": [
+          1416,
+          2254
+        ],
+        "total_val_dag_nodes": 25505
+      },
+      {
+        "id": "T3_03_FontaineBergerPadicHodge",
+        "description": "Fontaine B_cris admissibility, Berger de Rham -> potentially semistable, & Fargues exact sequence",
+        "raw_certificate_leaves": [
+          "GlobalTheory.MemLoc.fontaineBcris",
+          "GlobalTheory.deRham_potentiallySemistable",
+          "UpperTheory.Lit.farguesExact"
+        ],
+        "blocks": [
+          611,
+          616,
+          2254
+        ],
+        "total_val_dag_nodes": 9
+      },
+      {
+        "id": "T3_04_ClozelPurityAndCohomological",
+        "description": "Clozel purity & cohomological automorphic representations on GL_n",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Lit1.ClozelPurity.clozelPurity",
+          "PositivityTheory.Rg.Cz.clozelCohomological"
+        ],
+        "blocks": [
+          1501,
+          350
+        ],
+        "total_val_dag_nodes": 10
+      },
+      {
+        "id": "T3_05_GlobalArtinReciprocityAndRayClass",
+        "description": "Global Artin reciprocity & existence of ray class fields",
+        "raw_certificate_leaves": [
+          "CompanionTheory.FamInh.globalArtin",
+          "PositivityTheory.Stage1.PM.rayClassFieldSt"
+        ],
+        "blocks": [
+          399,
+          1511
+        ],
+        "total_val_dag_nodes": 232
+      },
+      {
+        "id": "T3_06_ChebotarevDensity",
+        "description": "Chebotarev density theorem (degree-one primes & twisted Frobenius equidistribution)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.Published.chebotarevDegreeOne'",
+          "GlobalTheory.Published.cheb_holds"
+        ],
+        "blocks": [
+          404,
+          497
+        ],
+        "total_val_dag_nodes": 14469
+      },
+      {
+        "id": "T3_07_MainTheoremCMAndClassFieldTheory",
+        "description": "Shimura-Taniyama main theorem of CM, Hilbert class field via j-invariants, Weber ray fields & good reduction",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Hypotheses₂.ellipticMainTheoremCM",
+          "GlobalTheory.CompanionTheory.Hypotheses₂.hilbertClassFieldJ",
+          "GlobalTheory.CompanionTheory.Published.complexMultiplicationJ",
+          "GlobalTheory.CompanionTheory.WeberRay.weberRayField",
+          "GlobalTheory.Published.cmCurveGoodOutsidePrime"
+        ],
+        "blocks": [
+          1598,
+          1556,
+          1556,
+          1557,
+          1556
+        ],
+        "total_val_dag_nodes": 22921
+      },
+      {
+        "id": "T3_08_DeligneRibetPAdicLValues",
+        "description": "Deligne-Ribet integrality congruences for special values of totally real partial zeta functions",
+        "raw_certificate_leaves": [
+          "PositivityTheory.PfDRL.deligneRibet"
+        ],
+        "blocks": [
+          1600
+        ],
+        "total_val_dag_nodes": 11099
+      },
+      {
+        "id": "T3_09_GelfandKazhdanContragredient",
+        "description": "Gelfand-Kazhdan contragredient duality & algebraic Weil-Deligne characters",
+        "raw_certificate_leaves": [
+          "UpperTheory.Gal.AbelianGaloisNormality.gk_holds",
+          "UpperTheory.Gal.Int.Inp.alg",
+          "UpperTheory.Gal.Int.Inp.hk"
+        ],
+        "blocks": [
+          473,
+          619,
+          620
+        ],
+        "total_val_dag_nodes": 21
+      }
+    ],
+    "Pillar4_ThetaSiegelWeilDoubling": [
+      {
+        "id": "T4_01_WeilRepresentationUnitaryPairs",
+        "description": "Weil / oscillator representation for unitary dual pairs (local & real metaplectic)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.weilRepresentationUnitaryPair",
+          "UpperTheory.Lit.weilRepresentationExists_pair",
+          "CompanionTheory.ThKR.realMetaplecticRepresentation_holds"
+        ],
+        "blocks": [
+          1443,
+          1630,
+          1613
+        ],
+        "total_val_dag_nodes": 659
+      },
+      {
+        "id": "T4_02_HoweDualityRealAndGL",
+        "description": "Howe duality for real reductive dual pairs & GL dual pairs",
+        "raw_certificate_leaves": [
+          "GlobalTheory.howeDualityReal_holds",
+          "GlobalTheory.Published.glHoweDuality_holds"
+        ],
+        "blocks": [
+          1629,
+          1613
+        ],
+        "total_val_dag_nodes": 22405
+      },
+      {
+        "id": "T4_03_SiegelWeilUnitaryConvergent",
+        "description": "Kudla-Rallis / Ichino convergent Siegel-Weil formula & Schrodinger model for unitary dual pairs",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.SW.siegelWeilUnitaryConvergent",
+          "UpperTheory.Lit.Sw47.convergent",
+          "UpperTheory.Lit.Sw47.weilUnitary",
+          "PositivityTheory.SiegelWeilCoefficients.field",
+          "PositivityTheory.Rg.Sw.Glob.wtc",
+          "PositivityTheory.SiegelWeilFormula.Fin.siegelWeilStd"
+        ],
+        "blocks": [
+          1532,
+          1467,
+          1457,
+          1467,
+          1461,
+          1682
+        ],
+        "total_val_dag_nodes": 169
+      },
+      {
+        "id": "T4_04_SiegelReductionUnitary",
+        "description": "Borel-Harish-Chandra Siegel fundamental domains for unitary groups",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.SiegelRed.siegelSetUnitary"
+        ],
+        "blocks": [
+          1331
+        ],
+        "total_val_dag_nodes": 3
+      },
+      {
+        "id": "T4_05_SiegelEisensteinContinuation",
+        "description": "Langlands meromorphic continuation of Siegel Eisenstein series & boundary/doubling limits",
+        "raw_certificate_leaves": [
+          "PositivityTheory.RgEis.Sp.Hd.siegelEisensteinContinuation",
+          "PositivityTheory.RgEis.Hd.eisBL"
+        ],
+        "blocks": [
+          1469,
+          1675
+        ],
+        "total_val_dag_nodes": 157
+      },
+      {
+        "id": "T4_06_UnramifiedDoublingGL",
+        "description": "Piatetski-Shapiro-Rallis unramified doubling zeta integral computation",
+        "raw_certificate_leaves": [
+          "GlobalTheory.UnramDoublingProof.unramifiedDoublingGL"
+        ],
+        "blocks": [
+          1469
+        ],
+        "total_val_dag_nodes": 7066
+      },
+      {
+        "id": "T4_07_SiegelKlingenRationality",
+        "description": "Siegel-Klingen rationality of special values of totally real Dedekind zeta functions",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Prw.siegelKlingen_holds"
+        ],
+        "blocks": [
+          1600
+        ],
+        "total_val_dag_nodes": 1
+      },
+      {
+        "id": "T4_08_ThetaLiftNonvanishingKernel",
+        "description": "Nonvanishing theta lift kernel for polarized cuspidal representations (TLiftK)",
+        "raw_certificate_leaves": [
+          "UpperTheory.TP.K.tLiftK"
+        ],
+        "blocks": [
+          1412
+        ],
+        "total_val_dag_nodes": 1
+      }
+    ],
+    "Pillar5_GaloisCohomologyDuality": [
+      {
+        "id": "T5_01_PoitouTateGlobalDuality",
+        "description": "Poitou-Tate 9-term exact sequence & global duality for finite Galois modules",
+        "raw_certificate_leaves": [
+          "PositivityTheory.Lit1.PTN.poitouTateNormalised_holds"
+        ],
+        "blocks": [
+          1576
+        ],
+        "total_val_dag_nodes": 5
+      },
+      {
+        "id": "T5_02_LocalTateDuality",
+        "description": "Tate local duality pairing in Galois cohomology",
+        "raw_certificate_leaves": [
+          "GlobalTheory.LocalDualityAll.localTateDuality",
+          "CompanionTheory.LocalTateOrthogonality.Gcoh.top_tate"
+        ],
+        "blocks": [
+          1576,
+          608
+        ],
+        "total_val_dag_nodes": 22671
+      },
+      {
+        "id": "T5_03_LocalAndGlobalEulerCharacteristic",
+        "description": "Tate local and global Euler-Poincare characteristic formulas",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Hypotheses₂.LocalEuler.localEulerChar_holds",
+          "CompanionTheory.LocalTateOrthogonality.Gcoh.top_euler",
+          "PositivityTheory.Lit1.GEN.globalEulerChar_full"
+        ],
+        "blocks": [
+          1576,
+          611,
+          1584
+        ],
+        "total_val_dag_nodes": 12583
+      },
+      {
+        "id": "T5_04_LocalAndGlobalCohomologyFiniteness",
+        "description": "Finiteness of local & S-ramified global Galois cohomology",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Hypotheses₂.localFiniteness",
+          "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+          "PositivityTheory.Lit1.GF.globalFiniteness"
+        ],
+        "blocks": [
+          1576,
+          1585,
+          1576
+        ],
+        "total_val_dag_nodes": 15373
+      },
+      {
+        "id": "T5_05_UnramifiedLocalOrthogonality",
+        "description": "Self-orthogonality of unramified local cohomology H^1_ur under local Tate pairing",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Hypotheses₂.unramifiedOrthogonality"
+        ],
+        "blocks": [
+          1584
+        ],
+        "total_val_dag_nodes": 7
+      },
+      {
+        "id": "T5_06_BlochKatoLocalExponential",
+        "description": "Bloch-Kato local crystalline/finite Selmer subgroup dimensions (H^1_f)",
+        "raw_certificate_leaves": [
+          "GlobalTheory.CompanionTheory.Hypotheses₂.BK.blochKatoLocal"
+        ],
+        "blocks": [
+          1586
+        ],
+        "total_val_dag_nodes": 9744
+      }
+    ]
+  }
+}

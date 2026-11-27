@@ -1,0 +1,197 @@
+{
+  "mode": "live-PFCM-hironaka",
+  "exit": 0,
+  "pf_sec": 0.01,
+  "cm_sec": 28357.04,
+  "final_sec": 2743.43,
+  "total_wall_sec": 31103.44,
+  "archive_modules_compiled": 897,
+  "pf_modules": 495,
+  "cm_modules": 402,
+  "project_modules_compiled": [
+    "PrincipalDirect",
+    "PrincipalSupply",
+    "CutClosedRH"
+  ],
+  "cuts_applied": {
+    "P_UnitaryGroupThirdPlaceHypotheses_dead_fields_removed": [
+      "automorphicFormsFiniteGL",
+      "bernsteinUnitaryProductIrreducible",
+      "cheb",
+      "deRhamPotSemistable",
+      "depthZeroJacquetInjective",
+      "genericUnitaryDualGL",
+      "heckeLAdicParameterAbove",
+      "jacquetShalika",
+      "localGlobalAboveL",
+      "rayCharacterArtin",
+      "regularAlgebraicPurity",
+      "siegelEisensteinSimplePole",
+      "standardCosocleGL",
+      "unlinkedProductIrreducible"
+    ],
+    "F_ThetaLocalInputs_dead_fields_removed": [
+      "bernsteinUnitaryProductIrreducible",
+      "bernsteinZelevinskyFiniteness",
+      "borelCasselman",
+      "complexMultiplicationJSt",
+      "cuspTraceClass",
+      "cuspidalMirabolic",
+      "discreteSeriesCoverExists",
+      "discreteSeriesExists",
+      "discreteSeriesLowestKType",
+      "dixmierMalliavinFactorisation",
+      "flathFactorisation",
+      "formalDegreeCompactDual",
+      "gKGlobalisation",
+      "gLHoweDuality",
+      "greenSeriesSt",
+      "heckeLEntireAndNonzeroAtOne",
+      "heckeLPartialContinuation",
+      "hermitianHassePrinciple",
+      "hermitianLocalGlobal",
+      "holomorphicDiscreteSeries",
+      "idealInvariantsOneOrbitSt",
+      "kudlaSplittingSplitUnitary",
+      "linnik",
+      "logDerOne",
+      "metaplecticRepresentation",
+      "quadraticClassFieldTheory",
+      "radfordShufflePolynomial",
+      "rallisInnerProductConvergent",
+      "schurOrthogonalitySquareIntegrable",
+      "stoneVonNeumann",
+      "thetaRationalInvariance",
+      "weylBranching",
+      "zelevinskyPolynomialRing"
+    ],
+    "CM_LiteratureRankNHypothesis_cm_removed": true,
+    "Hironaka_leaves_1_2_eliminated": [
+      "resolutionCharZero",
+      "principalisationCharZero_closed"
+    ]
+  },
+  "final_artifacts": {
+    "PrincipalDirect": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka\\ol\\PrincipalDirect.olean",
+      "olean_bytes": 523696,
+      "olean_sha256": "1a599549e424a25542950cda2372223544ae702bd69ce3f2fe7be2625f98b959",
+      "source_sha256": "1b39bda82ebb6dc5cd01eaab7c6b8cf280699cd95f0fcfd55c7b6c92fb32151e"
+    },
+    "PrincipalSupply": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka\\ol\\PrincipalSupply.olean",
+      "olean_bytes": 20160,
+      "olean_sha256": "3c04c3b97989261fbfa119cf6f8e8cf8eef02fea9419b08b47f92286b6166d3d",
+      "source_sha256": "a04b78f1978285d643f49eb1647f52c2ccd1ac11647693bd152fcb13ec984c22"
+    },
+    "CutClosedRH": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka\\ol\\CutClosedRH.olean",
+      "olean_bytes": 6352,
+      "olean_sha256": "5f40269e794da9947f213e20103a0e9d60ebc9e54e3ec64a7f422c0393e88f22",
+      "source_sha256": "2394496b8feaec8e6fe5c72007dfb6816b08547bb0191cb38be03ae74adc90b8"
+    }
+  },
+  "live_kernel_audit": {
+    "main_module": "CutClosedRH",
+    "live_bfs": [
+      {
+        "total_reachable_modules": 151056,
+        "total_reachable_constants": 1473424,
+        "root": "PrincipalSupply.hSup",
+        "non_std_mathlib_constants": 1260431,
+        "landmark_present": {
+          "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+          "UpperTheory.Lit.serreTateGoodReduction": false,
+          "UpperTheory.Lit.linnik": false,
+          "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+          "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+          "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+          "GlobalTheory.metaplecticRepresentation_holds": false,
+          "GlobalTheory.kudlaSplittingSplitUnitary": false,
+          "GlobalTheory.gkGlobalisation_holds": false,
+          "GlobalTheory.Published.weylBranching_holds": false,
+          "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+          "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+          "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+          "GlobalTheory.Published.StoneVonNeumann_holds": false,
+          "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+          "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+          "GlobalTheory.GaussManinTop.main": false,
+          "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+          "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+          "CompanionTheory.Mirab.cuspidalMirabolic": false
+        },
+        "checked_landmarks_count": 21,
+        "archive_and_project_modules": 145643,
+        "archive_and_project_constants": 1260117,
+        "absent_landmarks_count": 21
+      },
+      {
+        "total_reachable_modules": 151058,
+        "total_reachable_constants": 1473454,
+        "root": "AlpogeLiveCutPFCM.closedRH",
+        "non_std_mathlib_constants": 1260432,
+        "landmark_present": {
+          "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+          "UpperTheory.Lit.serreTateGoodReduction": false,
+          "UpperTheory.Lit.linnik": false,
+          "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+          "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+          "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+          "GlobalTheory.metaplecticRepresentation_holds": false,
+          "GlobalTheory.kudlaSplittingSplitUnitary": false,
+          "GlobalTheory.gkGlobalisation_holds": false,
+          "GlobalTheory.Published.weylBranching_holds": false,
+          "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+          "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+          "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+          "GlobalTheory.Published.StoneVonNeumann_holds": false,
+          "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+          "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+          "GlobalTheory.GaussManinTop.main": false,
+          "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+          "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+          "CompanionTheory.Mirab.cuspidalMirabolic": false
+        },
+        "checked_landmarks_count": 21,
+        "archive_and_project_modules": 145643,
+        "archive_and_project_constants": 1260117,
+        "absent_landmarks_count": 21
+      }
+    ],
+    "kernel_addDeclCore": [
+      {
+        "theorem": "PrincipalSupply.hSup",
+        "accepted": true
+      },
+      {
+        "theorem": "AlpogeLiveCutPFCM.closedRH",
+        "accepted": true
+      }
+    ],
+    "axioms": [
+      {
+        "theorem": "PrincipalSupply.hSup",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "AlpogeLiveCutPFCM.closedRH",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "4c5af5de8292dcfe6e12ba5c9140b308015a0948a25f4b9b62eb6c54f3dc3a82",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

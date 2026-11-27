@@ -1,0 +1,52 @@
+{
+  "module": "CertificateGroundingFamP",
+  "targets": [
+    "CertificateGroundingFamP.FamPSkel.windows_iff",
+    "CertificateGroundingFamP.FamPSkel.ofCert_windows",
+    "CertificateGroundingFamP.famPSkelEngine",
+    "CertificateGroundingFamP.famPSkel_oneSidedWindows",
+    "CertificateGroundingFamP.famPSkel_familyWindowBound"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 60.773,
+    "stdout": "'CertificateGroundingFamP.FamPSkel.windows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CertificateGroundingFamP.FamPSkel.ofCert_windows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CertificateGroundingFamP.famPSkelEngine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CertificateGroundingFamP.famPSkel_oneSidedWindows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CertificateGroundingFamP.famPSkel_familyWindowBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 36.789,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 16.661,
+    "stdout": "<written to CertificateGroundingFamP.export>",
+    "stderr": "",
+    "bytes": 72834095,
+    "sha256": "4e9dd4f22cecbb508ed5cd7bd825b8fc4e82bde0f8703a1ad14e641c3c02af22"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 2.445,
+    "stdout": "con-leche: accepted 16226 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 4.14,
+    "stdout": "con-ron: accepted 16226 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 5.447,
+    "stdout": "Checked 17391 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 156,
+  "source_sha256": "6455c90cc7fa75cecf65540838d0a49e89cb82cad35b1486406cec2c61c39158",
+  "olean_sha256": "9834c458f42fcd4fc1535b0ceadb4d52415ae4d9d2be364d6fd8612def859f93",
+  "all_five_passed": true
+}

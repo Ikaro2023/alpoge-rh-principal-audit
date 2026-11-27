@@ -1,0 +1,124 @@
+--- a/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean
++++ b/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean
+@@ -4,54 +4,21 @@
+ section
+ namespace GlobalTheory.FunPr
+ structure ThetaLocalInputs : Prop where
+-  greenSeriesSt : GlobalTheory.Published.GreenSeriesSt
+-  linnik : GlobalTheory.Published.Linnik
+-  complexMultiplicationJSt : GlobalTheory.Published.ComplexMultiplicationJSt
+-  cuspidalMirabolic : GlobalTheory.Published.CuspidalMirabolic
+-  weylBranching : GlobalTheory.Published.WeylBranching
+-  bernsteinUnitaryProductIrreducible : GlobalTheory.Published.BernsteinUnitaryProductIrreducible
+-  zelevinskyPolynomialRing : GlobalTheory.Published.ZelevinskyPolynomialRing
+-  bernsteinZelevinskyFiniteness : GlobalTheory.Published.BernsteinZelevinskyFiniteness
+-  cuspTraceClass : GlobalTheory.Published.CuspTraceClass
+-  flathFactorisation : GlobalTheory.Published.FlathFactorisation
+   weilSiegelFormulaUnitary : GlobalTheory.Published.WeilSiegelFormulaUnitary
+-  rallisInnerProductConvergent : GlobalTheory.Published.RallisInnerProductConvergent
+   doublingMethod : _root_.GlobalTheory.Published.DoublingMethodLocalZetaIntegrals
+   unramifiedDoublingGL : GlobalTheory.Published.UnramifiedDoublingGL
+-  hermitianLocalGlobal : GlobalTheory.Published.HermitianLocalGlobal
+-  quadraticClassFieldTheory : GlobalTheory.Published.QuadraticClassFieldTheory
+-  borelCasselman : GlobalTheory.Published.BorelCasselman
+-  radfordShufflePolynomial : GlobalTheory.Published.RadfordShufflePolynomial
+-  dixmierMalliavinFactorisation : GlobalTheory.Published.DixmierMalliavinFactorisation
+-  schurOrthogonalitySquareIntegrable : GlobalTheory.Published.SchurOrthogonalitySquareIntegrable
+-  heckeLPartialContinuation : GlobalTheory.Published.HeckeLPartialContinuation
+-  logDerOne : GlobalTheory.Mem.An.LogDerOne
+   kFiniteVectorsUnitary : GlobalTheory.Published.KFiniteVectorsUnitary
+-  discreteSeriesLowestKType : GlobalTheory.Published.DiscreteSeriesLowestKType
+-  holomorphicDiscreteSeries : GlobalTheory.Published.HolomorphicDiscreteSeries
+-  gKGlobalisation : GlobalTheory.Published.GKGlobalisation
+   cuspBounded : GlobalTheory.Published.CuspBounded
+   strongApproxSU : GlobalTheory.Published.StrongApproxSU
+-  heckeLEntireAndNonzeroAtOne : GlobalTheory.Published.HeckeLEntireAndNonzeroAtOne
+   realMetaplecticRepresentation : GlobalTheory.Published.RealMetaplecticRepresentation
+   cuspDecayBound : GlobalTheory.Published.CuspDecayBound
+-  gLHoweDuality : GlobalTheory.Published.GLHoweDuality
+-  kudlaSplittingSplitUnitary : GlobalTheory.Published.KudlaSplittingSplitUnitary
+-  metaplecticRepresentation : GlobalTheory.Published.MetaplecticRepresentation
+   harishChandraModules : GlobalTheory.Published.HarishChandraModules
+   discreteSeriesCover : GlobalTheory.Published.DiscreteSeriesCover
+-  idealInvariantsOneOrbitSt : GlobalTheory.Published.IdealInvariantsOneOrbitSt
+-  hermitianHassePrinciple : GlobalTheory.Published.HermitianHassePrinciple
+-  stoneVonNeumann : GlobalTheory.Published.StoneVonNeumann
+   discreteSeriesUpqExists : GlobalTheory.Published.DiscreteSeriesUpqExists
+-  formalDegreeCompactDual : GlobalTheory.Published.FormalDegreeCompactDual
+-  thetaRationalInvariance : GlobalTheory.Published.ThetaRationalInvariance
+   discreteSeriesHermitianUnique : GlobalTheory.Published.DiscreteSeriesHermitianUnique
+-  discreteSeriesExists : GlobalTheory.Published.DiscreteSeriesExists
+   harishChandraFinite : GlobalTheory.Published.HarishChandraFinite
+   cuspRapidDecay : GlobalTheory.Published.CuspRapidDecay
+   weilRepresentationUnitaryPair : GlobalTheory.Published.WeilRepresentationUnitaryPair
+-  discreteSeriesCoverExists : GlobalTheory.Published.DiscreteSeriesCoverExists
+   cuspDecaySobolev : GlobalTheory.Published.CuspDecaySobolev
+   casselmanWallach : GlobalTheory.Published.CasselmanWallach
+   howeDualityReal : GlobalTheory.Published.HoweDualityReal
+--- a/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/BernsteinUnitaryProductIrreducible.lean
++++ b/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/BernsteinUnitaryProductIrreducible.lean
+@@ -35,25 +35,12 @@
+   unramifiedDoublingGL : GlobalTheory.Published.UnramifiedDoublingGL
+   bernsteinZelevinskyFiniteness : GlobalTheory.Published.BernsteinZelevinskyFiniteness
+   formalDegreeCompactDual : GlobalTheory.Published.FormalDegreeCompactDual
+-  bernsteinUnitaryProductIrreducible : GlobalTheory.Published.BernsteinUnitaryProductIrreducible
+   geometricLemmaFiltration : GlobalTheory.Published.GeometricLemmaFiltration
+-  unlinkedProductIrreducible : GlobalTheory.Published.UnlinkedProductIrreducible
+-  depthZeroJacquetInjective : GlobalTheory.Published.DepthZeroJacquetInjective
+-  jacquetShalika : GlobalTheory.Published.JacquetShalika
+-  automorphicFormsFiniteGL : GlobalTheory.Published.AutomorphicFormsFiniteGL
+-  localGlobalAboveL : _root_.UpperTheory.GalS.CarUAlt
+-  regularAlgebraicPurity : GlobalTheory.Published.RegularAlgebraicPurity
+   globalArtinReciprocity : GlobalTheory.Published.GlobalArtinReciprocity
+-  heckeLAdicParameterAbove : _root_.GlobalTheory.Published.HeckeLAdicParameterAboveAlt
+-  deRhamPotSemistable : GlobalTheory.Published.DeRhamPotSemistable
+   harishChandraFinite : GlobalTheory.Published.HarishChandraFinite
+   greenRegularCharacters : GlobalTheory.Published.GreenRegularCharacters
+   zelevinskyPolynomialRing : GlobalTheory.Published.ZelevinskyPolynomialRing
+   rayClassFieldSt : GlobalTheory.Published.RayClassFieldSt
+-  rayCharacterArtin : GlobalTheory.Published.RayCharacterArtin
+-  genericUnitaryDualGL : GlobalTheory.Published.GenericUnitaryDualGL
+-  standardCosocleGL : GlobalTheory.Published.StandardCosocleGL
+-  cheb : GlobalTheory.TwSys.Cheb
+   discreteSeriesCover : GlobalTheory.Published.DiscreteSeriesCover
+   harishChandraModules : GlobalTheory.Published.HarishChandraModules
+   casselmanWallach : GlobalTheory.Published.CasselmanWallach
+@@ -71,7 +58,6 @@
+   discreteSeriesCoverExists : GlobalTheory.Published.DiscreteSeriesCoverExists
+   siegelWeilUnitarySchrodinger : GlobalTheory.Published.SiegelWeilUnitarySchrodinger
+   siegelEisensteinContinuation : GlobalTheory.Published.SiegelEisensteinContinuation
+-  siegelEisensteinSimplePole : _root_.GlobalTheory.Published.UnusedSlot72
+   schurOrthogonalitySquareIntegrable : GlobalTheory.Published.SchurOrthogonalitySquareIntegrable
+   litN : _root_.GlobalTheory.Mem.LiteralAutomorphy.NonEndoscopicHypothesesAlt
+   toHypothesesX : _root_.GlobalTheory.NRows.GeometricGaloisRepCompatibility
+--- a/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MemberBundlesLargeUnramifiedExponents.lean
++++ b/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MemberBundlesLargeUnramifiedExponents.lean
+@@ -49,7 +49,7 @@
+     P.zelevinskyPolynomialRing, P.geometricLemma, P.greenCuspidal⟩
+   have hH := _root_.GlobalTheory.T.compatibleSystem_member_rationalWeights hPM P.harishChandraModules P.discreteSeriesCover P.casselmanWallach
+     P.weilSiegelFormulaUnitary P.siegelWeilUnitarySchrodinger P.siegelEisensteinContinuation
+-    P.siegelEisensteinSimplePole P.unramifiedDoublingGL P.bernsteinZelevinskyFiniteness
++    trivial P.unramifiedDoublingGL P.bernsteinZelevinskyFiniteness
+     P.schurOrthogonalitySquareIntegrable hR
+   have hW := _root_.GlobalTheory.T.compatibleSystem_weightOne_saturated hA hH
+   have hM := _root_.GlobalTheory.T.member_multiplicatively_closed_alt P.harishChandraAnalyticity P.discreteSeriesClassification
+--- a/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LitAut.lean
++++ b/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/LitAut.lean
+@@ -60,6 +60,5 @@
+   loc : _root_.GlobalTheory.Mem.LiteralAutomorphy.LitLocAlt
+   aut : _root_.GlobalTheory.Mem.LiteralAutomorphy.LiteratureAutomorphyHypothesis
+   coh : LitCoh
+-  cm : _root_.GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis
+ end GlobalTheory.Mem.LiteralAutomorphy
+ end
+--- a/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean
++++ b/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean
+@@ -55,7 +55,7 @@
+ theorem UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm (O : _root_.UpperTheory.LiteratureTheorems.OpenImageCondition)
+  (bc : _root_.PositivityTheory.Rg.BcN.BaseChangeIsobaricN) (gal : _root_.UpperTheory.V.Z.Win.RowT) (cm : _root_.GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis) :
+     UpperTheory.Top.VWin :=
+-  _root_.UpperTheory.V.v_window_of_literal_automorphy_n ⟨_root_.UpperTheory.One.Join.local_inputs_from_literature O, _root_.UpperTheory.One.Join.automorphic_inputs_from_literature O bc gal, _root_.UpperTheory.LiteratureTheorems.galois_cohomology_from_literature O, cm⟩
++  _root_.UpperTheory.V.v_window_of_literal_automorphy_n ⟨_root_.UpperTheory.One.Join.local_inputs_from_literature O, _root_.UpperTheory.One.Join.automorphic_inputs_from_literature O bc gal, _root_.UpperTheory.LiteratureTheorems.galois_cohomology_from_literature O⟩
+ theorem UpperTheory.One.Join.cm_abelian_inputs_from_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenImageCondition) : _root_.GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis where
+   gm := (_root_.UpperTheory.LiteratureTheorems.grothendieck_deformation_of_open O)
+   dr := (_root_.UpperTheory.LiteratureTheorems.abelian_de_rham_of_open O)

@@ -1,0 +1,61 @@
+{
+  "module": "AbelianDedekindWindows",
+  "targets": [
+    "SelbergPositiveWindowRH.abelianQuadFamily_positiveLData",
+    "SelbergPositiveWindowRH.abelianQuadFamily_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.not_factorsThrough_of_nat_witness",
+    "SelbergPositiveWindowRH.chiMod3_isPrimitive",
+    "SelbergPositiveWindowRH.chiMod5_isPrimitive",
+    "SelbergPositiveWindowRH.chiMod12_isPrimitive",
+    "SelbergPositiveWindowRH.chiMod15_isPrimitive",
+    "SelbergPositiveWindowRH.eisensteinDedekindZeta_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.goldenRealQuadDedekindZeta_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.discM15DedekindZeta_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.cyclotomic12DedekindZeta_positiveLData",
+    "SelbergPositiveWindowRH.cyclotomic12DedekindZeta_full_GRH_of_lambda_windows",
+    "SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_positiveLData",
+    "SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_full_GRH_of_lambda_windows"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 148.594,
+    "stdout": "'SelbergPositiveWindowRH.abelianQuadFamily_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.abelianQuadFamily_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.not_factorsThrough_of_nat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.chiMod3_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.chiMod5_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.chiMod12_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.chiMod15_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SelbergPositiveWindowRH.eisensteinDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.goldenRealQuadDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.discM15DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.cyclotomic12DedekindZeta_positiveLData' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.cyclotomic12DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_positiveLData' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 126.158,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 45.671,
+    "stdout": "<written to AbelianDedekindWindows.export>",
+    "stderr": "",
+    "bytes": 440665789,
+    "sha256": "2032534b2038be6a9497b04df1da20d407253f0f5827eabde1c7be2523d5093b"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 10.244,
+    "stdout": "con-leche: accepted 60050 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 18.765,
+    "stdout": "con-ron: accepted 60050 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 37.056,
+    "stdout": "Checked 62210 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 919,
+  "source_sha256": "ccb08c3f258eff8e5f47b43060464093980bd7e8d0d4a65123db3b9dab0c2c13",
+  "olean_sha256": "2cf471d14d0532e934819f0621f21f6ad3863d99f7e5872ed44822db59fcb8a8",
+  "all_five_passed": true
+}

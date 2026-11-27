@@ -1,0 +1,788 @@
+{
+  "meta": {
+    "generated": "2026-11-25 16:33:39",
+    "dag_decls": 1264848,
+    "dag_edges": 14075546,
+    "dag_modules": 146398,
+    "live_baseline": {
+      "cut": "P+F+cm+hironaka12 (live-PFCM-hironaka)",
+      "vanished": 3751,
+      "archive_modules_compiled": 895,
+      "P": 7,
+      "F": 489,
+      "CM": 400,
+      "P_and_F_overlap": 1,
+      "closure_list_file": "next_live_cuts_closure_S895.txt"
+    },
+    "conventions": {
+      "EXACT GRAPH COMPUTATION": "BFS on dag_cache.npz (1,264,848 nodes) / exact Lean import graph (parsed headers)",
+      "conservative closure": "every DAG module that transitively imports an edited module (the existing builders' recompile rule)",
+      "semantic closure": "modules whose compiled terms mention a changed declaration (DAG direct callers + source scan); the rest keep their archive olean"
+    },
+    "import_graph_validation": "exact_import_closures.json reproduced: P 9, F 491, CM 402, HypothesesX 504, HypothesesH 1488 (DAG-induced); full-graph differs for HypothesesX/H/period_ring_base (687/3139/208)"
+  },
+  "cuts": {
+    "stick": {
+      "graph_sim_marginal_on_live_baseline": 220,
+      "realistic_marginal_on_live_baseline": 231,
+      "realistic_newly_reachable": 0,
+      "realistic_vanished_total_with_live_baseline": 3982,
+      "realistic_vanished_names_non_auxiliary": 144,
+      "realistic_vanished_names_head": [
+        "UpperTheory.Reformulated.B.CocycleCoboundaryFiniteIndex.coboundary_of_vanishing_on_finite_index",
+        "UpperTheory.V.B4.Ek",
+        "UpperTheory.V.B4.IntAt",
+        "UpperTheory.V.B4.Zl",
+        "UpperTheory.V.B4.ck",
+        "UpperTheory.V.B4.coefMap",
+        "UpperTheory.V.B4.coefMap_single",
+        "UpperTheory.V.B4.mem_Zl",
+        "UpperTheory.V.B4.sumEl",
+        "UpperTheory.V.B4.thetaEl",
+        "UpperTheory.V.B4.xEl",
+        "UpperTheory.V.B4.yEl",
+        "UpperTheory.V.B4.ytEl",
+        "UpperTheory.V.B5.Ch",
+        "UpperTheory.V.B5.InPow",
+        "UpperTheory.V.B5.InPow.congr_simp",
+        "UpperTheory.V.B5.InPow.mem",
+        "UpperTheory.V.B5.Qc",
+        "UpperTheory.V.B5.Qc.mk",
+        "UpperTheory.V.B5.Rq",
+        "UpperTheory.V.B5.algebraMap_signedInvolutionQuotientDet_mem_span",
+        "UpperTheory.V.B5.bdX",
+        "UpperTheory.V.B5.card_Qc",
+        "UpperTheory.V.B5.card_Qc'",
+        "UpperTheory.V.B5.card_signedInvolutionChar_eq_card_involutionQuotient",
+        "UpperTheory.V.B5.cls",
+        "UpperTheory.V.B5.coefMap_eq",
+        "UpperTheory.V.B5.coeff_coefMap",
+        "UpperTheory.V.B5.coord",
+        "UpperTheory.V.B5.coords_mul_eq_quotientMatrix_mulVec"
+      ],
+      "realistic_blocked_edges": 6,
+      "realistic_added_refs": 29
+    },
+    "unused33": {
+      "graph_sim_marginal_on_live_baseline": 35,
+      "realistic_marginal_on_live_baseline": 41,
+      "realistic_newly_reachable": 0,
+      "realistic_vanished_total_with_live_baseline": 3792,
+      "realistic_vanished_names_non_auxiliary": 15,
+      "realistic_vanished_names_head": [
+        "Formalism.HC.Frame.iotaInv_eq_zero_iff",
+        "Formalism.MainNotions.GlobalTheoryTheory.thick",
+        "Formalism.MainNotions.UnusedSlot33.Conclusion5",
+        "Formalism.MainNotions.UnusedSlot33.NoThreeTermRelation",
+        "Formalism.MainNotions.UnusedSlot33.TorusPairsWithVariant",
+        "Formalism.MainNotions.UnusedSlot33.dropping_proposition_holds",
+        "Formalism.MainNotions.UnusedSlot33.field_lemmas_two_to_six",
+        "Formalism.MainNotions.UnusedSlot33.no_three_consecutive_thick_places",
+        "Formalism.MainNotions.UnusedSlot33.transl",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.DroppingPropositionHolds.0.Formalism.MainNotions.UnusedSlot33.eq_of_zsmul_eqs_of_small_orders",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.DroppingPropositionHolds.0.Formalism.MainNotions.UnusedSlot33.eq_zero_of_zsmul_eq_zero_of_abs_lt_addOrderOf",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.DroppingPropositionHolds.0.Formalism.MainNotions.UnusedSlot33.false_of_three_distinct_in_window",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.DroppingPropositionHolds.0.Formalism.MainNotions.UnusedSlot33.sub_zsmul_eq_of_two_eqs",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.NoThreeConsecutiveThickPlaces.0.Formalism.MainNotions.UnusedSlot33.neg_one_of_ne",
+        "_private.Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.NoThreeConsecutiveThickPlaces.0.Formalism.MainNotions.UnusedSlot33.no_three"
+      ],
+      "realistic_blocked_edges": 12,
+      "realistic_added_refs": 4
+    },
+    "litloc": {
+      "graph_sim_marginal_on_live_baseline": 9,
+      "realistic_marginal_on_live_baseline": 9,
+      "realistic_newly_reachable": 0,
+      "realistic_vanished_total_with_live_baseline": 3760,
+      "realistic_vanished_names_non_auxiliary": 9,
+      "realistic_vanished_names_head": [
+        "PositivityTheory.Prw.moyPrasadJacquetIso_holds",
+        "UpperTheory.LiteratureTheorems.brauer_degree_zero_of_open",
+        "UpperTheory.LiteratureTheorems.depth_zero_induction_of_open",
+        "UpperTheory.LiteratureTheorems.green_regular_characters_of_open",
+        "UpperTheory.LiteratureTheorems.irreducible_admissible_gl_of_open",
+        "UpperTheory.LiteratureTheorems.local_converse_gl_of_open",
+        "UpperTheory.LiteratureTheorems.moy_prasad_jacquet_iso_of_open",
+        "UpperTheory.LiteratureTheorems.standard_functors_finite_length_of_open",
+        "UpperTheory.LiteratureTheorems.tempered_product_of_square_integrable_of_open"
+      ],
+      "realistic_blocked_edges": 14,
+      "realistic_added_refs": 0
+    },
+    "litaut": {
+      "graph_sim_marginal_on_live_baseline": 5,
+      "realistic_marginal_on_live_baseline": 5,
+      "realistic_newly_reachable": 0,
+      "realistic_vanished_total_with_live_baseline": 3756,
+      "realistic_vanished_names_non_auxiliary": 5,
+      "realistic_vanished_names_head": [
+        "UpperTheory.LiteratureTheorems.clozel_purity_of_open",
+        "UpperTheory.LiteratureTheorems.cusp_rapid_decay_of_open",
+        "UpperTheory.LiteratureTheorems.cuspidal_spectrum_gl_of_open",
+        "UpperTheory.LiteratureTheorems.harish_chandra_finite_of_open",
+        "UpperTheory.LiteratureTheorems.ray_class_field_st_of_open"
+      ],
+      "realistic_blocked_edges": 10,
+      "realistic_added_refs": 0
+    },
+    "fsch": {
+      "graph_sim_marginal_on_live_baseline": 17,
+      "realistic_marginal_on_live_baseline": 23,
+      "realistic_newly_reachable": 0,
+      "realistic_vanished_total_with_live_baseline": 3774,
+      "realistic_vanished_names_non_auxiliary": 16,
+      "realistic_vanished_names_head": [
+        "FubiniStudyChowHeightFormula₂.Fs.emb",
+        "FubiniStudyChowHeightFormula₂.Fs.eval₂Hom_eq",
+        "FubiniStudyChowHeightFormula₂.Fs.ptIdeal_eq",
+        "FubiniStudyChowHeightFormula₂.Fs.stMain",
+        "FubiniStudyChowHeightFormula₂.fubiniStudyChowHeight_of",
+        "FubiniStudyChowHeightFormula₂.fubiniStudyChowHeight_of_arExists",
+        "FubiniStudyChowHeightFormula₂.fubiniStudy_chowHeight_formula",
+        "GlobalTheory.ProjSpace.coord_f",
+        "GlobalTheory.ProjSpace.twistingSheafOne_chart_eq_preimage_standardChart",
+        "GlobalTheory.Published.FubiniStudyChowHeight",
+        "GlobalTheory.Published.ToroidalCharts",
+        "GlobalTheory.Published.ToroidalChartsForFan.toroidalCharts",
+        "GlobalTheory.Published.toroidalCharts_of_siegel_of_forFan",
+        "GlobalTheory.toroidalChartsForFan_of_toroidalForFanKS",
+        "PositivityTheory.Prw.toroidalChartsForFan_of",
+        "_private.Development.WeilBound.CoreStatements.AbelianHeightsDuality.FubiniStudyChowHeight.FubiniStudyChowHeightOfArExists.0.isFS_fsBasis_normOf"
+      ],
+      "realistic_blocked_edges": 7,
+      "realistic_added_refs": 0
+    }
+  },
+  "stacking": {
+    "all_realistic_marginal": 309,
+    "all_realistic_total_vanished": 4060,
+    "surviving_decls": 1260788,
+    "newly_reachable": 0,
+    "stick+unused33": {
+      "marginal": 272,
+      "total_vanished": 4023
+    },
+    "stick+litloc+litaut+fsch": {
+      "marginal": 268,
+      "total_vanished": 4019
+    },
+    "unused33+litloc+litaut+fsch": {
+      "marginal": 78,
+      "total_vanished": 3829
+    },
+    "litloc+litaut+fsch": {
+      "marginal": 37,
+      "total_vanished": 3788
+    },
+    "stick alone": {
+      "marginal": 231,
+      "total_vanished": 3982
+    },
+    "surface_1887_vanished_live_baseline": 19,
+    "surface_1887_vanished_all_realistic": 23,
+    "new_surface_landmarks_removed_by_new_cuts": [
+      "UpperTheory.V.Odd.thmBcFree_of",
+      "UpperTheory.V.ThmBc",
+      "UpperTheory.V.ThmBcFree",
+      "UpperTheory.V.thmBc_iff"
+    ]
+  },
+  "conservative_closures": {
+    "stick": {
+      "roots": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound"
+      ],
+      "per_root": {
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound": {
+          "dag_induced": 1,
+          "dag_induced_excl_PrincipalDirect_Supply": 1,
+          "full_graph": 63,
+          "full_graph_cap_DAG": 40
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 1,
+        "in_S895": 0,
+        "new_beyond_S895": 1
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 38,
+        "in_S895": 31,
+        "new_beyond_S895": 7,
+        "stacked_total_with_S895": 902
+      },
+      "closure_list_file": "next_live_cuts_closure_stick_ThmBcOfPsiBound.txt"
+    },
+    "stick_alt_edit_ThmBc_defs": {
+      "roots": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.PrimeSetBoundDataOfPrimitiveChar"
+      ],
+      "per_root": {
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.PrimeSetBoundDataOfPrimitiveChar": {
+          "dag_induced": 5279,
+          "dag_induced_excl_PrincipalDirect_Supply": 5277,
+          "full_graph": 6050,
+          "full_graph_cap_DAG": 5481
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 5277,
+        "in_S895": 404,
+        "new_beyond_S895": 4873
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 5479,
+        "in_S895": 407,
+        "new_beyond_S895": 5072,
+        "stacked_total_with_S895": 5967
+      },
+      "closure_list_file": "next_live_cuts_closure_stick_ALT_PrimeSetBoundData.txt"
+    },
+    "unused33": {
+      "roots": [
+        "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas",
+        "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas"
+      ],
+      "per_root": {
+        "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas": {
+          "dag_induced": 12902,
+          "dag_induced_excl_PrincipalDirect_Supply": 12900,
+          "full_graph": 20877,
+          "full_graph_cap_DAG": 17310
+        },
+        "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas": {
+          "dag_induced": 5750,
+          "dag_induced_excl_PrincipalDirect_Supply": 5748,
+          "full_graph": 11968,
+          "full_graph_cap_DAG": 9637
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 12900,
+        "in_S895": 655,
+        "new_beyond_S895": 12245
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 17308,
+        "in_S895": 895,
+        "new_beyond_S895": 16413,
+        "stacked_total_with_S895": 17308
+      },
+      "closure_list_file": "next_live_cuts_closure_unused33.txt"
+    },
+    "lit": {
+      "roots": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj"
+      ],
+      "per_root": {
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut": {
+          "dag_induced": 402,
+          "dag_induced_excl_PrincipalDirect_Supply": 400,
+          "full_graph": 408,
+          "full_graph_cap_DAG": 402
+        },
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj": {
+          "dag_induced": 3,
+          "dag_induced_excl_PrincipalDirect_Supply": 1,
+          "full_graph": 7,
+          "full_graph_cap_DAG": 3
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 400,
+        "in_S895": 400,
+        "new_beyond_S895": 0
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 400,
+        "in_S895": 400,
+        "new_beyond_S895": 0,
+        "stacked_total_with_S895": 895
+      },
+      "closure_list_file": "next_live_cuts_closure_litloc_litaut.txt"
+    },
+    "fsch": {
+      "roots": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX",
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive"
+      ],
+      "per_root": {
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX": {
+          "dag_induced": 504,
+          "dag_induced_excl_PrincipalDirect_Supply": 502,
+          "full_graph": 956,
+          "full_graph_cap_DAG": 687
+        },
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive": {
+          "dag_induced": 1488,
+          "dag_induced_excl_PrincipalDirect_Supply": 1486,
+          "full_graph": 6458,
+          "full_graph_cap_DAG": 3139
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 1662,
+        "in_S895": 1,
+        "new_beyond_S895": 1661
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 3146,
+        "in_S895": 2,
+        "new_beyond_S895": 3144,
+        "stacked_total_with_S895": 4039
+      },
+      "closure_list_file": "next_live_cuts_closure_fsch.txt"
+    },
+    "fsch_X_only": {
+      "roots": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX"
+      ],
+      "per_root": {
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX": {
+          "dag_induced": 504,
+          "dag_induced_excl_PrincipalDirect_Supply": 502,
+          "full_graph": 956,
+          "full_graph_cap_DAG": 687
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 502,
+        "in_S895": 1,
+        "new_beyond_S895": 501
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 685,
+        "in_S895": 2,
+        "new_beyond_S895": 683,
+        "stacked_total_with_S895": 1578
+      },
+      "closure_list_file": "next_live_cuts_closure_fsch_HypothesesX_only.txt"
+    },
+    "fsch_H_only": {
+      "roots": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive"
+      ],
+      "per_root": {
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive": {
+          "dag_induced": 1488,
+          "dag_induced_excl_PrincipalDirect_Supply": 1486,
+          "full_graph": 6458,
+          "full_graph_cap_DAG": 3139
+        }
+      },
+      "conservative_closure_dag_induced": {
+        "count_excl_PrincipalDirect_Supply": 1486,
+        "in_S895": 1,
+        "new_beyond_S895": 1485
+      },
+      "conservative_closure_full_graph_cap_DAG": {
+        "count_excl_PrincipalDirect_Supply": 3137,
+        "in_S895": 2,
+        "new_beyond_S895": 3135,
+        "stacked_total_with_S895": 4030
+      },
+      "closure_list_file": "next_live_cuts_closure_fsch_HypothesesH_only.txt"
+    }
+  },
+  "semantic_closures": {
+    "stick": {
+      "archive_edited": [],
+      "archive_recompiled_unchanged": [],
+      "project_new_or_edited": [
+        "PrincipalThmBcOne (NEW: ThmBcAt + 3 theorems of C3_StickFreeThmBc.lean)",
+        "PrincipalVWinIII",
+        "PrincipalCountWindow",
+        "PrincipalDirect"
+      ],
+      "project_standard_final": [
+        "PrincipalSupply",
+        "CutClosedRH"
+      ]
+    },
+    "unused33": {
+      "archive_edited": [
+        "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas",
+        "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas"
+      ],
+      "archive_recompiled_unchanged": [
+        "Formalism.SharpRestriction.GlobalSchurBounds.JointsF",
+        "Formalism.SharpRestriction.GlobalSchurBounds.JointsL",
+        "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied",
+        "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel"
+      ],
+      "project_new_or_edited": [],
+      "project_standard_final": []
+    },
+    "litloc_litaut": {
+      "archive_edited": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj"
+      ],
+      "archive_recompiled_unchanged": [],
+      "project_new_or_edited": [],
+      "project_standard_final": []
+    },
+    "fsch": {
+      "archive_edited": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX",
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive"
+      ],
+      "archive_recompiled_unchanged": [],
+      "project_new_or_edited": [
+        "PrincipalDirect (inline topCovolSlim2_use_without_res_cut: hX/hH constructors)"
+      ],
+      "project_standard_final": []
+    }
+  },
+  "semantic_overlap_with_S895": {
+    "stick": {
+      "archive_modules_total": 0,
+      "in_S895": [],
+      "not_in_S895": []
+    },
+    "unused33": {
+      "archive_modules_total": 6,
+      "in_S895": [],
+      "not_in_S895": [
+        "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas",
+        "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas",
+        "Formalism.SharpRestriction.GlobalSchurBounds.JointsF",
+        "Formalism.SharpRestriction.GlobalSchurBounds.JointsL",
+        "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied",
+        "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel"
+      ]
+    },
+    "litloc_litaut": {
+      "archive_modules_total": 2,
+      "in_S895": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj"
+      ],
+      "not_in_S895": []
+    },
+    "fsch": {
+      "archive_modules_total": 2,
+      "in_S895": [],
+      "not_in_S895": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX",
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive"
+      ]
+    }
+  },
+  "dag_caller_crosscheck": {
+    "unused33_callers_of_changed_constants": {
+      "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas": [
+        "Formalism.MainNotions.UnusedSlot33.ConclusionOnFamily",
+        "Formalism.MainNotions.UnusedSlot33.Conclusion₂"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied": [
+        "Formalism.MainNotions.stabF"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.JointsF": [
+        "Formalism.MainNotions.flipTwoThree.stabiliser_family_of_definite"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.JointsL": [
+        "Formalism.MainNotions.flipTwoThree.stabiliser_family_of_column_lemma"
+      ],
+      "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel": [
+        "Formalism.L2.G.linkG_fam_noKer"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas": [
+        "Formalism.MainNotions.UnusedSlot33.field_lemmas_except_seven",
+        "Formalism.MainNotions.UnusedSlot33.field_lemmas_two_to_six"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.DroppingPropositionHolds": [
+        "Formalism.MainNotions.UnusedSlot33.dropping_proposition_holds"
+      ],
+      "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.NoThreeConsecutiveThickPlaces": [
+        "Formalism.MainNotions.UnusedSlot33.no_three_consecutive_thick_places"
+      ]
+    },
+    "stick_callers_of_changed_constants": {
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.PrimeSetBoundDataOfPrimitiveChar": [
+        "UpperTheory.V.thmBc_iff"
+      ],
+      "PrincipalCountWindow": [
+        "PrincipalSelmer.window_of_principal_counts"
+      ],
+      "PrincipalDirect": [
+        "_private.PrincipalDirect.0.AlpogePrincipalDirect.principal_host_bound"
+      ],
+      "PrincipalVWinIII": [
+        "UpperTheory.V.principal_vwin_no_caseIII"
+      ],
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound": [
+        "UpperTheory.V.Odd.thmBcFree_of",
+        "_private.Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound.0.UpperTheory.V.Odd.thmBc_of"
+      ]
+    },
+    "lit_callers_of_structure_ctors": {
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut": [
+        "GlobalTheory.Mem.LiteralAutomorphy.LitLocAlt",
+        "GlobalTheory.Mem.LiteralAutomorphy.LiteratureAutomorphyHypothesis"
+      ],
+      "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj": [
+        "UpperTheory.One.Join.automorphic_inputs_from_literature",
+        "UpperTheory.One.Join.local_inputs_from_literature"
+      ]
+    },
+    "fsch_callers_of_structure_ctors": {
+      "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX": [
+        "GlobalTheory.CovTop.HypothesesX"
+      ],
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopCovolSlim2Use": [
+        "SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt"
+      ],
+      "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive": [
+        "GlobalTheory.CovHt.HypothesesH"
+      ]
+    }
+  },
+  "files": {
+    "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\CMFieldLemmas.lean",
+      "lines": 276,
+      "sha256": "e669142d463fde17433e257c9f2c162f480026b8aea3abdd83fd193e1c27c8fa",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\GlobalRankLatticeProofs\\CMFieldLemmas.lean",
+      "lines": 28,
+      "sha256": "5cf10bdf5c46d08c288b1c7ee6b59d664b9990187ca119dd8233bb54f960e28f",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.JointsF": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.JointsF",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\JointsF.lean",
+      "lines": 198,
+      "sha256": "455ae130b32e6f48e839df5c5c854177edaaade6af8b662ddbaa00dbf57bc6d7",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.JointsL": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.JointsL",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\JointsL.lean",
+      "lines": 1750,
+      "sha256": "3173f914cb6b3fa73f57ba02abb59529c5bb576c5acfb2da7305174cf5a24478",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\SharpRestriction\\GlobalSchurBounds\\LinkTied.lean",
+      "lines": 71,
+      "sha256": "1326a09f1feabbd4ba316de97fdb96f1ef89b35195f8f0e0dbfecf26b43320f5",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel": {
+      "module": "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Formalism\\LocalToGlobal\\GroupLattices\\AdmissibleFamilyNoKernel.lean",
+      "lines": 291,
+      "sha256": "ca49ad3f077674af48df7ce132a6e584faec6bef370e3195c2bf518377b82eab",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\LitAut.lean",
+      "lines": 65,
+      "sha256": "3b20e9b10126c7d534784fc227713ab8288dd5020104229fc78ae00d94a59575",
+      "in_S895": true,
+      "in_DAG_modules": true
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TopMainZj.lean",
+      "lines": 75,
+      "sha256": "f824d3f7873a493432bdfcbdc279fa82d70a6a9dbaac44c2a30316cada2eae3e",
+      "in_S895": true,
+      "in_DAG_modules": true
+    },
+    "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX": {
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AbelianVarietyTheory\\Definitions\\Divisors\\HypothesesX.lean",
+      "lines": 24,
+      "sha256": "1c1230697ec3d5e2671223d5f8b2e317f05f903949a4edc5f1a39b154e56f791",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive": {
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AbelianVarietyTheory\\Definitions\\Divisors\\SemiposAtOfPositive.lean",
+      "lines": 229,
+      "sha256": "7fc2c91a3f3d0bc130bb65b092eb1761feb10701036ee8dff304e5ee91e1cb2e",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ThmBcOfPsiBound",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AutomorphicArithmetic\\AutomorphicVarieties\\OddResidueBounds\\ThmBcOfPsiBound.lean",
+      "lines": 297,
+      "sha256": "90808ac87265e481e18121781c242726f0a8ae0bfd9832cf3b4d31c079c49d24",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.PrimeSetBoundDataOfPrimitiveChar": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.PrimeSetBoundDataOfPrimitiveChar",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AutomorphicArithmetic\\AutomorphicVarieties\\PrimeSetBoundDataOfPrimitiveChar.lean",
+      "lines": 160,
+      "sha256": "8d78f096654f4cdd977c71b1b163bb0883c53a295d0928816d96b0d6a8362cf1",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ZeroMemUnrHom": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.OddResidueBounds.ZeroMemUnrHom",
+      "path": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_riemann_trading_20261121\\downloaded_proof\\leanprover-community-rh\\src\\Development\\AutomorphicArithmetic\\AutomorphicVarieties\\OddResidueBounds\\ZeroMemUnrHom.lean",
+      "lines": 115,
+      "sha256": "c6cac1eefc91d4bf1972ae1b8ccc54ab3ce3238e19e397dafb49bb739bcecf48",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "PrincipalDirect": {
+      "module": "PrincipalDirect",
+      "path": "<WORKSTATION_HOME>\\Documents\\Codex\\2026-11-22\\ov\\outputs\\Alpoge_aritmetika\\lean\\PrincipalDirect.lean",
+      "lines": 501,
+      "sha256": "128fde6891eed34bc4668809e0e0eb1d75976f5173e0248c3428edeb63a964c0",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "PrincipalVWinIII": {
+      "module": "PrincipalVWinIII",
+      "path": "<WORKSTATION_HOME>\\Documents\\Codex\\2026-11-22\\ov\\outputs\\Alpoge_aritmetika\\lean\\PrincipalVWinIII.lean",
+      "lines": 94,
+      "sha256": "9148ae8996d1af20645c820b1b8387f0ff6f0932a1729fae8aa92d878440f2d5",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "PrincipalCountWindow": {
+      "module": "PrincipalCountWindow",
+      "path": "<WORKSTATION_HOME>\\Documents\\Codex\\2026-11-22\\ov\\outputs\\Alpoge_aritmetika\\lean\\PrincipalCountWindow.lean",
+      "lines": 15,
+      "sha256": "546a3d1bb89e4c1b47a560c86f012285985aa10e9902a5d316bfc81e14414db4",
+      "in_S895": false,
+      "in_DAG_modules": true
+    },
+    "PrincipalVWin": {
+      "module": "PrincipalVWin",
+      "path": "<WORKSTATION_HOME>\\Documents\\Codex\\2026-11-22\\ov\\outputs\\Alpoge_aritmetika\\lean\\PrincipalVWin.lean",
+      "lines": 92,
+      "sha256": "f37d4e3a8dd76025ce9b4d69f0e75b02bb3a6471bcd3060e73cfc3ca632728ad",
+      "in_S895": false,
+      "in_DAG_modules": false
+    }
+  },
+  "overlay_compile_results": {
+    "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX": {
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.HypothesesX",
+      "exit": 0,
+      "seconds": 32.6,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 9446,
+      "overlay_oleans_used": 0,
+      "olean_bytes": 17144
+    },
+    "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive": {
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.SemiposAtOfPositive",
+      "exit": 0,
+      "seconds": 91.3,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 9091,
+      "overlay_oleans_used": 0,
+      "olean_bytes": 580320
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+      "flat": "LitAut_c468acac",
+      "exit": 0,
+      "seconds": 106.2,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 24565,
+      "overlay_oleans_used": 6,
+      "olean_bytes": 71840
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "flat": "TopMainZj_881693cd",
+      "exit": 1,
+      "seconds": 256.1,
+      "errors": 1,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 157602,
+      "overlay_oleans_used": 9,
+      "olean_bytes": null
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.CMFieldLemmas",
+      "exit": 0,
+      "seconds": 52.2,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 282,
+      "overlay_oleans_used": 0,
+      "olean_bytes": 590704
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.GlobalRankLatticeProofs.CMFieldLemmas",
+      "exit": 0,
+      "seconds": 14.8,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 343,
+      "overlay_oleans_used": 1,
+      "olean_bytes": 16904
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.JointsF": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.JointsF",
+      "exit": 0,
+      "seconds": 19.1,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 480,
+      "overlay_oleans_used": 1,
+      "olean_bytes": 457800
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.JointsL": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.JointsL",
+      "exit": 0,
+      "seconds": 47.9,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 631,
+      "overlay_oleans_used": 2,
+      "olean_bytes": 7578536
+    },
+    "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel": {
+      "module": "Formalism.LocalToGlobal.GroupLattices.AdmissibleFamilyNoKernel",
+      "exit": 0,
+      "seconds": 29.0,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 2426,
+      "overlay_oleans_used": 2,
+      "olean_bytes": 1272792
+    },
+    "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied": {
+      "module": "Formalism.SharpRestriction.GlobalSchurBounds.LinkTied",
+      "exit": 0,
+      "seconds": 27.3,
+      "errors": 0,
+      "sorry_warnings": 0,
+      "transitive_archive_imports": 2786,
+      "overlay_oleans_used": 4,
+      "olean_bytes": 256016
+    }
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "3939f78f91657b9a926ce0bccabe06444197c1d5008b396c64832c9fd8c4c450",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

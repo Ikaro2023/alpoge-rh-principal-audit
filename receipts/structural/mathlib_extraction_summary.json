@@ -1,0 +1,1270 @@
+{
+  "description": "Compact deterministic summary extracted from full C2 Mathlib extraction scan (refined and raw DAG variants) without bundling the 25 MB raw JSONs. Includes regex-level source_audit sorry/axiom counts and raw Hironaka external-dependency details.",
+  "source_artifact_sha256": {
+    "mathlib_extraction_report.json": "ebbb9aac4ddd6503a3af0527e93faf849ca6d51aab5ded9888a999a026239a49",
+    "mathlib_extraction_report_raw.json": "c54aeef4232db5944a184d8ce0cb962709e3c625bf3c6ef6a7f5e4393eb2e5a4",
+    "MATHLIB_EXTRACTION_SCAN.md": "511866afcc8ec8b3243bc2680596b3a5e3b8c44403070145435cbbc6c0b86edf"
+  },
+  "meta_refined": {
+    "graph_variant": "refined",
+    "generated": "2026-11-25T16:28:12",
+    "script": "mathlib_extraction_scanner.py",
+    "thresholds": {
+      "gem_min_decls": 200,
+      "strict": 20,
+      "mid": 50,
+      "relaxed": 100,
+      "dominator_min": 200,
+      "import_cap": 3000,
+      "quick": false
+    },
+    "graph": {
+      "N": 1264848,
+      "M": 14075317,
+      "root": "PrincipalSupply.hSup",
+      "modules": 146398,
+      "ghost_nodes_removed": 96,
+      "aux_decls_heuristic": 317661,
+      "literature_statement_modules_heuristic": 1687,
+      "literature_statement_decls_heuristic": 17958
+    },
+    "verified_semantics": {
+      "N": 1264848,
+      "M": 14075546,
+      "root": "PrincipalSupply.hSup",
+      "indptr_monotone_and_total": true,
+      "self_loops": 0,
+      "duplicate_edges": 0,
+      "out_degree_le_type_plus_val_deg": true,
+      "external_library_module_names": 0,
+      "nodes_with_external_library_module": 0,
+      "decl_name_roots_in_external_libs": 0,
+      "reachable_from_root": 1264848,
+      "bfs_levels_from_root": 51,
+      "idom_root_is_root": true,
+      "dom_size_root_equals_N": true,
+      "dom_size_equals_1_plus_children_sum_all_nodes": true,
+      "dominator_spot_checks": [
+        {
+          "node": "GlobalTheory.UPel.HT.RepTangent.exists_univ_tangent",
+          "dom_size": 622,
+          "N_minus_reach_avoiding_node": 622,
+          "match": true
+        },
+        {
+          "node": "GlobalTheory.Mem.SRe.seeAt_exists",
+          "dom_size": 608,
+          "N_minus_reach_avoiding_node": 608,
+          "match": true
+        },
+        {
+          "node": "GlobalTheory.T.siegelWeil_formula_degree_succ",
+          "dom_size": 538,
+          "N_minus_reach_avoiding_node": 538,
+          "match": true
+        }
+      ],
+      "direction_checks": {
+        "Gz_eq_DeductionG -> {Gz, DeductionG}": true,
+        "Gz has no edge back to the theorem (direction)": true,
+        "constLift_of_word: all 7 references of ThmEFull.lean lines 19-31 are out-edges": true
+      },
+      "module_file_mapping_sample": {
+        "sampled": 3000,
+        "found_on_disk": 3000
+      },
+      "module_in_dag_and_file_exists::ArcPropositionAlternative": true,
+      "module_in_dag_and_file_exists::ThmEFull": true,
+      "seconds": 3.9,
+      "dominator_euler_consistent": true,
+      "vector_vs_per_candidate_mismatches": 0,
+      "vector_vs_per_candidate_compared": 1289,
+      "dominator_reach_identity_checked": 25,
+      "dominator_reach_identity_violations": 0
+    },
+    "refinement": {
+      "lazy_named_nodes": 15876,
+      "lazy_pattern_counts": {
+        "eq_N": 14572,
+        "congr_simp": 1124,
+        "eq_def": 62,
+        "splitter": 114,
+        "induct": 4
+      },
+      "lazy_base_found": 15776,
+      "lazy_base_not_in_dag": 100,
+      "R2_foreign_sink_artifacts_removed": 96,
+      "R2_raw_edges_into_removed_nodes": 229,
+      "base_not_in_dag_but_depends_on_archive_nodes_kept": 4,
+      "R1_nodes_reattributed_to_base_module": 8249,
+      "R1_raw_edges_into_reattributed_nodes": 23445,
+      "private_lazy_nodes_embedded_module_equals_recorded": [
+        345,
+        345
+      ],
+      "edges_raw": 14075546,
+      "edges_refined": 14075317,
+      "seconds": 0.9,
+      "reachable_from_root_after_refinement": 1264752,
+      "expected_reachable": 1264752
+    },
+    "dominator_candidates": {
+      "nodes_with_dom_size_ge_min": 4534,
+      "analysed": 4534
+    }
+  },
+  "headline_counts": {
+    "refined": {
+      "prefix_gems_ge_200_zero_out": 14,
+      "prefix_gems_ge_200_le_20": 70,
+      "prefix_gems_ge_200_le_50": 136,
+      "prefix_gems_ge_200_le_100": 243,
+      "dominator_cones_ge_200_analysed": 4534,
+      "dominator_cones_le_20_out": 63,
+      "dominator_cones_le_100_out": 571,
+      "dominator_cones_zero_out": 1
+    },
+    "raw": {
+      "prefix_gems_ge_200_zero_out": 13,
+      "prefix_gems_ge_200_le_20": 72,
+      "prefix_gems_ge_200_le_50": 138,
+      "prefix_gems_ge_200_le_100": 237
+    },
+    "import_crosscheck_uncapped_not_covered": {
+      "total_rows": 19,
+      "uncapped_rows": 17,
+      "refined_total_not_covered": 0,
+      "raw_total_not_covered": 7
+    }
+  },
+  "hironaka_highlight": {
+    "prefix": "Development.ResolutionOfSingularities",
+    "refined": {
+      "size": 10308,
+      "n_mods": 499,
+      "n_main": 8731,
+      "n_out": 1,
+      "closure": 4,
+      "score_closure": 0.999612,
+      "sole_external_decl": {
+        "name": "UpperTheory.Reformulated.B.SaturationByPowers.saturationByPowers",
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SaturationByPowers",
+        "used_by_S_decls": 1,
+        "aux": false
+      },
+      "source_audit": {
+        "sorry": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "files_found": 499,
+        "files_missing": 0
+      }
+    },
+    "raw": {
+      "size": 10308,
+      "n_mods": 499,
+      "n_out": 2,
+      "closure": 5,
+      "external_decls": [
+        {
+          "name": "AlgebraicGeometry.Scheme.IdealSheafData.mkOfMemSupportIff.congr_simp",
+          "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsReducedCartierDivisorOfSncClosed",
+          "used_by_S_decls": 1,
+          "aux": true
+        },
+        {
+          "name": "UpperTheory.Reformulated.B.SaturationByPowers.saturationByPowers",
+          "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SaturationByPowers",
+          "used_by_S_decls": 1,
+          "aux": false
+        }
+      ]
+    },
+    "sole_external_module_bytes": 806,
+    "sole_external_module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SaturationByPowers"
+  },
+  "zero_external_archive_dep_subgraphs_refined_14": [
+    {
+      "prefix": "GroundTheory.TateCohomology",
+      "size": 1165,
+      "n_mods": 50,
+      "n_main": 656,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 50,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods",
+      "size": 770,
+      "n_mods": 14,
+      "n_main": 433,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 14,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible",
+      "size": 573,
+      "n_mods": 22,
+      "n_main": 357,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 22,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible.NoetherianQuotientCalc",
+      "size": 525,
+      "n_mods": 20,
+      "n_main": 339,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 20,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Development.ResolutionOfSingularities.Foundations",
+      "size": 461,
+      "n_mods": 20,
+      "n_main": 413,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 20,
+      "files_missing": 0
+    },
+    {
+      "prefix": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes",
+      "size": 432,
+      "n_mods": 16,
+      "n_main": 334,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 16,
+      "files_missing": 0
+    },
+    {
+      "prefix": "GroundTheory.FunctionField",
+      "size": 312,
+      "n_mods": 10,
+      "n_main": 194,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 10,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.LocalToGlobal.TorsionIntegrality.UniformGaussModels.OrthogonalGaussModels.HermitianBlockFrames",
+      "size": 303,
+      "n_mods": 21,
+      "n_main": 221,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 21,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.LogVandermondeBounds",
+      "size": 236,
+      "n_mods": 15,
+      "n_main": 95,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 15,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.SubspaceCounting",
+      "size": 233,
+      "n_mods": 12,
+      "n_main": 133,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 12,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Formalism.SharpRestriction.GrowthBounds.ObjPol",
+      "size": 225,
+      "n_mods": 1,
+      "n_main": 151,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 1,
+      "files_missing": 0
+    },
+    {
+      "prefix": "GroundTheory.GlobalFields.SemilocalAlgebras",
+      "size": 222,
+      "n_mods": 9,
+      "n_main": 132,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 9,
+      "files_missing": 0
+    },
+    {
+      "prefix": "Development.AbelianVarietyTheory.Definitions.Divisors.IsCyclotomicExtensionQI",
+      "size": 209,
+      "n_mods": 1,
+      "n_main": 94,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 1,
+      "files_missing": 0
+    },
+    {
+      "prefix": "GroundTheory.HeightsAndTheta.Heights.FlagBundles",
+      "size": 202,
+      "n_mods": 15,
+      "n_main": 151,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "files_found": 15,
+      "files_missing": 0
+    }
+  ],
+  "rule_a_shortlist_25": [
+    {
+      "prefix": "Development.ResolutionOfSingularities",
+      "size": 10308,
+      "n_mods": 499,
+      "n_main": 8731,
+      "n_out": 1,
+      "closure": 4,
+      "score_closure": 0.999612,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "GroundTheory.ArithmeticGeometry",
+      "size": 3838,
+      "n_mods": 163,
+      "n_main": 2526,
+      "n_out": 5,
+      "closure": 9,
+      "score_closure": 0.997661,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "GroundTheory"
+    },
+    {
+      "prefix": "ReciprocityTheory.DualLattices",
+      "size": 2282,
+      "n_mods": 172,
+      "n_main": 1752,
+      "n_out": 2,
+      "closure": 2,
+      "score_closure": 0.999124,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "ReciprocityTheory"
+    },
+    {
+      "prefix": "ReciprocityTheory.AnalyticForms",
+      "size": 1942,
+      "n_mods": 144,
+      "n_main": 1662,
+      "n_out": 6,
+      "closure": 98,
+      "score_closure": 0.951961,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "ReciprocityTheory"
+    },
+    {
+      "prefix": "Formalism.MahlerMeasure",
+      "size": 1855,
+      "n_mods": 46,
+      "n_main": 1373,
+      "n_out": 6,
+      "closure": 11,
+      "score_closure": 0.994105,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Formalism.DistinguishedUnitIdeals",
+      "size": 1642,
+      "n_mods": 42,
+      "n_main": 1284,
+      "n_out": 9,
+      "closure": 67,
+      "score_closure": 0.960796,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "ReciprocityTheory.L2DbarEstimates",
+      "size": 1499,
+      "n_mods": 158,
+      "n_main": 1352,
+      "n_out": 4,
+      "closure": 16,
+      "score_closure": 0.989439,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "ReciprocityTheory"
+    },
+    {
+      "prefix": "GroundTheory.HeightsAndTheta.Heights.RemainderTerms",
+      "size": 1412,
+      "n_mods": 149,
+      "n_main": 921,
+      "n_out": 11,
+      "closure": 48,
+      "score_closure": 0.967123,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "GroundTheory"
+    },
+    {
+      "prefix": "Formalism.RealPlaceAnalysis",
+      "size": 1234,
+      "n_mods": 49,
+      "n_main": 1100,
+      "n_out": 4,
+      "closure": 57,
+      "score_closure": 0.955848,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "GroundTheory.TateCohomology",
+      "size": 1165,
+      "n_mods": 50,
+      "n_main": 656,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "GroundTheory"
+    },
+    {
+      "prefix": "Formalism.PadicSubsetSums",
+      "size": 930,
+      "n_mods": 56,
+      "n_main": 548,
+      "n_out": 11,
+      "closure": 49,
+      "score_closure": 0.949949,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Formalism.GradedWeylDivisibility",
+      "size": 881,
+      "n_mods": 102,
+      "n_main": 677,
+      "n_out": 9,
+      "closure": 14,
+      "score_closure": 0.984358,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Formalism.ThetaLogCoordinates.JacobiPathWeights",
+      "size": 865,
+      "n_mods": 30,
+      "n_main": 595,
+      "n_out": 1,
+      "closure": 4,
+      "score_closure": 0.995397,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Development.WeilBound.RepresentationTheoryGL.SiegelWeilProof.HolomorphicContinuation.PolynomialDerivatives",
+      "size": 798,
+      "n_mods": 50,
+      "n_main": 695,
+      "n_out": 15,
+      "closure": 15,
+      "score_closure": 0.98155,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods",
+      "size": 770,
+      "n_mods": 14,
+      "n_main": 433,
+      "n_out": 0,
+      "closure": 0,
+      "score_closure": 1.0,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.CechPairings",
+      "size": 759,
+      "n_mods": 12,
+      "n_main": 442,
+      "n_out": 13,
+      "closure": 54,
+      "score_closure": 0.933579,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "GroundTheory.AutomorphicForms.PartialDifferential",
+      "size": 744,
+      "n_mods": 22,
+      "n_main": 539,
+      "n_out": 2,
+      "closure": 2,
+      "score_closure": 0.997319,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "GroundTheory"
+    },
+    {
+      "prefix": "Development.WeilBound.RepresentationTheoryGL.SiegelWeilProof.HolomorphicContinuation.AnalyticDeterminants",
+      "size": 811,
+      "n_mods": 52,
+      "n_main": 602,
+      "n_out": 23,
+      "closure": 25,
+      "score_closure": 0.970096,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "Formalism.SharpRestriction.ValuationFrobeniusEpsilon",
+      "size": 580,
+      "n_mods": 23,
+      "n_main": 361,
+      "n_out": 1,
+      "closure": 1,
+      "score_closure": 0.998279,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "GroundTheory.LocalFields.AbstractLocalReciprocity",
+      "size": 578,
+      "n_mods": 21,
+      "n_main": 459,
+      "n_out": 2,
+      "closure": 2,
+      "score_closure": 0.996552,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "GroundTheory"
+    },
+    {
+      "prefix": "Development.AutomorphicArithmetic.CyclotomicBounds.ClassNumberBounds",
+      "size": 542,
+      "n_mods": 67,
+      "n_main": 422,
+      "n_out": 3,
+      "closure": 6,
+      "score_closure": 0.989051,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "Formalism.ThetaLogCoordinates.ResidueClassEstimates",
+      "size": 538,
+      "n_mods": 14,
+      "n_main": 262,
+      "n_out": 3,
+      "closure": 5,
+      "score_closure": 0.990792,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Formalism.UnipotentAdelicQuotients",
+      "size": 535,
+      "n_mods": 38,
+      "n_main": 384,
+      "n_out": 2,
+      "closure": 3,
+      "score_closure": 0.994424,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    },
+    {
+      "prefix": "Development.EtaleCohomology.DivisorCycles",
+      "size": 530,
+      "n_mods": 56,
+      "n_main": 490,
+      "n_out": 10,
+      "closure": 25,
+      "score_closure": 0.954955,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Development"
+    },
+    {
+      "prefix": "Formalism.CharacterColumnKernels",
+      "size": 525,
+      "n_mods": 42,
+      "n_main": 310,
+      "n_out": 2,
+      "closure": 3,
+      "score_closure": 0.994318,
+      "lit_share": 0.0,
+      "sorry": 0,
+      "axiom": 0,
+      "namespace": "Formalism"
+    }
+  ],
+  "import_crosscheck_refined": [
+    {
+      "id": "d2:GroundTheory.TateCohomology",
+      "label": "GroundTheory.TateCohomology",
+      "family": "depth2",
+      "S_modules": 50,
+      "S_decls": 1165,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 5,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "GroundTheory.TateCohomology.TateSubgroupMaps"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d4:Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods",
+      "label": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods",
+      "family": "gem",
+      "S_modules": 14,
+      "S_decls": 770,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 2,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 2,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods.CrisTheta",
+        "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods.Section"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d5:Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible",
+      "label": "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible",
+      "family": "gem",
+      "S_modules": 22,
+      "S_decls": 573,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 1,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible.NoetherianQuotientCalc.EulerZeroSectionVanishing"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d6:Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible.NoetherianQuotientCalc",
+      "label": "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible.NoetherianQuotientCalc",
+      "family": "gem",
+      "S_modules": 20,
+      "S_decls": 525,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 1,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Formalism.SharpRestriction.ValuationFrobeniusEpsilon.LeastPrimeTwists.QuotientShiftIrreducible.NoetherianQuotientCalc.EulerZeroSectionVanishing"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d3:Development.ResolutionOfSingularities.Foundations",
+      "label": "Development.ResolutionOfSingularities.Foundations",
+      "family": "depth3",
+      "S_modules": 20,
+      "S_decls": 461,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 0,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 0,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "d4:ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes",
+      "label": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes",
+      "family": "gem",
+      "S_modules": 16,
+      "S_decls": 432,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 2,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 2,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 23,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes.CubicalStructures.Imports",
+        "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes.SplitTori.SplitTorusIsCommMonObjSt"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d2:GroundTheory.FunctionField",
+      "label": "GroundTheory.FunctionField",
+      "family": "depth2",
+      "S_modules": 10,
+      "S_decls": 312,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 1,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "GroundTheory.FunctionField.Repartition"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d6:Formalism.LocalToGlobal.TorsionIntegrality.UniformGaussModels.OrthogonalGaussModels.HermitianBlockFrames",
+      "label": "Formalism.LocalToGlobal.TorsionIntegrality.UniformGaussModels.OrthogonalGaussModels.HermitianBlockFrames",
+      "family": "gem",
+      "S_modules": 21,
+      "S_decls": 303,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 3,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Formalism.LocalToGlobal.TorsionIntegrality.UniformGaussModels.OrthogonalGaussModels.HermitianBlockFrames.RelativeIndexIdentityLatticeDiscSeven"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d2:Formalism.LogVandermondeBounds",
+      "label": "Formalism.LogVandermondeBounds",
+      "family": "depth2",
+      "S_modules": 15,
+      "S_decls": 236,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 8,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 11,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.FourierIsometryOnNormKernel",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.GammaIntegralPolynomialBound",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.InertPrimeCountBound",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.InterlacingSeparation",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.LogRatioUpperBoundOfUpperPlace",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.LogVandermondeVariationUnbounded",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.RamifiedLatticeOperatorIdentity",
+        "Formalism.LogVandermondeBounds.LogVandermondeProofs.TaylorLogMetric"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "d2:Formalism.SubspaceCounting",
+      "label": "Formalism.SubspaceCounting",
+      "family": "depth2",
+      "S_modules": 12,
+      "S_decls": 233,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 17,
+      "decl_level_direct_out_modules": 0,
+      "decl_level_closure_decls": 0,
+      "decl_level_closure_modules": 0,
+      "import_closure_modules_total": 20,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Formalism.SubspaceCounting.StatementC",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.AllButLESmith",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.ChoiceOfTops",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.ChoiceOfTopsRefined",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.CramerCofactor",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.DetDivides",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.DetQuotVal",
+        "Formalism.SubspaceCounting.SubspaceCountingProofs.DetVal"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "dom:841508",
+      "label": "PositivityTheory.Rg.Sw.lc_of",
+      "family": "dom",
+      "S_modules": 52,
+      "S_decls": 800,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 1,
+      "decl_level_closure_decls": 13,
+      "decl_level_closure_modules": 1,
+      "import_closure_modules_total": 1,
+      "import_closure_modules_in_dag": 1,
+      "import_closure_decls_in_dag": 21,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.WeilBound.RepresentationTheoryGL.SiegelWeilProof.HolomorphicContinuation.IsSingTest"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "dom:564185",
+      "label": "PositivityTheory.v8.KStability.kStability",
+      "family": "dom",
+      "S_modules": 77,
+      "S_decls": 662,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 1,
+      "decl_level_closure_decls": 17,
+      "decl_level_closure_modules": 1,
+      "import_closure_modules_total": 2,
+      "import_closure_modules_in_dag": 0,
+      "import_closure_decls_in_dag": 0,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.TensorHomCubes.SimplexFace"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "dom:564534",
+      "label": "GlobalTheory.HomStab.kStability_main",
+      "family": "dom",
+      "S_modules": 75,
+      "S_decls": 660,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 2,
+      "decl_level_closure_decls": 18,
+      "decl_level_closure_modules": 2,
+      "import_closure_modules_total": 3,
+      "import_closure_modules_in_dag": 1,
+      "import_closure_decls_in_dag": 1,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicArithmetic.AutomorphicVarieties.PublishedTheorems.KAcyclicHomology"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "dom:95824",
+      "label": "GlobalTheory.T.classNumber_finite_integralLevel_closedSubgroupGL",
+      "family": "dom",
+      "S_modules": 156,
+      "S_decls": 619,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 8,
+      "decl_level_direct_out_modules": 8,
+      "decl_level_closure_decls": 115,
+      "decl_level_closure_modules": 26,
+      "import_closure_modules_total": 734,
+      "import_closure_modules_in_dag": 613,
+      "import_closure_decls_in_dag": 15476,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 17,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.ExistsRatOfForallComplexRingEquivFixed",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.IntegralFiniteAdeleCompactClosedMultiples",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.IsSemisimpleRepresentationOfISupRangeEquivariant",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.IsSemisimpleRepresentationTprodOfIsIrreducibleAlStatement",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.SiegelCover",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.SpanRangeEqTopOfIsIrreducible",
+        "Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.SumHermitianLogGramEqZeroOfEnergyMinimum",
+        "Development.AbelianVarietyTheory.Proofs.UnitaryExistence.FiniteAdeleStrongApproximationModNat"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "pillar:hironaka:module-path",
+      "label": "Hironaka / resolution of singularities [module-path]",
+      "family": "pillar",
+      "S_modules": 499,
+      "S_decls": 10308,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 1,
+      "decl_level_direct_out_modules": 1,
+      "decl_level_closure_decls": 4,
+      "decl_level_closure_modules": 1,
+      "import_closure_modules_total": 1,
+      "import_closure_modules_in_dag": 1,
+      "import_closure_decls_in_dag": 4,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SaturationByPowers"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "pillar:poitou_tate:module-path",
+      "label": "Poitou-Tate duality [module-path]",
+      "family": "pillar",
+      "S_modules": 96,
+      "S_decls": 748,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 85,
+      "decl_level_direct_out_modules": 187,
+      "decl_level_closure_decls": 16869,
+      "decl_level_closure_modules": 841,
+      "import_closure_modules_total": 1986,
+      "import_closure_modules_in_dag": 1808,
+      "import_closure_decls_in_dag": 42668,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 17,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AbelianVarietyTheory.PublishedTheorems.GaloisCohomology\u2082.CardH2GaussianField",
+        "Development.AbelianVarietyTheory.PublishedTheorems.GaloisCohomology\u2082.ExistsPrimitiveRootPow",
+        "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.FirstStatementD",
+        "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CardComapMulCardKerMulCardEq",
+        "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CardEqCardKerMulCardRange",
+        "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ExistsAlgHomMulEquivDec",
+        "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ExistsInvFamNormalised",
+        "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ExistsPrimitiveRootOfIsAlgClosure"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "pillar:galois_cohomology:module-path",
+      "label": "Galois / profinite cohomology [module-path]",
+      "family": "pillar",
+      "S_modules": 447,
+      "S_decls": 10248,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 108,
+      "decl_level_direct_out_modules": 148,
+      "decl_level_closure_decls": 7343,
+      "decl_level_closure_modules": 329,
+      "import_closure_modules_total": 454,
+      "import_closure_modules_in_dag": 424,
+      "import_closure_decls_in_dag": 9970,
+      "import_closure_capped": false,
+      "decl_closure_modules_not_covered_by_imports": 0,
+      "not_covered_examples": [],
+      "external_library_imports": 1,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.FiniteCohomologyOfTrivialOfCyclic",
+        "GroundTheory.Brauer.BaseChangeRestriction",
+        "GroundTheory.GlobalFields.Adele.BaseChange.FiniteMap",
+        "GroundTheory.GlobalFields.ClassFieldConsequences.Conductor",
+        "GroundTheory.GlobalFields.ClassFieldConsequences.CongruenceSubgroupLeStandardOpenSubgroup",
+        "GroundTheory.GlobalFields.ClassFieldConsequences.RayClassField",
+        "GroundTheory.GlobalFields.CompletionAtPlace",
+        "GroundTheory.GlobalFields.CompletionAtPlace.Galois"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "pillar:zarhin:module-path",
+      "label": "Zarhin [module-path]",
+      "family": "pillar",
+      "S_modules": 112,
+      "S_decls": 721,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 2,
+      "decl_level_direct_out_modules": 138,
+      "decl_level_closure_decls": 29687,
+      "decl_level_closure_modules": 3560,
+      "import_closure_modules_total": 3001,
+      "import_closure_modules_in_dag": 2884,
+      "import_closure_decls_in_dag": 48869,
+      "import_closure_capped": true,
+      "decl_closure_modules_not_covered_by_imports": null,
+      "not_covered_examples": [],
+      "external_library_imports": 35,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AutomorphicSpectrum.Definitions.CommutativeAlgebra.IsFinFlatSub",
+        "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ZarhinDualPolarisation.DualPolarisationOC"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "id": "pillar:etale:module-path",
+      "label": "Etale cohomology [module-path]",
+      "family": "pillar",
+      "S_modules": 1302,
+      "S_decls": 13822,
+      "files_missing_in_S": 0,
+      "direct_archive_import_modules_outside_S": 52,
+      "decl_level_direct_out_modules": 72,
+      "decl_level_closure_decls": 2604,
+      "decl_level_closure_modules": 314,
+      "import_closure_modules_total": 3001,
+      "import_closure_modules_in_dag": 2825,
+      "import_closure_decls_in_dag": 49133,
+      "import_closure_capped": true,
+      "decl_closure_modules_not_covered_by_imports": null,
+      "not_covered_examples": [],
+      "external_library_imports": 39,
+      "imports_all_of_Mathlib": true,
+      "external_import_roots": [
+        "Mathlib"
+      ],
+      "direct_out_module_examples": [
+        "Development.AbelianVarietyTheory.Definitions.Divisors.DivisorSupportCondition",
+        "Development.AbelianVarietyTheory.Definitions.Divisors.IndEtOfForallFinset",
+        "Development.AbelianVarietyTheory.Definitions.Divisors.SecClass",
+        "Development.AbelianVarietyTheory.Definitions.ShimuraVarieties.IsOpenOfMemIrreducibleComponentsOfFinite",
+        "Development.AbelianVarietyTheory.Definitions.ThetaMetrics.TwistingSheafOneChartEqPreimageStandardChart",
+        "Development.AbelianVarietyTheory.Proofs.AbelianSchemeLawProofs.IsIntegralOfSmoothFieldOfConnectedSpace",
+        "Development.AbelianVarietyTheory.Proofs.CoherentCohomologyProofs.RingKrullDimQuotientEqOfMemMinimalPrimes",
+        "Development.AbelianVarietyTheory.Proofs.DegenerationProofs.FiniteOfIsClosedOfFiniteInterClosedPoints"
+      ],
+      "seconds": 0.0
+    }
+  ]
+}

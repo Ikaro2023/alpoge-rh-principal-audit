@@ -1,0 +1,250 @@
+{
+ "len1_single_type": {
+  "n_files": 3,
+  "lines": 347,
+  "bytes": 22387,
+  "files": [
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSingleTypeBound.lean",
+    "lines": 149,
+    "bytes": 9128
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftsAtThickLetterType.lean",
+    "lines": 102,
+    "bytes": 7760
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftsAtThinLetterType.lean",
+    "lines": 96,
+    "bytes": 5499
+   }
+  ]
+ },
+ "len2": {
+  "n_files": 5,
+  "lines": 1025,
+  "bytes": 63038,
+  "files": [
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLenTwoThickLetters.lean",
+    "lines": 160,
+    "bytes": 8767
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseB.lean",
+    "lines": 477,
+    "bytes": 26736
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthOneOrTwoCaseC.lean",
+    "lines": 180,
+    "bytes": 12340
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthTwoCaseDown.lean",
+    "lines": 159,
+    "bytes": 11011
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsLiftsAtArcOfOfUpEqFalse.lean",
+    "lines": 49,
+    "bytes": 4184
+   }
+  ]
+ },
+ "len3": {
+  "n_files": 25,
+  "lines": 4724,
+  "bytes": 326726,
+  "files": [
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLenThreeThickLetters.lean",
+    "lines": 214,
+    "bytes": 10336
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourCostBound.lean",
+    "lines": 128,
+    "bytes": 6259
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthFourDenominator.lean",
+    "lines": 155,
+    "bytes": 9478
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeBuildFirstLift.lean",
+    "lines": 74,
+    "bytes": 7216
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseC.lean",
+    "lines": 397,
+    "bytes": 27448
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCaseD.lean",
+    "lines": 112,
+    "bytes": 9749
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeCongruenceLift.lean",
+    "lines": 346,
+    "bytes": 26721
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeConstantTerm.lean",
+    "lines": 66,
+    "bytes": 5489
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeDescent.lean",
+    "lines": 178,
+    "bytes": 11769
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeExistsLambdaNearHorizontal.lean",
+    "lines": 207,
+    "bytes": 15825
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeExistsLiftsAtScalarMul.lean",
+    "lines": 65,
+    "bytes": 7041
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeFirstLevel.lean",
+    "lines": 221,
+    "bytes": 15834
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeFirstLift.lean",
+    "lines": 68,
+    "bytes": 7609
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeGammaFirstLift.lean",
+    "lines": 169,
+    "bytes": 12049
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeHypFirst.lean",
+    "lines": 182,
+    "bytes": 11236
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeHypSecond.lean",
+    "lines": 186,
+    "bytes": 11391
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeInFPSmulPhiLambda.lean",
+    "lines": 205,
+    "bytes": 14786
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeLeValuationConstantTerm.lean",
+    "lines": 220,
+    "bytes": 13955
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeMapLattice.lean",
+    "lines": 106,
+    "bytes": 8963
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeRepresentation.lean",
+    "lines": 61,
+    "bytes": 6051
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthThreeRepresentationOf.lean",
+    "lines": 262,
+    "bytes": 17537
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeAndLiftsAtArc.lean",
+    "lines": 47,
+    "bytes": 4165
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsExponentLeLiftsAtArcOf.lean",
+    "lines": 271,
+    "bytes": 18689
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsHorizontalLiftOfLenThreeOfUp.lean",
+    "lines": 585,
+    "bytes": 34759
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftsAtThinLetterTypeBis.lean",
+    "lines": 199,
+    "bytes": 12371
+   }
+  ]
+ },
+ "assembly_R_general": {
+  "n_files": 11,
+  "lines": 2223,
+  "bytes": 140104,
+  "files": [
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcBasic.lean",
+    "lines": 29,
+    "bytes": 1696
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLenLeOneOfNoThick.lean",
+    "lines": 28,
+    "bytes": 1362
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcLengthBoundTheorem.lean",
+    "lines": 266,
+    "bytes": 16700
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcPropositionAlternative.lean",
+    "lines": 202,
+    "bytes": 19284
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ArcSetupTheorem.lean",
+    "lines": 40,
+    "bytes": 2792
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/ExistsLiftFLeSgOfThick.lean",
+    "lines": 91,
+    "bytes": 5319
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/FinalStep0.lean",
+    "lines": 155,
+    "bytes": 9042
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LenTLeThree.lean",
+    "lines": 656,
+    "bytes": 36279
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LiftLeEPA.lean",
+    "lines": 17,
+    "bytes": 947
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/LogbHBNonneg.lean",
+    "lines": 431,
+    "bytes": 28521
+   },
+   {
+    "file": "Formalism/SharpRestriction/LevelLetterCocycles/RepresentationCongruences/SumPadicValIntWindowLe.lean",
+    "lines": 308,
+    "bytes": 18162
+   }
+  ]
+ }
+}

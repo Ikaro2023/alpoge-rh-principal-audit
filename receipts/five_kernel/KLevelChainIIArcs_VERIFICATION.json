@@ -1,0 +1,66 @@
+{
+  "module": "KLevelChainIIArcs",
+  "targets": [
+    "KLevelChainIIArcs.lenT_spec",
+    "KLevelChainIIArcs.lenT_le_R",
+    "KLevelChainIIArcs.lenT_le_three",
+    "KLevelChainIIArcs.sum_lenT",
+    "KLevelChainIIArcs.arc_cost_le",
+    "KLevelChainIIArcs.global_cost_le",
+    "KLevelChainIIArcs.global_cost_le_three",
+    "KLevelChainIIArcs.kappa_window_card",
+    "KLevelChainIIArcs.kappa_window_card_sharp",
+    "KLevelChainIIArcs.wordShape_of_card_le_two",
+    "KLevelChainIIArcs.altWord_not_shape",
+    "KLevelChainIIArcs.const_word_shape",
+    "KLevelChainIIArcs.card_shapes_three",
+    "KLevelChainIIArcs.card_nonshapes_three",
+    "KLevelChainIIArcs.card_shapes_four",
+    "KLevelChainIIArcs.card_shapes_five",
+    "KLevelChainIIArcs.exp_budget",
+    "KLevelChainIIArcs.arith_R",
+    "KLevelChainIIArcs.arith_R_three"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 28.476,
+    "stdout": "'KLevelChainIIArcs.lenT_spec' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.lenT_le_R' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.sum_lenT' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.arc_cost_le' depends on axioms: [propext, Quot.sound]\n'KLevelChainIIArcs.global_cost_le' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.kappa_window_card' depends on axioms: [propext, Quot.sound]\n'KLevelChainIIArcs.kappa_window_card_sharp' depends on axioms: [propext]\n'KLevelChainIIArcs.wordShape_of_card_le_two' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.altWord_not_shape' depends on axioms: [propext, Quot.sound]\n'KLevelChainIIArcs.card_shapes_three' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.card_shapes_five' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.lenT_le_three' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.global_cost_le_three' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.const_word_shape' does not depend on any axioms\n'KLevelChainIIArcs.card_nonshapes_three' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.card_shapes_four' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.exp_budget' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.arith_R' depends on axioms: [propext, choice, Quot.sound]\n'KLevelChainIIArcs.arith_R_three' depends on axioms: [propext, choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 31.183,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 13.137,
+    "stdout": "<written to KLevelChainIIArcs.export>",
+    "stderr": "",
+    "bytes": 50242304,
+    "sha256": "b29062c60ad2970a0acd1264d3942ec3a556057ef75282f63805bcb744737f9e"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 1.596,
+    "stdout": "con-leche: accepted 11710 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 2.48,
+    "stdout": "con-ron: accepted 11710 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 2.622,
+    "stdout": "Checked 12678 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 392,
+  "source_sha256": "1e015cde6518fe1f49ba72022129c0de43746e2833ea5617ca89b3ea857bc88e",
+  "olean_sha256": "49a64f8382e3cceb02b8e9fc5be89da27d2f582f3b9fe18187793f585b60d847",
+  "all_five_passed": true
+}

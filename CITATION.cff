@@ -1,0 +1,191 @@
+cff-version: 1.2.0
+message: "Cite this Lean 4.33.1 audit, patch-reconstruction package, and companion manuscript using the metadata below. Original code/Lean/C/Python files are Apache-2.0 (subject to NOTICE carving out upstream 79c751e0 excerpts); manuscript/docs are CC BY 4.0. Pure AI-generated research directed and supervised by the author; formal journal peer review has not yet been performed."
+title: "Auditing the Principal-Character Cone of Alpöge's Lean Proof of the Riemann Hypothesis"
+type: software
+authors:
+  - family-names: "Kadlec"
+    given-names: "Robert"
+    affiliation: "Masaryk University, Brno, Czech Republic"
+    email: "kadlecr@mail.muni.cz"
+    orcid: "https://orcid.org/0009-0003-9245-8130"
+version: "2.0.0"
+doi: "10.5281/zenodo.24584643"
+url: "https://doi.org/10.5281/zenodo.24584643"
+date-released: "2026-11-27"
+license: "Apache-2.0"
+preferred-citation:
+  type: unpublished
+  title: "Auditing the Principal-Character Cone of Alpöge's Lean Proof of the Riemann Hypothesis"
+  authors:
+    - family-names: "Kadlec"
+      given-names: "Robert"
+      affiliation: "Masaryk University, Brno, Czech Republic"
+      email: "kadlecr@mail.muni.cz"
+      orcid: "https://orcid.org/0009-0003-9245-8130"
+  year: 2026
+  month: 11
+  doi: "10.5281/zenodo.24584643"
+  url: "https://doi.org/10.5281/zenodo.24584643"
+  notes: "Preprint v2.0.0 (CC BY 4.0) at versioned Zenodo DOI 10.5281/zenodo.24584643 under all-versions concept DOI 10.5281/zenodo.24555198 (superseding v1.0.0 10.5281/zenodo.24555199 and v1.1.0 10.5281/zenodo.24558569); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "dependency-graph auditing"
+  - "Riemann Hypothesis"
+  - "Mathlib extraction"
+  - "Behrend-Moser sets"
+  - "Landau windows"
+  - "Bohr almost-periodic functions"
+references:
+  - type: unpublished
+    title: "Untitled announcement note on the formalization of the Riemann Hypothesis"
+    authors:
+      - { family-names: "Alpöge", given-names: "Levent" }
+    year: 2026
+    url: "https://alpo.ge/remark.pdf"
+  - type: software
+    title: "leanprover-community/riemann-hypothesis (pinned revision 79c751e0b0a5ea3bbfc20198c852fa85f28661e6)"
+    authors:
+      - { family-names: "Alpöge", given-names: "Levent" }
+    year: 2026
+    url: "https://github.com/leanprover-community/riemann-hypothesis/tree/79c751e0b0a5ea3bbfc20198c852fa85f28661e6"
+  - type: software
+    title: "nanoda_lib / nanoda_bin: independent Rust typechecker for Lean 4 kernel exports"
+    authors:
+      - { family-names: "Bailey", given-names: "Chris" }
+    year: 2020
+    url: "https://github.com/ammkrn/nanoda_lib"
+  - type: article
+    title: "On sets of integers which contain no three terms in arithmetical progression"
+    authors:
+      - { family-names: "Behrend", given-names: "Felix A." }
+    year: 1946
+    journal: "Proceedings of the National Academy of Sciences of the USA"
+    volume: 32
+    start: 331
+    end: 332
+  - type: article
+    title: "Superoscillations: faster than the Nyquist rate"
+    authors:
+      - { family-names: "Ferreira", given-names: "Paulo J. S. G." }
+      - { family-names: "Kempf", given-names: "Achim" }
+    year: 2006
+    journal: "IEEE Transactions on Signal Processing"
+    volume: 54
+    issue: 10
+    start: 3732
+    end: 3740
+    doi: "10.1109/TSP.2006.877642"
+  - type: article
+    title: "A note on the distribution of primes"
+    authors:
+      - { family-names: "Ingham", given-names: "Albert E." }
+    year: 1936
+    journal: "Acta Arithmetica"
+    volume: 1
+    issue: 2
+    start: 201
+    end: 211
+  - type: unpublished
+    title: "The Riemann hypothesis for Dirichlet L-functions [after Levent Alpöge], version 2"
+    authors:
+      - { family-names: "Jaswal", given-names: "Manvir" }
+    year: 2026
+    url: "https://manvirjaswal.github.io/papers/rh-dirichlet-after-alpoge/jaswal-rh-dirichlet-after-alpoge.pdf"
+  - type: article
+    title: "On sign-changes in the remainder-term of the prime-number formula, I"
+    authors:
+      - { family-names: "Kaczorowski", given-names: "Jerzy" }
+    year: 1984
+    journal: "Acta Arithmetica"
+    volume: 44
+    issue: 4
+    start: 365
+    end: 377
+  - type: article
+    title: "Oscillatory properties of arithmetical functions. I"
+    authors:
+      - { family-names: "Kaczorowski", given-names: "Jerzy" }
+      - { family-names: "Pintz", given-names: "János" }
+    year: 1986
+    journal: "Acta Mathematica Hungarica"
+    volume: 48
+    start: 173
+    end: 185
+    doi: "10.1007/BF01949062"
+  - type: article
+    title: "Oscillatory properties of arithmetical functions. II"
+    authors:
+      - { family-names: "Kaczorowski", given-names: "Jerzy" }
+      - { family-names: "Pintz", given-names: "János" }
+    year: 1987
+    journal: "Acta Mathematica Hungarica"
+    volume: 49
+    start: 441
+    end: 453
+    doi: "10.1007/BF01951008"
+  - type: article
+    title: "On the gaps between zeros of trigonometric polynomials"
+    authors:
+      - { family-names: "Kozma", given-names: "Gady" }
+      - { family-names: "Oravecz", given-names: "Ferencz" }
+    year: 2003
+    journal: "Real Analysis Exchange"
+    volume: 28
+    issue: 2
+    start: 447
+    end: 454
+    doi: "10.14321/realanalexch.28.2.0447"
+  - type: article
+    title: "Orthogonal polynomials and Smith normal form"
+    authors:
+      - { family-names: "Miller", given-names: "Alexander R." }
+      - { family-names: "Stanton", given-names: "Dennis" }
+    year: 2018
+    journal: "Monatshefte für Mathematik"
+    volume: 187
+    start: 125
+    end: 145
+    doi: "10.1007/s00605-017-1082-6"
+  - type: article
+    title: "On non-averaging sets of integers"
+    authors:
+      - { family-names: "Moser", given-names: "Leo" }
+    year: 1953
+    journal: "Canadian Journal of Mathematics"
+    volume: 5
+    start: 245
+    end: 252
+    doi: "10.4153/CJM-1953-027-0"
+  - type: article
+    title: "Solving a linear equation in a set of integers I"
+    authors:
+      - { family-names: "Ruzsa", given-names: "Imre Z." }
+    year: 1993
+    journal: "Acta Arithmetica"
+    volume: 65
+    issue: 3
+    start: 259
+    end: 282
+  - type: conference-paper
+    title: "Old and new conjectures and results about a class of Dirichlet series"
+    authors:
+      - { family-names: "Selberg", given-names: "Atle" }
+    year: 1992
+    collection-title: "Proceedings of the Amalfi Conference on Analytic Number Theory (Maiori, 1989)"
+    publisher:
+      name: "Università di Salerno"
+    start: 367
+    end: 385
+  - type: unpublished
+    title: "Outline of Alpöge's proof of the generalised Riemann hypothesis (Hexagon 2611.00812v1)"
+    authors:
+      - { family-names: "Slijepčević", given-names: "Siniša" }
+    year: 2026
+    url: "https://hexagonmath.org/2611.00812v1"
+  - type: misc
+    title: "Verification files for the Lean proof of the Riemann Hypothesis"
+    authors:
+      - { family-names: "Sutherland", given-names: "Andrew V." }
+    year: 2026
+    url: "https://math.mit.edu/~drew/grh/index.html"

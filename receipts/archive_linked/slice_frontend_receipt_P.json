@@ -1,0 +1,71 @@
+{
+  "mode": "slice-P-flat",
+  "exit": 0,
+  "slice_sec": 139.43,
+  "total_wall_sec": 139.79,
+  "module_count": 7,
+  "slim_P_fields_removed": [
+    "automorphicFormsFiniteGL",
+    "bernsteinUnitaryProductIrreducible",
+    "cheb",
+    "deRhamPotSemistable",
+    "depthZeroJacquetInjective",
+    "genericUnitaryDualGL",
+    "heckeLAdicParameterAbove",
+    "jacquetShalika",
+    "localGlobalAboveL",
+    "rayCharacterArtin",
+    "regularAlgebraicPurity",
+    "siegelEisensteinSimplePole",
+    "standardCosocleGL",
+    "unlinkedProductIrreducible"
+  ],
+  "outputs": {
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.BernsteinUnitaryProductIrreducible": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0000.olean",
+      "olean_bytes": 73320,
+      "olean_sha256": "c729835fa20fdb0ae27087aa5c77afed26e01a54f6540577ebb138baf59dbfac",
+      "source_sha256": "4884680deb14b9175c13957db3390b143cc5d37a48e3c2c5c9cde04eb80720dc"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.OpenOrbitOfUnramifiedExponents": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0001.olean",
+      "olean_bytes": 135328,
+      "olean_sha256": "7ab7a5fefe12d3a85fb68c927941f900ce77ec06d91e2b3ef6bb6979e98a819c",
+      "source_sha256": "79c48d11d2f7a9589d5f2bda3e972ab45485c6d49db81962b159c0d037fac6c7"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SurjectiveAndLowWeightOfUnramifiedExponents": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0002.olean",
+      "olean_bytes": 13616,
+      "olean_sha256": "72aa16693e9dbff6ef0dbcbef069a8283cdb650401368f7c872009c1ea39faeb",
+      "source_sha256": "4e83dcaecfd23a146366669280e1011fda5601218a5314eba93a741cb36625ff"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.ThetaLiftHypothesesOfNonvanishing": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0003.olean",
+      "olean_bytes": 34616,
+      "olean_sha256": "141086aecefe04988f5a96da048aacf3864ce33f6f43eac316efbccd7a570aee",
+      "source_sha256": "fa38897a352685dc78060850f1cef759dbb4aaefca188fd5b5339c26a9ebb92e"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.MemberBundlesLargeUnramifiedExponents": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0004.olean",
+      "olean_bytes": 72168,
+      "olean_sha256": "44266c75cddbb4f71d74c5392585b7460ca0be5e31e6e8d5b4545e1ac6b64bcf",
+      "source_sha256": "a1faa8c46f989d745e4863037178d501b76259a20ced56dd055e078fbf942433"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0005.olean",
+      "olean_bytes": 53312,
+      "olean_sha256": "ade75886f23c3b4be5c749ed892a98b90ce80def00ef2d464ad4cf556d9f916e",
+      "source_sha256": "7674b526b2d9845fb44474be39965daf662104b26ea3850804290b33ceb990ff"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_flat\\m_0006.olean",
+      "olean_bytes": 88720,
+      "olean_sha256": "f73b5e82ea72c4a71f8974d8b0f20aeefc05f6052f555635c5386a90e3325e04",
+      "source_sha256": "797a6b9654629bd13b769a6c9c1d7b164722e913b21d0958010eead98df5d054"
+    }
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "8ff9f92883955968228875ee6b084fc358f0808b02d07008978b847a62708b36",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

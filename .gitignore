@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.olean.*
+*.export
+__pycache__/
+*.pyc
+nanoda_*.json

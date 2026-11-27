@@ -1,0 +1,98 @@
+{
+  "clean_layer": {
+    "AlpogeHumanCore.TextbookCatalogue": {
+      "source_lines": 187,
+      "source_sha256": "5beff79af169764b4616b2d5f1d330888ce5b8a619e4d8f80abfcebf284bdf34",
+      "olean_sha256": "fdd3948bccb7fbe8802f4bb5d99a620c466409a6b9b03a9ece14a3a85aebb92d",
+      "lean_exit": 0,
+      "lean_sec": 0.786,
+      "lean_stdout": "",
+      "lean_stderr": "",
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 21.329
+    },
+    "AlpogeHumanCore.FormalismDecompressed": {
+      "source_lines": 373,
+      "source_sha256": "df9a4f4393d5d56ac2c0eeecea7d6478328b950ec787febbf674563649caae83",
+      "olean_sha256": "82a3aa339d1557fd8b09ed8cad8fe96eb798c77baf57961c6eeb22a745e86e09",
+      "lean_exit": 0,
+      "lean_sec": 11.863,
+      "lean_stdout": "",
+      "lean_stderr": "",
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 18.487
+    },
+    "AlpogeHumanCore.PrincipalReductionEngine": {
+      "source_lines": 158,
+      "source_sha256": "8a7cb8eddb11b821842771e7482a3f092fc0b09132b2b88c20433feda8ce82b7",
+      "olean_sha256": "6f959dca11718f9055f66b51ce1d3b23c74decfc866599bf2bc439e498503ab5",
+      "lean_exit": 0,
+      "lean_sec": 107.8,
+      "lean_stdout": "",
+      "lean_stderr": "",
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 31.499
+    },
+    "AlpogeHumanCore.RHAndSharpPrimes": {
+      "source_lines": 107,
+      "source_sha256": "181f0557f31fe9d0d232a29054054a960eecf0f506c247f99cc8b7516520adc4",
+      "olean_sha256": "53ca594e3f4a1bd83ac641eb0dfbbb2fb1e23e2bd52eb387a914fddc1cdd480e",
+      "lean_exit": 0,
+      "lean_sec": 18.779,
+      "lean_stdout": "'AlpogeHumanCore.humanCore_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_hSup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_chebyshevPsi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_chebyshevTheta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_primeCounting_sub_li_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_PNT_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.humanCore_short_interval_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "lean_stderr": "",
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 22.291
+    }
+  },
+  "grounded_layer": {
+    "AlpogeHumanCore.CertificateGrounding": {
+      "source_lines": 288,
+      "source_sha256": "7efcb348d6879ad53af379c01f4b3f43032ea65073a0d5cf1cfcdbef22f63b82",
+      "olean_sha256": "363ddac6a0e1e49a69f6c1faf791d482c317320255c1981ffe8817013a09e357",
+      "lean_exit": 0,
+      "lean_sec": 18.173,
+      "lean_stdout": "'AlpogeHumanCore.Grounded.grounded_unconditional_riemannHypothesis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_hSup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_chebyshevPsi_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_chebyshevTheta_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_primeCounting_sub_li_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_PNT_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeHumanCore.Grounded.grounded_unconditional_short_interval_prime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "lean_stderr": "",
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 119.827
+    }
+  },
+  "external_kernels": {
+    "export": {
+      "file": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalB_human_core\\AlpogeHumanCore_clean.export",
+      "bytes": 462364303,
+      "sha256": "628f48c2c7bb01bb0f170545f7e393ae31bbac1addfbea8e16026b4d349f8ab2",
+      "targets_count": 21,
+      "exit": 0,
+      "elapsed_sec": 26.129
+    },
+    "con_leche_verified": {
+      "exit": 0,
+      "elapsed_sec": 11.342,
+      "stdout": "con-leche: accepted 60878 declarations (--verified)",
+      "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+    },
+    "con_ron_verified": {
+      "exit": 0,
+      "elapsed_sec": 24.51,
+      "stdout": "con-ron: accepted 60878 declarations (--verified)",
+      "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "elapsed_sec": 40.772,
+      "stdout": "Checked 63076 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    }
+  },
+  "certificate_pins": {
+    "PrincipalSurface.olean_sha256": "9cccb28c90709f82e749c3849fd2e51bff54f4dc0204bde2dbc3d8c2344fae7a",
+    "PrincipalDirect.olean_sha256": "6360822bb57984cd3e9b2a6a4a075832a7ff5fbc04957f67c6704ed389116c85",
+    "PrincipalSupply.olean_sha256": "4faad6113dce9d5a896eafaa61587cc20713bf88789ef766c56ddd0182ece629"
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "37365576850c726655befd687748915f36d1b9e87e213a4222f2430f6c6bf501",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

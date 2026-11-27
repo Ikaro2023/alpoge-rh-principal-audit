@@ -1,0 +1,249 @@
+{
+  "mode": "live-PFCM-hironaka-stick",
+  "exit": 0,
+  "stack_wall_sec": 3896.7,
+  "baseline_receipt_sha256": "4c5af5de8292dcfe6e12ba5c9140b308015a0948a25f4b9b62eb6c54f3dc3a82",
+  "baseline_receipt_distributed_sha256": "96d2b52015d4cc637e161a632a707b802eeef2735569e091f1bb9ea5fe2f876f",
+  "baseline_setup_sha256": "9b504e9c6c488b2eb097003242359ce8e2c07372ff0e101f54369daa39c88ee0",
+  "reused_archive_modules_from_pfcm": 897,
+  "extra_archive_modules_compiled": 0,
+  "project_modules_compiled": [
+    "PrincipalThmBcOne",
+    "PrincipalDirect",
+    "PrincipalSupply",
+    "CutClosedRH"
+  ],
+  "cuts_applied": {
+    "P_UnitaryGroupThirdPlaceHypotheses_dead_fields_removed": [
+      "automorphicFormsFiniteGL",
+      "bernsteinUnitaryProductIrreducible",
+      "cheb",
+      "deRhamPotSemistable",
+      "depthZeroJacquetInjective",
+      "genericUnitaryDualGL",
+      "heckeLAdicParameterAbove",
+      "jacquetShalika",
+      "localGlobalAboveL",
+      "rayCharacterArtin",
+      "regularAlgebraicPurity",
+      "siegelEisensteinSimplePole",
+      "standardCosocleGL",
+      "unlinkedProductIrreducible"
+    ],
+    "F_ThetaLocalInputs_dead_fields_removed": [
+      "bernsteinUnitaryProductIrreducible",
+      "bernsteinZelevinskyFiniteness",
+      "borelCasselman",
+      "complexMultiplicationJSt",
+      "cuspTraceClass",
+      "cuspidalMirabolic",
+      "discreteSeriesCoverExists",
+      "discreteSeriesExists",
+      "discreteSeriesLowestKType",
+      "dixmierMalliavinFactorisation",
+      "flathFactorisation",
+      "formalDegreeCompactDual",
+      "gKGlobalisation",
+      "gLHoweDuality",
+      "greenSeriesSt",
+      "heckeLEntireAndNonzeroAtOne",
+      "heckeLPartialContinuation",
+      "hermitianHassePrinciple",
+      "hermitianLocalGlobal",
+      "holomorphicDiscreteSeries",
+      "idealInvariantsOneOrbitSt",
+      "kudlaSplittingSplitUnitary",
+      "linnik",
+      "logDerOne",
+      "metaplecticRepresentation",
+      "quadraticClassFieldTheory",
+      "radfordShufflePolynomial",
+      "rallisInnerProductConvergent",
+      "schurOrthogonalitySquareIntegrable",
+      "stoneVonNeumann",
+      "thetaRationalInvariance",
+      "weylBranching",
+      "zelevinskyPolynomialRing"
+    ],
+    "CM_LiteratureRankNHypothesis_cm_removed": true,
+    "Hironaka_leaves_1_2_eliminated": [
+      "resolutionCharZero",
+      "principalisationCharZero_closed"
+    ],
+    "Stickelberger_principal_bypass_C3": "C3Check.thmBcAtOne_of_psiBound (zero archive edits)"
+  },
+  "measured_live_delta_vs_pfcm_hsup": {
+    "pfcm_archive_and_project_constants": 1260117,
+    "stick_archive_and_project_constants": 1259895,
+    "marginal_delta_constants": -222
+  },
+  "validated_summary": {
+    "PrincipalSupply.hSup": {
+      "total_reachable_constants": 1473199,
+      "archive_and_project_constants": 1259895,
+      "archive_and_project_modules": 145601,
+      "checked_landmarks_count": 27,
+      "absent_landmarks_count": 27,
+      "stickBound_present": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AlpogeLiveCutPFCMStick.closedRH": {
+      "total_reachable_constants": 1473229,
+      "archive_and_project_constants": 1259895,
+      "archive_and_project_modules": 145601,
+      "checked_landmarks_count": 27,
+      "absent_landmarks_count": 27,
+      "stickBound_present": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "final_artifacts": {
+    "PrincipalThmBcOne": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka_stick\\ol\\PrincipalThmBcOne.olean",
+      "olean_bytes": 805752,
+      "olean_sha256": "203ce2d4bda9e88cad3b6e6a38a971c0827ffe75ac17feebf270b1cd19353a04",
+      "source_sha256": "98e05e86a5b20a7265cea77e7220e5aadad7b51be3291dbb97e85b13f2bbf331"
+    },
+    "PrincipalDirect": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka_stick\\ol\\PrincipalDirect.olean",
+      "olean_bytes": 526200,
+      "olean_sha256": "a6cf3b89f9afb56befc58179a31c3baf6b869fc5e00fcaad880c276c364b4c82",
+      "source_sha256": "ef83bc1d8fb51a4ecfcf562c26d25e1a3723e6830d15b672553a0e8df69be1d4"
+    },
+    "PrincipalSupply": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka_stick\\ol\\PrincipalSupply.olean",
+      "olean_bytes": 24792,
+      "olean_sha256": "0e1d065123b11d5ff57a9caf7357535397d60848cf60537f7b4effc61524b7e1",
+      "source_sha256": "a04b78f1978285d643f49eb1647f52c2ccd1ac11647693bd152fcb13ec984c22"
+    },
+    "CutClosedRH": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\cut_PFCM_hironaka_stick\\ol\\CutClosedRH.olean",
+      "olean_bytes": 10384,
+      "olean_sha256": "d333c5ee9aa8bf8dc5d556f8fa189162f9e6e8a357dd1a00ebc7842ca920b607",
+      "source_sha256": "213ecf5d4954922c342c19c1ba31a6a6cd3afe18f4c92a1351a7fa9833d8730f"
+    }
+  },
+  "live_kernel_audit": {
+    "main_module": "CutClosedRH",
+    "live_bfs": [
+      {
+        "total_reachable_modules": 151014,
+        "total_reachable_constants": 1473199,
+        "root": "PrincipalSupply.hSup",
+        "non_std_mathlib_constants": 1260209,
+        "landmark_present": {
+          "UpperTheory.V.thmBc_iff": false,
+          "UpperTheory.V.ThmBcFree": false,
+          "UpperTheory.V.ThmBc": false,
+          "UpperTheory.V.Odd.thmBcFree_of": false,
+          "UpperTheory.V.Odd.stickBound": false,
+          "UpperTheory.V.Odd.StickBound": false,
+          "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+          "UpperTheory.Lit.serreTateGoodReduction": false,
+          "UpperTheory.Lit.linnik": false,
+          "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+          "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+          "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+          "GlobalTheory.metaplecticRepresentation_holds": false,
+          "GlobalTheory.kudlaSplittingSplitUnitary": false,
+          "GlobalTheory.gkGlobalisation_holds": false,
+          "GlobalTheory.Published.weylBranching_holds": false,
+          "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+          "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+          "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+          "GlobalTheory.Published.StoneVonNeumann_holds": false,
+          "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+          "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+          "GlobalTheory.GaussManinTop.main": false,
+          "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+          "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+          "CompanionTheory.Mirab.cuspidalMirabolic": false
+        },
+        "checked_landmarks_count": 27,
+        "archive_and_project_modules": 145601,
+        "archive_and_project_constants": 1259895,
+        "absent_landmarks_count": 27
+      },
+      {
+        "total_reachable_modules": 151016,
+        "total_reachable_constants": 1473229,
+        "root": "AlpogeLiveCutPFCMStick.closedRH",
+        "non_std_mathlib_constants": 1260210,
+        "landmark_present": {
+          "UpperTheory.V.thmBc_iff": false,
+          "UpperTheory.V.ThmBcFree": false,
+          "UpperTheory.V.ThmBc": false,
+          "UpperTheory.V.Odd.thmBcFree_of": false,
+          "UpperTheory.V.Odd.stickBound": false,
+          "UpperTheory.V.Odd.StickBound": false,
+          "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+          "UpperTheory.Lit.serreTateGoodReduction": false,
+          "UpperTheory.Lit.linnik": false,
+          "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+          "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+          "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+          "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+          "GlobalTheory.metaplecticRepresentation_holds": false,
+          "GlobalTheory.kudlaSplittingSplitUnitary": false,
+          "GlobalTheory.gkGlobalisation_holds": false,
+          "GlobalTheory.Published.weylBranching_holds": false,
+          "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+          "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+          "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+          "GlobalTheory.Published.StoneVonNeumann_holds": false,
+          "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+          "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+          "GlobalTheory.GaussManinTop.main": false,
+          "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+          "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+          "CompanionTheory.Mirab.cuspidalMirabolic": false
+        },
+        "checked_landmarks_count": 27,
+        "archive_and_project_modules": 145601,
+        "archive_and_project_constants": 1259895,
+        "absent_landmarks_count": 27
+      }
+    ],
+    "kernel_addDeclCore": [
+      {
+        "theorem": "PrincipalSupply.hSup",
+        "accepted": true
+      },
+      {
+        "theorem": "AlpogeLiveCutPFCMStick.closedRH",
+        "accepted": true
+      }
+    ],
+    "axioms": [
+      {
+        "theorem": "PrincipalSupply.hSup",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "AlpogeLiveCutPFCMStick.closedRH",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "97e8e0ff464bf56b8d86ed159d3aaca2124918c60159488e516445f29ccc0f0b",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "module": "KLevelPAdicInterpolation",
+  "targets": [
+    "KLevelPAdicInterpolation.keyMinorDvdK",
+    "KLevelPAdicInterpolation.keyMinorDvdK_submatrix",
+    "KLevelPAdicInterpolation.vandermonde_ideal_dvdK",
+    "KLevelPAdicInterpolation.constLift_two_ideal_iff",
+    "KLevelPAdicInterpolation.kLevel_constLift_asymmetric",
+    "KLevelPAdicInterpolation.kLevel_constLift_of_pairwise_power",
+    "KLevelPAdicInterpolation.k3_pairwise_compatible_not_globally_liftable",
+    "KLevelPAdicInterpolation.k3_scaled_lift_exists"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 17.041,
+    "stdout": "'KLevelPAdicInterpolation.keyMinorDvdK' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.keyMinorDvdK_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.vandermonde_ideal_dvdK' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.constLift_two_ideal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.kLevel_constLift_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.kLevel_constLift_of_pairwise_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KLevelPAdicInterpolation.k3_pairwise_compatible_not_globally_liftable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'KLevelPAdicInterpolation.k3_scaled_lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 16.608,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 9.921,
+    "stdout": "<written to KLevelPAdicInterpolation.export>",
+    "stderr": "",
+    "bytes": 60002705,
+    "sha256": "4bf031daac0da708b4b50784e035a1273822ec9cf896e314737450a22acd7e10"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 1.683,
+    "stdout": "con-leche: accepted 12106 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 2.477,
+    "stdout": "con-ron: accepted 12106 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 2.279,
+    "stdout": "Checked 13067 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 288,
+  "source_sha256": "8964e032fe65d77dadcd178d148420b301487849d1f1311809186c1ec6501822",
+  "olean_sha256": "5fc665c34e81e354ee0ab654b8db038f719e5e7439ec149080054b6aaad87607",
+  "all_five_passed": true
+}

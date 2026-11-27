@@ -1,0 +1,62 @@
+{
+  "module": "SubPolyZetaDensityBarriers",
+  "targets": [
+    "SubPolyZetaDensityBarriers.superosc_choose_mul_sum",
+    "SubPolyZetaDensityBarriers.superoscPoly_coeff_eq",
+    "SubPolyZetaDensityBarriers.superoscPoly5_coeff_ne_zero",
+    "SubPolyZetaDensityBarriers.blockPoleCount_complete",
+    "SubPolyZetaDensityBarriers.original_superosc_quadratic_lower",
+    "SubPolyZetaDensityBarriers.strip_pole_modulus_le",
+    "SubPolyZetaDensityBarriers.original_block_recip_ge",
+    "SubPolyZetaDensityBarriers.original_superosc_recip_diverges",
+    "SubPolyZetaDensityBarriers.block_recip_le_of_carrier",
+    "SubPolyZetaDensityBarriers.sparse_carrier_pole_count_O_T_log_T",
+    "SubPolyZetaDensityBarriers.sparse_carrier_recip_summable",
+    "SubPolyZetaDensityBarriers.sparse_binomial_logarithmic_converse",
+    "SubPolyZetaDensityBarriers.sparse_binomial_superlog_impossible",
+    "SubPolyZetaDensityBarriers.trigPoly_nonneg_width_lt_pi_sum_inv",
+    "SubPolyZetaDensityBarriers.nonbinomial_bandlimited_log_barrier"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 22.943,
+    "stdout": "'SubPolyZetaDensityBarriers.superosc_choose_mul_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.superoscPoly_coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.superoscPoly5_coeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.blockPoleCount_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.original_superosc_quadratic_lower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SubPolyZetaDensityBarriers.strip_pole_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.original_block_recip_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.original_superosc_recip_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.block_recip_le_of_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.sparse_carrier_pole_count_O_T_log_T' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SubPolyZetaDensityBarriers.sparse_carrier_recip_summable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolyZetaDensityBarriers.sparse_binomial_logarithmic_converse' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SubPolyZetaDensityBarriers.sparse_binomial_superlog_impossible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SubPolyZetaDensityBarriers.trigPoly_nonneg_width_lt_pi_sum_inv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SubPolyZetaDensityBarriers.nonbinomial_bandlimited_log_barrier' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 79.561,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 61.085,
+    "stdout": "<written to SubPolyZetaDensityBarriers.export>",
+    "stderr": "",
+    "bytes": 156779964,
+    "sha256": "cc393109c9fcfeeaf719a55c76a2380af2e065df2ca7d727cdcbdfba6ea28413"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 3.998,
+    "stdout": "con-leche: accepted 26983 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 6.27,
+    "stdout": "con-ron: accepted 26983 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 10.004,
+    "stdout": "Checked 28464 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 858,
+  "source_sha256": "6b1a788d3076b1cde294546bae687ed7048be8195f083ae8e4ffac666bb279ac",
+  "olean_sha256": "a09a719a2cff1947cada274bcdc7236ac63e08796832c65aea8cfa114e54769f",
+  "all_five_passed": true
+}

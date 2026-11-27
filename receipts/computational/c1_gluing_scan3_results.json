@@ -1,0 +1,648 @@
+{
+ "runs": [
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(1, 1, 1, 1, 1)",
+   "K": 5,
+   "degrees": [
+    1,
+    3,
+    9,
+    27,
+    81
+   ],
+   "D_total": 121,
+   "rho_pairwise": {
+    "01": 1,
+    "02": 1,
+    "03": 1,
+    "04": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "23": 1,
+    "24": 1,
+    "34": 1
+   },
+   "nu_index_L": 10,
+   "nu_index_Lpair": 4,
+   "defect_delta_log_l_[Lpair:L]": 6,
+   "defect_exponent_t_(l^t Lpair in L)": 3,
+   "elem_div_exps_Z^K/L": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tau_true_(l^tau Z^K in L)": 4,
+   "wave2_uniform_bound_(K-1)*dmax": 4,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 4,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     81,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     27,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     9,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   ],
+   "seconds": 0.03,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(2, 2, 2, 2, 1)",
+   "K": 5,
+   "degrees": [
+    2,
+    6,
+    18,
+    54,
+    81
+   ],
+   "D_total": 161,
+   "rho_pairwise": {
+    "01": 2,
+    "02": 2,
+    "03": 2,
+    "04": 1,
+    "12": 2,
+    "13": 2,
+    "14": 1,
+    "23": 2,
+    "24": 1,
+    "34": 1
+   },
+   "nu_index_L": 16,
+   "nu_index_Lpair": 7,
+   "defect_delta_log_l_[Lpair:L]": 9,
+   "defect_exponent_t_(l^t Lpair in L)": 5,
+   "elem_div_exps_Z^K/L": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ],
+   "tau_true_(l^tau Z^K in L)": 7,
+   "wave2_uniform_bound_(K-1)*dmax": 8,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 7,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2187,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     243,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     27,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   ],
+   "seconds": 0.03,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    2,
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(2, 2, 2, 2, 2)",
+   "K": 5,
+   "degrees": [
+    2,
+    6,
+    18,
+    54,
+    162
+   ],
+   "D_total": 242,
+   "rho_pairwise": {
+    "01": 2,
+    "02": 2,
+    "03": 2,
+    "04": 2,
+    "12": 2,
+    "13": 2,
+    "14": 2,
+    "23": 2,
+    "24": 2,
+    "34": 2
+   },
+   "nu_index_L": 20,
+   "nu_index_Lpair": 8,
+   "defect_delta_log_l_[Lpair:L]": 12,
+   "defect_exponent_t_(l^t Lpair in L)": 6,
+   "elem_div_exps_Z^K/L": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "tau_true_(l^tau Z^K in L)": 8,
+   "wave2_uniform_bound_(K-1)*dmax": 8,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 8,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     6561,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     729,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     81,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     9
+    ]
+   ],
+   "seconds": 0.09,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(3, 3, 3, 3, 1)",
+   "K": 5,
+   "degrees": [
+    3,
+    9,
+    27,
+    81,
+    81
+   ],
+   "D_total": 201,
+   "rho_pairwise": {
+    "01": 3,
+    "02": 3,
+    "03": 3,
+    "04": 1,
+    "12": 3,
+    "13": 3,
+    "14": 1,
+    "23": 3,
+    "24": 1,
+    "34": 1
+   },
+   "nu_index_L": 22,
+   "nu_index_Lpair": 10,
+   "defect_delta_log_l_[Lpair:L]": 12,
+   "defect_exponent_t_(l^t Lpair in L)": 7,
+   "elem_div_exps_Z^K/L": [
+    0,
+    1,
+    4,
+    7,
+    10
+   ],
+   "tau_true_(l^tau Z^K in L)": 10,
+   "wave2_uniform_bound_(K-1)*dmax": 12,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 10,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     19683,
+     729,
+     27,
+     3
+    ],
+    [
+     0,
+     0,
+     2187,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     81,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     9
+    ]
+   ],
+   "seconds": 0.06,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    3,
+    3,
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(3, 3, 3, 3, 2)",
+   "K": 5,
+   "degrees": [
+    3,
+    9,
+    27,
+    81,
+    162
+   ],
+   "D_total": 282,
+   "rho_pairwise": {
+    "01": 3,
+    "02": 3,
+    "03": 3,
+    "04": 2,
+    "12": 3,
+    "13": 3,
+    "14": 2,
+    "23": 3,
+    "24": 2,
+    "34": 2
+   },
+   "nu_index_L": 26,
+   "nu_index_Lpair": 11,
+   "defect_delta_log_l_[Lpair:L]": 15,
+   "defect_exponent_t_(l^t Lpair in L)": 8,
+   "elem_div_exps_Z^K/L": [
+    0,
+    2,
+    5,
+    8,
+    11
+   ],
+   "tau_true_(l^tau Z^K in L)": 11,
+   "wave2_uniform_bound_(K-1)*dmax": 12,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 11,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     59049,
+     2187,
+     81,
+     18
+    ],
+    [
+     0,
+     0,
+     6561,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     243,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     27
+    ]
+   ],
+   "seconds": 0.15,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    3,
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "label": "phi l=3 s=(0, 1, 2, 3, 4) b=(3, 3, 3, 3, 3)",
+   "K": 5,
+   "degrees": [
+    3,
+    9,
+    27,
+    81,
+    243
+   ],
+   "D_total": 363,
+   "rho_pairwise": {
+    "01": 3,
+    "02": 3,
+    "03": 3,
+    "04": 3,
+    "12": 3,
+    "13": 3,
+    "14": 3,
+    "23": 3,
+    "24": 3,
+    "34": 3
+   },
+   "nu_index_L": 30,
+   "nu_index_Lpair": 12,
+   "defect_delta_log_l_[Lpair:L]": 18,
+   "defect_exponent_t_(l^t Lpair in L)": 9,
+   "elem_div_exps_Z^K/L": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "tau_true_(l^tau Z^K in L)": 12,
+   "wave2_uniform_bound_(K-1)*dmax": 12,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 12,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     531441,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     19683,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     729,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     27
+    ]
+   ],
+   "seconds": 0.31,
+   "family": "phi",
+   "l": 3,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "label": "phi l=5 s=(0, 1, 2, 3, 4) b=(1, 1, 1, 1, 1)",
+   "K": 5,
+   "degrees": [
+    1,
+    5,
+    25,
+    125,
+    625
+   ],
+   "D_total": 781,
+   "rho_pairwise": {
+    "01": 1,
+    "02": 1,
+    "03": 1,
+    "04": 1,
+    "12": 1,
+    "13": 1,
+    "14": 1,
+    "23": 1,
+    "24": 1,
+    "34": 1
+   },
+   "nu_index_L": 10,
+   "nu_index_Lpair": 4,
+   "defect_delta_log_l_[Lpair:L]": 6,
+   "defect_exponent_t_(l^t Lpair in L)": 3,
+   "elem_div_exps_Z^K/L": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "tau_true_(l^tau Z^K in L)": 4,
+   "wave2_uniform_bound_(K-1)*dmax": 4,
+   "wave2_asymmetric_bound_max_i_sum_j_rho": 4,
+   "L_basis": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     625,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     125,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     25,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     5
+    ]
+   ],
+   "seconds": 4.33,
+   "family": "phi",
+   "l": 5,
+   "s_levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "b_exps": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

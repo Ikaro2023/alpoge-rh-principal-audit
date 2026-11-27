@@ -1,0 +1,58 @@
+{
+  "module": "SubPolynomialWindowRH",
+  "targets": [
+    "AlpogeSubPolyWindows.trigPoly_almost_periodic",
+    "AlpogeSubPolyWindows.bohr_almost_periodic_of_uniform_approx",
+    "AlpogeSubPolyWindows.trigSeries_almost_periodic",
+    "AlpogeSubPolyWindows.bohr_positive_syndetic",
+    "AlpogeSubPolyWindows.attained_supremum_contradicts_subpoly_windows",
+    "AlpogeSubPolyWindows.gaussian_mills_tail_le",
+    "AlpogeSubPolyWindows.gaussian_beta_half_dichotomy",
+    "AlpogeSubPolyWindows.gaussian_two_mode_obstruction",
+    "AlpogeSubPolyWindows.short_constant_window_counterexample",
+    "AlpogeSubPolyWindows.superoscillation_exact_remainder",
+    "AlpogeSubPolyWindows.superoscillation_arc_bound"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 172.011,
+    "stdout": "'AlpogeSubPolyWindows.trigPoly_almost_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.bohr_almost_periodic_of_uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.trigSeries_almost_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.bohr_positive_syndetic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.attained_supremum_contradicts_subpoly_windows' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'AlpogeSubPolyWindows.gaussian_mills_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.gaussian_beta_half_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.gaussian_two_mode_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.short_constant_window_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.superoscillation_exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AlpogeSubPolyWindows.superoscillation_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 31.153,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 19.706,
+    "stdout": "<written to SubPolynomialWindowRH.export>",
+    "stderr": "",
+    "bytes": 213137234,
+    "sha256": "4e9ecd06f8c68189642efc5c1bd77dd53d42400ced241f84c97a186737fdf790"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 5.451,
+    "stdout": "con-leche: accepted 36387 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 9.979,
+    "stdout": "con-ron: accepted 36387 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 13.468,
+    "stdout": "Checked 38165 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 687,
+  "source_sha256": "c246b851efe8df41467a29dd8aeb00c9f394f5c013bb88ef0afed2f38193b448",
+  "olean_sha256": "1c12ea77643c268d492bb62f3546fac9a2bb876beb56a650e43ba410e4e863f0",
+  "all_five_passed": true
+}

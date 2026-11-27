@@ -1,0 +1,125 @@
+{
+  "mode": "slice-F-bench-15",
+  "exit": 0,
+  "slice_sec": 104.96,
+  "total_wall_sec": 107.77,
+  "compiled_modules": 15,
+  "full_F_archive_closure_modules": 489,
+  "slim_F_fields_removed_count": 33,
+  "slim_F_fields_removed": [
+    "bernsteinUnitaryProductIrreducible",
+    "bernsteinZelevinskyFiniteness",
+    "borelCasselman",
+    "complexMultiplicationJSt",
+    "cuspTraceClass",
+    "cuspidalMirabolic",
+    "discreteSeriesCoverExists",
+    "discreteSeriesExists",
+    "discreteSeriesLowestKType",
+    "dixmierMalliavinFactorisation",
+    "flathFactorisation",
+    "formalDegreeCompactDual",
+    "gKGlobalisation",
+    "gLHoweDuality",
+    "greenSeriesSt",
+    "heckeLEntireAndNonzeroAtOne",
+    "heckeLPartialContinuation",
+    "hermitianHassePrinciple",
+    "hermitianLocalGlobal",
+    "holomorphicDiscreteSeries",
+    "idealInvariantsOneOrbitSt",
+    "kudlaSplittingSplitUnitary",
+    "linnik",
+    "logDerOne",
+    "metaplecticRepresentation",
+    "quadraticClassFieldTheory",
+    "radfordShufflePolynomial",
+    "rallisInnerProductConvergent",
+    "schurOrthogonalitySquareIntegrable",
+    "stoneVonNeumann",
+    "thetaRationalInvariance",
+    "weylBranching",
+    "zelevinskyPolynomialRing"
+  ],
+  "outputs": {
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BernsteinUnitaryProductIrreducible": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0000.olean",
+      "olean_bytes": 32808,
+      "olean_sha256": "e84e424f6f116f5abfb70a256365f856514fe50d28dca0b8212e190d95ab7aa4"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.AdelicIntertwinerEqScalar": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0001.olean",
+      "olean_bytes": 509416,
+      "olean_sha256": "2cd89d642e925e5a3cb41bcb00f21959f8df964879ce6e3eb5970633f1200515"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ArchimedeanClassCountBound": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0002.olean",
+      "olean_bytes": 765352,
+      "olean_sha256": "bd99f2655fd90be52b16b26101598e036bc01762d3488b9fcede2d32fb2c11f6"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ArchimedeanTensorFactorUnfolding": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0003.olean",
+      "olean_bytes": 214264,
+      "olean_sha256": "daa9eafdc5516134bcdc2817d89735d8e0a0f8c89778fdb15686e9686244b7b8"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ArchimedeanTensorVolumeCoefficient": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0004.olean",
+      "olean_bytes": 111408,
+      "olean_sha256": "35f427885819a5cad1bd204219c6d6ccc201899b5ef17b55824f0b3469bdaea7"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.AverageIsTypeAtOtherPlaceTwist": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0005.olean",
+      "olean_bytes": 427936,
+      "olean_sha256": "571add08a879916cc7bb3c6668d62f58b996a82a348bf1576d57e26b4c19de6c"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.AverageIsTypeAtSamePlaceTwist": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0006.olean",
+      "olean_bytes": 969792,
+      "olean_sha256": "93d274c4d0623819af13e5123e771cc77a5de4800e3a2213e1bfca2c0ed44756"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomClassExistsFiniteReps": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0007.olean",
+      "olean_bytes": 81272,
+      "olean_sha256": "fd751a54775d36a42e4d82f4e150b659117866b51dbe9f2537b862c498210060"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomClassSumEqZeroOffFinite": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0008.olean",
+      "olean_bytes": 169040,
+      "olean_sha256": "7c4db0a046cbcb3cfcb75bcfd1b0b9f38d2e6a5189bcca4e5bf3167dc321ecf2"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomClassSumIntegralNeg": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0009.olean",
+      "olean_bytes": 660632,
+      "olean_sha256": "0adfa143388e8b27436c29a3e7f62437ba3d0936406ef776574fd8a077216645"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomConstantTransferAlongTower": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0010.olean",
+      "olean_bytes": 100816,
+      "olean_sha256": "f1ea36ce5b7b3c557564e69e18447a88e6e324e32d0d813f03d59e4fcef5aa70"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomFiniteLevelFixed": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0011.olean",
+      "olean_bytes": 218824,
+      "olean_sha256": "f4a1253274555cbb0bea7713f07d92999f4375c2e7019428bfc8ca40b7d09bb4"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomFormRightTranslateLevel": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0012.olean",
+      "olean_bytes": 307400,
+      "olean_sha256": "85c0eb4beff540da3d7d0d5b8e1971ec40c5df3a58e15cc7600d0279c72bb6cc"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomFourierCoeffHeisenbergExpansion": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0013.olean",
+      "olean_bytes": 1519888,
+      "olean_sha256": "416102b94f8b3d6868d7aa16c381a5b404628f5aed465927eb0e34b9a814243c"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BottomIntegralRationalLeft": {
+      "olean": "<WORKSTATION_HOME>\\.gemini\\antigravity\\scratch\\alpoge_breakthrough_20261125\\goalA_unconditional_cut\\live_cut_build\\ol_F_bench\\f_0014.olean",
+      "olean_bytes": 201768,
+      "olean_sha256": "5b299bbfc4902026846c002112b73f4a1e66d5f7245f6a0dc68ebdbed46c4b10"
+    }
+  },
+  "path_redaction": {
+    "original_raw_receipt_sha256": "969378ca320717a8925884802ee76f72c57d80c846bb14d10463606fdfdde416",
+    "note": "Replaced local Windows user-home prefix with <WORKSTATION_HOME> prior to v2.0.0 public release; all source/olean/export digests, exit codes, and counts are preserved verbatim."
+  }
+}

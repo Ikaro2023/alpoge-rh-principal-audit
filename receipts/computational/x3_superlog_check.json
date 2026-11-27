@@ -1,0 +1,51 @@
+{
+  "precision_bits": 512,
+  "finite_checks": [
+    {
+      "L": 2,
+      "exact_coefficient_identity": true,
+      "nonzero_frequencies": 11,
+      "one_minus_error_gt_half_exact": true,
+      "coefficient_l1_digits": 5
+    },
+    {
+      "L": 8,
+      "exact_coefficient_identity": true,
+      "nonzero_frequencies": 41,
+      "one_minus_error_gt_half_exact": true,
+      "coefficient_l1_digits": 21
+    },
+    {
+      "L": 80,
+      "exact_coefficient_identity": true,
+      "nonzero_frequencies": 401,
+      "one_minus_error_gt_half_exact": true,
+      "coefficient_l1_digits": 213,
+      "sinc_test_m": 6,
+      "lower_bound_arb": "[915127.37761753372039918920069895043545024572498413465709640301589705120380444682148048745613454793400466790113211044179610040502433796347675486276384291 +/- 4.92e-147]",
+      "twice_l1_exceeds_lower_bound_512bit": true
+    },
+    {
+      "L": 160,
+      "exact_coefficient_identity": true,
+      "nonzero_frequencies": 801,
+      "one_minus_error_gt_half_exact": true,
+      "coefficient_l1_digits": 427,
+      "sinc_test_m": 12,
+      "lower_bound_arb": "[1061241691300.18267816183064945233593705867582182864752170582456143482184844476560886075653278376117574267819669655691166264364620554606412387126170997221 +/- 8.75e-141]",
+      "twice_l1_exceeds_lower_bound_512bit": true
+    },
+    {
+      "L": 320,
+      "exact_coefficient_identity": true,
+      "nonzero_frequencies": 1601,
+      "one_minus_error_gt_half_exact": true,
+      "coefficient_l1_digits": 856,
+      "sinc_test_m": 25,
+      "lower_bound_arb": "[6566583272777197431874421.565358336585063419584359002957449610134302085537010055715791303734627713227154180982673482618737528762493922322662878756535593 +/- 5.47e-127]",
+      "twice_l1_exceeds_lower_bound_512bit": true
+    }
+  ],
+  "scope": "Exact integer/rational identities and Arb inequalities for listed blocks only; infinite theorems are hand proofs.",
+  "base_23pi_over_24_gt_one_512bit": true
+}
