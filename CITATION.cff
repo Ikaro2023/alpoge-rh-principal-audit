@@ -8,7 +8,7 @@ authors:
     affiliation: "Masaryk University, Brno, Czech Republic"
     email: "kadlecr@mail.muni.cz"
     orcid: "https://orcid.org/0009-0003-9245-8130"
-version: "2.2.0"
+version: "2.2.2"
 doi: "10.5281/zenodo.24555198"
 url: "https://doi.org/10.5281/zenodo.24555198"
 date-released: "2026-11-28"
@@ -26,7 +26,7 @@ preferred-citation:
   month: 11
   doi: "10.5281/zenodo.24555198"
   url: "https://doi.org/10.5281/zenodo.24555198"
-  notes: "Preprint v2.2.0 (CC BY 4.0) archived under all-versions Zenodo concept DOI 10.5281/zenodo.24555198 (superseding published Zenodo deposits v1.0.0 [10.5281/zenodo.24555199] and v1.1.0 [10.5281/zenodo.24558569], and subsuming GitHub tags v2.0.0 and v2.1.0); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
+  notes: "Preprint v2.2.2 (CC BY 4.0) archived under all-versions Zenodo concept DOI 10.5281/zenodo.24555198 (superseding published Zenodo deposits v1.0.0 [10.5281/zenodo.24555199] and v1.1.0 [10.5281/zenodo.24558569], and subsuming GitHub tags v2.0.0 and v2.1.0); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
 keywords:
   - "Lean 4"
   - "formal verification"
