@@ -1,5 +1,5 @@
 name = "AlpogeFiveCheckerRelease"
-version = "2.1.0"
+version = "2.2.0"
 
 [leanOptions]
 autoImplicit = false
@@ -13,7 +13,8 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 # Pinned Lean toolchain: leanprover/lean4:v4.33.1 (see lean-toolchain & lake-manifest.json).
 # After fetching Mathlib (`lake exe cache get && lake build Mathlib`), compile and verify
-# all 7 support + 8 core + 6 companion + 3 diagnostic modules in exact topological order via:
+# all 31 standalone modules (7 support + 8 core + 6 companion + 7 v2.2.0 upgrades + 3 diagnostics;
+# or pass `--baseline-only` for the 24 baseline v2.0.0 modules) in exact topological order via:
 #   python -B tools/reproduce_lean4.py --packages-dir .lake/packages
 # To verify the bundled live-cut patches, 27-file project layer, and 900+4 .olean manifests:
 #   python -B tools/live_cuts/run_live_cuts_repro.py --verify-bundle

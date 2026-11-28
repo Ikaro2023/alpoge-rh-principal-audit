@@ -1,0 +1,88 @@
+{
+  "slug": "T6_T6Growth",
+  "track": "T6",
+  "toolchain": "4.33.1",
+  "module": "T6Growth",
+  "source_path": "D:\\math_science_campaign_20261127\\T6_post_rh_s3_hecke\\T6Growth.lean",
+  "source_sha256": "7c3f6e775947c73d751dffe7cad8290746284b147481b337667ad216d2ab50cc",
+  "exported_targets": [
+    "T6Growth.quadratic_of_LSeriesSummable_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T21:11:14.496785+00:00",
+  "static_audit": {
+    "source_lines": 40,
+    "source_bytes": 1688,
+    "source_sha256": "7c3f6e775947c73d751dffe7cad8290746284b147481b337667ad216d2ab50cc",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 78.844,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "T6Growth.quadratic_of_LSeriesSummable_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 1,
+      "expected_count": 1,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "9ec032e2336205893f2992500ddaff31ca12f0ca94df5e718c0c62191a50c987",
+    "olean_bytes": 179312,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 40.287,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 97.596,
+    "bytes": 131248764,
+    "sha256": "ad53ea4684425f6471924f10aa6f75b71d102a672f959006085c83c06e912ffa",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 3.663,
+    "stdout": "con-leche: accepted 25270 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 6.574,
+    "stdout": "con-ron: accepted 25270 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 7.48,
+    "stdout": "Checked 26741 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T21:15:09.501991+00:00"
+}

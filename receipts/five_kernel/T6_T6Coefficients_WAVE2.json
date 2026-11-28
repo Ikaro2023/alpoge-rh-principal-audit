@@ -1,0 +1,189 @@
+{
+  "slug": "T6_T6Coefficients",
+  "track": "T6",
+  "toolchain": "4.33.1",
+  "module": "T6Coefficients",
+  "source_path": "D:\\math_science_campaign_20261127\\T6_post_rh_s3_hecke\\T6Coefficients.lean",
+  "source_sha256": "a02e1490f1c21130dac42c1b93ae915d1d8133722f30c06cc0c28d07301359a6",
+  "exported_targets": [
+    "T6Coefficients.coeff_mul_one_sub_X_pow",
+    "T6Coefficients.coeff_etaPartial",
+    "T6Coefficients.etaRow_stable",
+    "T6Coefficients.coeff_eta23Series_eq_partial",
+    "T6Coefficients.eta23Series_eq_eulerProduct",
+    "T6Coefficients.checkedPrimes_prime",
+    "T6Coefficients.eta23_prime_table",
+    "T6Coefficients.eta23_eq_roots_sub_one",
+    "T6Coefficients.quadraticEulerCoeff_inverse",
+    "T6Coefficients.artinEulerCoeff_multiplicative",
+    "T6Coefficients.artinEulerCoeff_prime_pow",
+    "T6Coefficients.eta23_eq_artinEulerCoeff",
+    "T6Coefficients.dedekindConvCoeff_divisor_sum",
+    "T6Coefficients.dedekindConvCoeff_prime_pow",
+    "T6Coefficients.dedekindConvCoeff_multiplicative",
+    "T6Coefficients.dedekindConvCoeff_coprime",
+    "T6Coefficients.dedekindConvCoeff_prime",
+    "T6Coefficients.dedekindConvCoeff_eq_one_add_eta23"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T21:15:09.515292+00:00",
+  "static_audit": {
+    "source_lines": 215,
+    "source_bytes": 9978,
+    "source_sha256": "a02e1490f1c21130dac42c1b93ae915d1d8133722f30c06cc0c28d07301359a6",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 76.512,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "T6Coefficients.coeff_mul_one_sub_X_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.coeff_etaPartial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.etaRow_stable": [
+          "propext",
+          "Quot.sound"
+        ],
+        "T6Coefficients.coeff_eta23Series_eq_partial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.eta23Series_eq_eulerProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.checkedPrimes_prime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.eta23_prime_table": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.eta23_eq_roots_sub_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.quadraticEulerCoeff_inverse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.artinEulerCoeff_multiplicative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.artinEulerCoeff_prime_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.eta23_eq_artinEulerCoeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_divisor_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_prime_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_multiplicative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_coprime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_prime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Coefficients.dedekindConvCoeff_eq_one_add_eta23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 18,
+      "expected_count": 18,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "6bf0999c8214bb87ae21d1164d77c7230f30906aa5dd5b1e06022f95f077d2cf",
+    "olean_bytes": 493056,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 66.865,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 8.619,
+    "bytes": 70000299,
+    "sha256": "ae16d035335199cee0454210197528f6e7e746660eefcfbe9797171a12e20c0c",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 75.864,
+    "stdout": "con-leche: accepted 15759 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 86.021,
+    "stdout": "con-ron: accepted 15759 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 58.173,
+    "stdout": "Checked 16871 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T21:21:21.833156+00:00"
+}

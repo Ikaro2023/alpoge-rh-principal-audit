@@ -1,0 +1,1632 @@
+{
+  "schema_version": 2,
+  "source_79c751e0_clusters": 60,
+  "expected_condensed_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "verified_git_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "grh_src_tree_sha256": "ece6228931590eecb9050a16e6811c7d74291433a71dc79cd71fefdda5edf68c",
+  "compact_src_tree_sha256": "fe45d18fe38a4f0f18b0f8914071f852dd16bfa88888bf285baa849bea12a1a3",
+  "grh_src_files": 803,
+  "grh_compact_src_files": 794,
+  "corpus_line_counts": {
+    "method": "LF-normalized files; non_comment_code_lines strips nested /- ... -/ and -- line comments respecting string literals",
+    "grh_src": {
+      "files": 803,
+      "raw_lines": 477124,
+      "nonblank_lines": 432527,
+      "non_comment_code_lines": 299902
+    },
+    "grh_compact_src": {
+      "files": 794,
+      "raw_lines": 112827,
+      "nonblank_lines": 95030,
+      "non_comment_code_lines": 76149
+    }
+  },
+  "totals_60_clusters": {
+    "ELIMINATED": 24,
+    "SUBSTITUTED": 21,
+    "SURVIVES": 15
+  },
+  "by_pillar": {
+    "Pillar1_RepTheoryLanglands": {
+      "ELIMINATED": 9,
+      "SUBSTITUTED": 7,
+      "SURVIVES": 7
+    },
+    "Pillar2_ArakelovBirationalGeo": {
+      "ELIMINATED": 9,
+      "SUBSTITUTED": 3
+    },
+    "Pillar3_GaloisPadicHodgeCFT": {
+      "ELIMINATED": 3,
+      "SUBSTITUTED": 5,
+      "SURVIVES": 1
+    },
+    "Pillar4_ThetaSiegelWeilDoubling": {
+      "SURVIVES": 5,
+      "SUBSTITUTED": 1,
+      "ELIMINATED": 2
+    },
+    "Pillar5_GaloisCohomologyDuality": {
+      "SUBSTITUTED": 5,
+      "SURVIVES": 2,
+      "ELIMINATED": 1
+    }
+  },
+  "dead16_summary": {
+    "SURVIVES_CONCEPT": 11,
+    "ELIMINATED_CONCEPT": 5
+  },
+  "landmarks_27_zero_hits_verified": 27,
+  "archive_wrappers_zero_hits_verified": 6,
+  "clusters": [
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_01_BernsteinZelevinskyFiniteness",
+      "description": "Bernstein-Zelevinsky finiteness & finite length of parabolic induction on GL_n(F)",
+      "leaves_79c": 4,
+      "dag_nodes_79c": 1668,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bBernsteinZelevinsky\\b|bernsteinZelevinsky|parabolic induction.*finite length",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated: no Bernstein-Zelevinsky finiteness or finite-length parabolic induction machinery."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_02_BernsteinZelevinskyGeometricLemma",
+      "description": "Bernstein-Zelevinsky geometric lemma & Jacquet filtration on GL_n(F)",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 151,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "geometricLemma|JacquetFiltration",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated: SphericalChainLemma.lean notes the statement classically follows from the BZ geometric lemma but proves it directly by hyperplane counting without BZ."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_03_ZelevinskySegmentClassification",
+      "description": "Zelevinsky classification of smooth irreps of GL_n(F) by multisegments & cosocles",
+      "leaves_79c": 5,
+      "dag_nodes_79c": 34,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/LocalGL/Iwahori/SphericalExponents.lean",
+        "Lib/LocalGL/Iwahori/SortedExponents.lean",
+        "Lib/LocalGL/Green/HallAlgebra.lean"
+      ],
+      "regex_pattern": "\\bZelevinsky\\b|multisegment|segmentRepresentation",
+      "grh_grep_hit_count": 4,
+      "compact_grep_hit_count": 1,
+      "grh_grep_sample": [
+        "Lib/LocalGL/Green/HallAlgebra.lean",
+        "Lib/LocalGL/Iwahori/SortedExponents.lean",
+        "Lib/LocalGL/Iwahori/SphericalExponents.lean",
+        "Lib/LocalGL/SphericalChainLemma.lean"
+      ],
+      "note": "Full multisegment classification eliminated; replaced by elementary direct special cases (sorted exponents, spherical-exponent criterion, and Hall-algebra Leibniz rule)."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_04_BernsteinTadicUnitaryDualGL",
+      "description": "Bernstein-Tadic generic unitary dual & irreducibility of unitary/unlinked parabolic products on GL_n",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 14522,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/LocalGL/SphericalChainLemma.lean",
+        "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean"
+      ],
+      "regex_pattern": "Tadi\u0107|\\bTadic\\b|SphericalChainLemma|spherical unitary dual",
+      "grh_grep_hit_count": 4,
+      "compact_grep_hit_count": 11,
+      "grh_grep_sample": [
+        "Lib/LocalGL/SphericalChainLemma.lean",
+        "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean",
+        "New/Congruences/FirstOrder/HeckeStrings.lean",
+        "New/Congruences/FirstOrder/TiedTraces.lean"
+      ],
+      "note": "Full generic unitary dual replaced by Tadic's spherical chain lemma for unramified unitary GL_N proved directly by hyperplane counting."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_05_LocalConverseGL",
+      "description": "Henniart / Jacquet-Piatetski-Shapiro-Shalika local converse theorem for GL_n",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 25,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "localConverse|\\bHenniart\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated; no local converse theorem needed without LLC surrogate."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_06_MoyPrasadDepthZero",
+      "description": "Moy-Prasad depth-zero Jacquet isomorphism, injectivity & supercuspidal support",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 9136,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/LocalGL/Iwahori/QuadraticRelation.lean",
+        "Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean"
+      ],
+      "regex_pattern": "Moy[\u2013-]Prasad|depth[- ]zero|depthZeroJacquet",
+      "grh_grep_hit_count": 2,
+      "compact_grep_hit_count": 5,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+        "Lib/LocalGL/Iwahori/QuadraticRelation.lean"
+      ],
+      "note": "General Moy-Prasad depth-zero theory replaced by explicit Iwahori-Hecke injectivity (QuadraticRelation.lean) and squarefree depth-zero local-global compatibility."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_07_BorelCasselmanIwahori",
+      "description": "Borel-Casselman Iwahori-spherical representation theory & Satake parameters",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 992,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/LocalGL/Iwahori/ParahoricStructure.lean",
+        "Lib/LocalGL/Iwahori/SphericalExponents.lean",
+        "Lib/LocalGL/Iwahori/HeckeDegrees.lean"
+      ],
+      "regex_pattern": "\\bCasselman\\b|\\bIwahori\\b",
+      "grh_grep_hit_count": 19,
+      "compact_grep_hit_count": 19,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean",
+        "Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean",
+        "Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+        "Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean",
+        "Lib/GaloisRep/Main/AllRanks.lean"
+      ],
+      "note": "Survives directly: Iwahori-Bruhat factorisation, Satake degrees, and Casselman exponents."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_08_RadfordShuffleAlgebra",
+      "description": "Radford polynomiality of shuffle algebras (for unramified Jacquet support)",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 182,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bRadford\\b|shuffleAlgebra",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated completely."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_09_GreenFiniteGLCharacters",
+      "description": "Green's character theory of GL_n(F_q) (cuspidal & regular characters)",
+      "leaves_79c": 4,
+      "dag_nodes_79c": 9941,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/LocalGL/Green/TauFunctions.lean",
+        "Lib/LocalGL/Green/CuspidalFunctions.lean",
+        "Lib/LocalGL/Shintani/LiftingGreenCharacters.lean"
+      ],
+      "regex_pattern": "Green.*characters|CuspidalFunctions|TauFunctions",
+      "grh_grep_hit_count": 15,
+      "compact_grep_hit_count": 13,
+      "grh_grep_sample": [
+        "Lib/Adelic/TraceFormula/CuspidalType.lean",
+        "Lib/GaloisRep/BaseChange/ShintaniLift.lean",
+        "Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean",
+        "Lib/General/Geometry/GaloisCovers.lean",
+        "Lib/LocalGL/Green/CuspidalFunctions.lean"
+      ],
+      "note": "Survives directly: Green's characters of GL_n(F_q), cuspidal functions, and Shintani lifting."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_10_BrauerChevalleyFiniteGroups",
+      "description": "Brauer degree-zero induction & Chevalley units theorem",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 2217,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "brauerDegreeZero|chevalleyUnits|\\bBrauerInduction\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated: CuspidalFunctions.lean explicitly states 'Brauer induction is not used here', CartanMap.lean explicitly avoids Brauer/Artin induction via parallel affine hyperplanes, and Chevalley units is absent."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_11_FlathRestrictedTensorProduct",
+      "description": "Flath's restricted tensor product theorem for irreducible admissible automorphic reps",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 22,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bFlath\\b|flathTensorProduct",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated; adelic automorphic forms handled directly via algebraic modular forms and finite-level spaces."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_12_HarishChandraFiniteAndAnalyticity",
+      "description": "Harish-Chandra finiteness, admissible (g,K)-modules, analyticity & K-finite vectors",
+      "leaves_79c": 4,
+      "dag_nodes_79c": 1438,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean"
+      ],
+      "regex_pattern": "analytic vectors|\\bNelson\\b",
+      "grh_grep_hit_count": 3,
+      "compact_grep_hit_count": 5,
+      "grh_grep_sample": [
+        "Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean",
+        "Lib/DiscreteSeries/Rigidity/KernelFixes.lean",
+        "New/Appendix/DiscreteSeries/Periods.lean"
+      ],
+      "note": "Full admissible (g,K)-module finiteness eliminated; Nelson analytic vectors used only for minimal K-type rigidity."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_13_CasselmanWallachGlobalization",
+      "description": "Casselman-Wallach smooth Frechet globalization theorem",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 3,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "CasselmanWallach|casselmanWallach|Fr\u00e9chet|\\bFrechet\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated completely."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_14_DixmierMalliavinFactorization",
+      "description": "Dixmier-Malliavin smooth convolution factorization theorem",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 1738,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bDixmier\\b|\\bMalliavin\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated completely."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_15_HarishChandraDiscreteSeries",
+      "description": "Harish-Chandra discrete series existence, classification, uniqueness & formal degrees",
+      "leaves_79c": 7,
+      "dag_nodes_79c": 27,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean",
+        "Lib/DiscreteSeries/Character/FormalDegree.lean",
+        "Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean"
+      ],
+      "regex_pattern": "Flensted|FormalDegree|discrete series",
+      "grh_grep_hit_count": 58,
+      "compact_grep_hit_count": 57,
+      "grh_grep_sample": [
+        "Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean",
+        "Lib/Adelic/AutomorphicForms/Basic.lean",
+        "Lib/Adelic/AutomorphicForms/Cuspidality.lean",
+        "Lib/Adelic/AutomorphicForms/RealConvolution.lean",
+        "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean"
+      ],
+      "note": "Survives directly: Flensted-Jensen c_lambda, lowest K-type rigidity, and Harish-Chandra formal degree."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_16_SchurOrthogonalityL2",
+      "description": "Schur orthogonality relations for square-integrable representations",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 2351,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "New/Spanning/Bessel/SchurBound.lean",
+        "Lib/DiscreteSeries/Bessel/SchurBound.lean"
+      ],
+      "regex_pattern": "Schur.*orthogonality|SchurBound",
+      "grh_grep_hit_count": 23,
+      "compact_grep_hit_count": 20,
+      "grh_grep_sample": [
+        "Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean",
+        "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+        "Lib/DiscreteSeries/Bessel/SchurBound.lean",
+        "Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean",
+        "Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean"
+      ],
+      "note": "Survives directly: Harish-Chandra/Schur orthogonality relations for discrete series."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_17_HarishChandraCuspRapidDecay",
+      "description": "Harish-Chandra rapid decay, boundedness & Sobolev bounds for cusp forms",
+      "leaves_79c": 5,
+      "dag_nodes_79c": 24405,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/Adelic/AutomorphicForms/Basic.lean",
+        "Lib/Adelic/AutomorphicForms/Cuspidality.lean",
+        "Lib/DiscreteSeries/CuspKernel.lean"
+      ],
+      "regex_pattern": "rapid decay|Cuspidality|CuspKernel",
+      "grh_grep_hit_count": 39,
+      "compact_grep_hit_count": 62,
+      "grh_grep_sample": [
+        "Lib/Adelic/AutomorphicForms/Basic.lean",
+        "Lib/Adelic/AutomorphicForms/Cuspidality.lean",
+        "Lib/Adelic/AutomorphicForms/RealConvolution.lean",
+        "Lib/Adelic/AutomorphicForms/UnipotentRadical.lean",
+        "Lib/Adelic/Reduction/FirstMinimumShortBases.lean"
+      ],
+      "note": "Survives directly: cusp kernels, rapid decay on adelic unitary groups, and finite dimensionality."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_18_JacquetShalikaAndMultiplicityOne",
+      "description": "Jacquet-Shalika L-function rigidity & strong multiplicity one on GL_n",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 6232,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "JacquetShalika|jacquetShalika|MultiplicityOne",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "Eliminated; replaced by explicit simple trace formula comparison (Lib/Adelic/TraceFormula/TraceComparison)."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_19_ArthurClozelBaseChange",
+      "description": "Arthur-Clozel / Labesse isobaric base change to GL_n & definite unitary groups",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 3,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean",
+        "Lib/Adelic/TraceFormula/TraceComparison.lean",
+        "New/Spanning/Multiplicities/EqualMultiplicities.lean"
+      ],
+      "regex_pattern": "\\bLabesse\\b|Arthur.*Clozel|PrimeDegreeTransfer",
+      "grh_grep_hit_count": 15,
+      "compact_grep_hit_count": 6,
+      "grh_grep_sample": [
+        "Lib/Adelic/TraceFormula/TraceComparison.lean",
+        "Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean",
+        "Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean",
+        "Lib/GaloisRep/BaseChange/Defs.lean",
+        "Lib/GaloisRep/BaseChange/GlobalRoot.lean"
+      ],
+      "note": "Full Arthur-Clozel isobaric base change to GL_n replaced by cyclic prime-degree weak U(n)->U(n) transfer (PrimeDegreeTransfer.lean explicitly notes it replaces base change to GL_n)."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_20_StrongApproximationSU",
+      "description": "Kneser-Platonov strong approximation for simply connected SU(n)",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 4027,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/Adelic/Unitary/WeakApproximation.lean",
+        "Lib/SiegelWeil/Formula/StrongApproximation.lean"
+      ],
+      "regex_pattern": "WeakApproximation|StrongApproximation",
+      "grh_grep_hit_count": 9,
+      "compact_grep_hit_count": 1,
+      "grh_grep_sample": [
+        "Lib/Adelic/Adeles/StrongApproximation.lean",
+        "Lib/Adelic/Reduction/FiniteVolume.lean",
+        "Lib/Adelic/Unitary/Defs.lean",
+        "Lib/Adelic/Unitary/RationalPoints.lean",
+        "Lib/ClassField/Places/Ideles.lean"
+      ],
+      "note": "Replaced by weak approximation for unitary groups and weak strong approximation with a hyperbolic plane."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_21_HasseNormAndLandherr",
+      "description": "Hasse norm theorem, Landherr classification & Hermitian Hasse principle",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 2919,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/Adelic/Landherr.lean",
+        "Lib/ClassField/Global/AlbertBrauerHasseNoether.lean"
+      ],
+      "regex_pattern": "\\bLandherr\\b|AlbertBrauerHasseNoether",
+      "grh_grep_hit_count": 14,
+      "compact_grep_hit_count": 11,
+      "grh_grep_sample": [
+        "Lib/Adelic/Landherr.lean",
+        "Lib/Adelic/TraceFormula/TraceComparison.lean",
+        "Lib/Adelic/Witt/IwasawaDecomposition.lean",
+        "Lib/ClassField/Global/ArtinMap.lean",
+        "Lib/ClassField/Global/ArtinReciprocity.lean"
+      ],
+      "note": "Survives directly: Landherr's Hasse principle for Hermitian forms and ABHN/Hasse norm."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_22_HeckeTateLFunctions",
+      "description": "Hecke-Tate meromorphic continuation, functional equation & nonvanishing at s = 1",
+      "leaves_79c": 4,
+      "dag_nodes_79c": 12394,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/ClassField/HeckeL/ContinuationAtOne.lean",
+        "Lib/SiegelWeil/Tower/FunctionalEquation.lean"
+      ],
+      "regex_pattern": "ContinuationAtOne|FunctionalEquation|Tate.*thesis",
+      "grh_grep_hit_count": 14,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [
+        "Lib/Adelic/Adeles/StrongApproximation.lean",
+        "Lib/ClassField/Avatar/HeckeBaseChange.lean",
+        "Lib/ClassField/Global/AlbertBrauerHasseNoether.lean",
+        "Lib/ClassField/HeckeL/ContinuationAtOne.lean",
+        "Lib/ClassField/HeckeL/EulerProduct.lean"
+      ],
+      "note": "Survives directly: Tate's thesis functional equation and Hecke L-function continuation/nonvanishing at s=1."
+    },
+    {
+      "pillar": "Pillar1_RepTheoryLanglands",
+      "id": "T1_23_HeckeLAdicCharacterAndAlcove",
+      "description": "Weil-Hecke algebraic l-adic Galois characters & highest-weight alcove induction",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 1371,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/Avatar/LocalGlobalCompatibility.lean",
+        "Lib/ClassField/Global/CMSplittingCharacters.lean"
+      ],
+      "regex_pattern": "LocalGlobalCompatibility|CMSplittingCharacters",
+      "grh_grep_hit_count": 19,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [
+        "Lib/Adelic/Adeles/LocalFactors.lean",
+        "Lib/Adelic/Landherr.lean",
+        "Lib/Adelic/TraceFormula/ChangingSigns.lean",
+        "Lib/ClassField/Avatar/HeckeBaseChange.lean",
+        "Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean"
+      ],
+      "note": "l-adic avatars of algebraic Hecke characters survive directly; lowest-alcove modular induction is eliminated."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_01_HironakaResolutionPrincipalisation",
+      "description": "Hironaka's characteristic-zero resolution of singularities & embedded principalization",
+      "leaves_79c": 4,
+      "dag_nodes_79c": 3466,
+      "audit_79c_flag": "flagged_partial_cut_2of4",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bHironaka\\b|ResolutionOfSingularities|principalis|principaliz|\\bResK\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "COMPLETELY ELIMINATED (0 hits). Static DAG audit flagged 2/4 Hironaka entry leaves redundant & removed them; condensation eliminated the entire Arakelov/Hironaka height tower."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_02_ToroidalCompactificationPEL",
+      "description": "Ash-Mumford-Rapoport-Tai / Lan smooth toroidal compactifications of PEL/Siegel Shimura varieties",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 7789,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "toroidal|Compactification|Ash.*Mumford",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED: integral PEL Kuga-Sato models built analytically via Mumford theta-null embeddings without toroidal compactification."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_03_SerreGAGAAndFormalAlgebraisation",
+      "description": "Serre GAGA (holomorphic vs algebraic sections) & Grothendieck formal algebraisation (GFGA)",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 13966,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bGAGA\\b|formalAlgebraisation|Grothendieck.*formal",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED: replaced by direct Mumford theta-function normal generation & arc extension."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_04_MoriwakiArithmeticHilbertSamuel",
+      "description": "Moriwaki / Gillet-Soule arithmetic Hilbert-Samuel & arithmetic bigness criterion",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 20,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bMoriwaki\\b|HilbertSamuel|Gillet.*Soule|\\bArakelov\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED: entire Arakelov arithmetic Hilbert-Samuel tower replaced by adelic twisted lattices (Bost/Laurent)."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_05_NefRiemannRochAndNumerics",
+      "description": "Asymptotic Riemann-Roch & intersection numerics for nef line bundles",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 10159,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "nefRR|nefNumerics|chernDegreeComplex",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED together with the Arakelov height tower."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_06_PoincareLelongAndChernWeil",
+      "description": "Poincare-Lelong equation & Mumford good-metric Chern-Weil theory on toroidal compactifications",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 37,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "PoincareLelong|poincareLelong|ChernWeil|goodChernWeil",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED together with the Arakelov height tower."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_07_NadelVanishingAndPointSeparation",
+      "description": "Nadel multiplier-ideal vanishing & Angehrn-Siu log-canonical point separation",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 12,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bNadel\\b|\\bAngehrn\\b|nonKlt",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED together with the Arakelov height tower."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_08_OhsawaTakegoshiL2Extension",
+      "description": "Ohsawa-Takegoshi / Demailly L^2 extension theorem for log-canonical centers",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 2025,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bOhsawa\\b|\\bTakegoshi\\b|l2Extension",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED together with the Arakelov height tower."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_09_ChowFormExistence",
+      "description": "Chow forms of projective subvarieties & Northcott/height counting",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 395,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "chowForm|ChowForm|htCard",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED; replaced by direct Siegel's lemma / Bombieri-Vaaler lattice height counting."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_10_AbelianSchemeDualityAndPolarisation",
+      "description": "Dual abelian schemes, principal polarisation uniqueness, and multiplication-by-n isogenies",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 890,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/Shimura/AbelianScheme/IsogenyFlatness.lean",
+        "Lib/Shimura/IntegralModel/UniversalFamily.lean",
+        "Lib/Shimura/ThetaModuli/UniversalFamily.lean"
+      ],
+      "regex_pattern": "IsogenyFlatness|ThetaModuli|ArcExtension",
+      "grh_grep_hit_count": 21,
+      "compact_grep_hit_count": 10,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/Main/SeedRepresentation.lean",
+        "Lib/General/Geometry/GeometricPoints.lean",
+        "Lib/Shimura/AbelianScheme/Basic.lean",
+        "Lib/Shimura/AbelianScheme/Pairings.lean",
+        "Lib/Shimura/AbelianScheme/TangentCoordinates.lean"
+      ],
+      "note": "General dual abelian scheme theory replaced by concrete theta-null polarised abelian schemes over Shimura varieties."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_11_GrothendieckSemistableReduction",
+      "description": "Grothendieck semistable reduction, semi-abelian hom extension & Lie seminegativity",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 1620,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/Shimura/GoodReduction/MultiplicativeNorm.lean",
+        "Lib/Shimura/ArcExtension.lean"
+      ],
+      "regex_pattern": "GoodReduction|ArcExtension",
+      "grh_grep_hit_count": 17,
+      "compact_grep_hit_count": 13,
+      "grh_grep_sample": [
+        "Lib/CM/ConjugateCurve.lean",
+        "Lib/CM/FiniteLattices.lean",
+        "Lib/CM/GoodReduction.lean",
+        "Lib/CM/Integrality/TorsionValues.lean",
+        "Lib/Shimura/ArcExtension.lean"
+      ],
+      "note": "Full Grothendieck semistable reduction eliminated; replaced by analytic good reduction of unitary PEL abelian varieties without toric degeneration (after Lan/Kottwitz/Serre-Tate)."
+    },
+    {
+      "pillar": "Pillar2_ArakelovBirationalGeo",
+      "id": "T2_12_AbelianDeRhamAndGrothendieckDeformation",
+      "description": "De Rham cohomology of abelian schemes & Grothendieck-Messing first-order deformation theory",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 62,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/Shimura/Deformation/TangentBound.lean",
+        "Lib/Cohomology/Hodge/FixedPointFormula.lean"
+      ],
+      "regex_pattern": "TangentBound|Serre[\u2013-]Tate|Drinfeld.*lemma",
+      "grh_grep_hit_count": 4,
+      "compact_grep_hit_count": 4,
+      "grh_grep_sample": [
+        "Lib/Shimura/CongruenceRelation/KernelReduction.lean",
+        "Lib/Shimura/Deformation/TangentBound.lean",
+        "Lib/Shimura/Deformation/TangentCount.lean",
+        "Lib/Shimura/ThetaModuli/UniversalFamily.lean"
+      ],
+      "note": "Grothendieck-Messing crystal deformation replaced by Serre-Tate/Lubin-Tate tangent parameter bound (<= n-1) and Hodge cohomology."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_01_LocalLanglandsGLn",
+      "description": "Harris-Taylor / Henniart / Scholze local Langlands correspondence for GL_n (RecTExists)",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 6987,
+      "audit_79c_flag": "calibrated_surrogate",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "recTExists|LocalLanglands|\\bHenniart\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED: LabelCompatibility.lean explicitly proves tame/Iwahori local-global compatibility 'without the local Langlands correspondence'; the RecTExists surrogate calibrated in Table 10 is gone."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_02_BhattScholzePrismaticCrystalline",
+      "description": "Bhatt-Scholze integral p-adic Hodge theory & prismatic Dieudonne-Hodge equivalence",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 25505,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/PadicComparison/Crystalline/ComparisonMap.lean",
+        "Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean",
+        "Lib/PadicComparison/HodgeTate/PeriodMap.lean"
+      ],
+      "regex_pattern": "Bhatt[\u2013-]Morrow[\u2013-]Scholze|ComparisonMap|PeriodMatrixFrame",
+      "grh_grep_hit_count": 21,
+      "compact_grep_hit_count": 12,
+      "grh_grep_sample": [
+        "Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean",
+        "Lib/PadicComparison/CrystallineFrobenius.lean",
+        "Lib/PadicComparison/Descent/TestCategory.lean",
+        "Lib/PadicHodge/Crystalline/Basic.lean",
+        "Lib/PadicHodge/Crystalline/Regularity.lean"
+      ],
+      "note": "Full prismatic Dieudonne-Hodge equivalence eliminated; ComparisonMap.lean explicitly notes only crystallinity on p-adic test rings (no filtration, no identification with crystalline cohomology) alongside Kisin modules."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_03_FontaineBergerPadicHodge",
+      "description": "Fontaine B_cris admissibility, Berger de Rham -> potentially semistable, & Fargues exact sequence",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 9,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean",
+        "Lib/PadicHodge/Crystalline/Regularity.lean",
+        "Lib/PadicHodge/Limit/TraceLimit.lean"
+      ],
+      "regex_pattern": "\\bFontaine\\b|\\bBerger\\b|DeRhamPeriods|TraceLimit",
+      "grh_grep_hit_count": 32,
+      "compact_grep_hit_count": 20,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/Main/AllRanks.lean",
+        "Lib/GaloisRep/Main/CuspidalTypes.lean",
+        "Lib/GaloisRep/Main/LocalConditions.lean",
+        "Lib/GaloisRep/Main/SplitCase.lean",
+        "Lib/PadicComparison/Crystalline/ComparisonMap.lean"
+      ],
+      "note": "Fontaine period rings and Berger/T. Liu crystalline limits survive, while Berger's de Rham -> potentially semistable theorem and Fargues exact sequence are absent (killing polynomials substitute for Weil-Deligne)."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_04_ClozelPurityAndCohomological",
+      "description": "Clozel purity & cohomological automorphic representations on GL_n",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 10,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "ClozelPurity|clozelPurity|clozelCohomological",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED as a standalone input; Galois representations attached directly via Chenevier-Harris / Labesse / Shimura variety cohomology."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_05_GlobalArtinReciprocityAndRayClass",
+      "description": "Global Artin reciprocity & existence of ray class fields",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 232,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/ClassField/Global/ArtinReciprocity.lean",
+        "Lib/ClassField/Global/ExistenceTheorem.lean",
+        "Lib/ClassField/Local/ArtinMap.lean"
+      ],
+      "regex_pattern": "ArtinReciprocity|ExistenceTheorem|ArtinMap",
+      "grh_grep_hit_count": 24,
+      "compact_grep_hit_count": 19,
+      "grh_grep_sample": [
+        "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+        "Lib/ClassField/Global/AlbertBrauerHasseNoether.lean",
+        "Lib/ClassField/Global/ArtinMap.lean",
+        "Lib/ClassField/Global/ArtinReciprocity.lean",
+        "Lib/ClassField/Global/CMSplittingCharacters.lean"
+      ],
+      "note": "Survives directly: full local and global class field theory (ABHN, Artin reciprocity, existence)."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_06_ChebotarevDensity",
+      "description": "Chebotarev density theorem (degree-one primes & twisted Frobenius equidistribution)",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 14469,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/Global/Chebotarev.lean"
+      ],
+      "regex_pattern": "\\bChebotarev\\b",
+      "grh_grep_hit_count": 11,
+      "compact_grep_hit_count": 11,
+      "grh_grep_sample": [
+        "Lib/ClassField/Global/ArtinReciprocity.lean",
+        "Lib/ClassField/Global/Chebotarev.lean",
+        "Lib/ClassField/GreenbergWiles/RelationsModL.lean",
+        "Lib/ClassField/GreenbergWiles/SelmerRelations.lean",
+        "Lib/ClassField/Grunwald.lean"
+      ],
+      "note": "Narrowed to qualitative existence form (lemma New.chebotarev in Lib/ClassField/Global/Chebotarev.lean: density of degree-one Frobenii in Gal(Omega/K) via Deuring reduction, explicitly with no quantitative density value)."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_07_MainTheoremCMAndClassFieldTheory",
+      "description": "Shimura-Taniyama main theorem of CM, Hilbert class field via j-invariants, Weber ray fields & good reduction",
+      "leaves_79c": 5,
+      "dag_nodes_79c": 22921,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/CM/ChowlaSelberg.lean",
+        "Lib/CM/GoodReduction.lean",
+        "Lib/CM/Integrality/TorsionValues.lean",
+        "Lib/CM/Integrality/IntegralSections.lean"
+      ],
+      "regex_pattern": "ChowlaSelberg|\\bWeber\\b|IntegralSections",
+      "grh_grep_hit_count": 16,
+      "compact_grep_hit_count": 8,
+      "grh_grep_sample": [
+        "Lib/CM/ChowlaSelberg.lean",
+        "Lib/CM/ConjugateCurve.lean",
+        "Lib/CM/GoodReduction.lean",
+        "Lib/CM/Integrality/Doubling.lean",
+        "Lib/CM/Integrality/IsogenyIntegrality.lean"
+      ],
+      "note": "Narrowed to elliptic CM without Shimura reciprocity (grh/INDEX.md explicitly labels Lib/CM/ChowlaSelberg 'main theorem of complex multiplication for elliptic curves, without the reciprocity law'), together with Weber/Siegel units, Chowla-Selberg, and integral theta sections."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_08_DeligneRibetPAdicLValues",
+      "description": "Deligne-Ribet integrality congruences for special values of totally real partial zeta functions",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 11099,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "New/Congruences/Selmer/ClassSums.lean",
+        "Lib/Cyclotomic/Voronoi.lean"
+      ],
+      "regex_pattern": "DeligneRibet|\\bVoronoi\\b|Katz.*p-adic L-functions",
+      "grh_grep_hit_count": 4,
+      "compact_grep_hit_count": 4,
+      "grh_grep_sample": [
+        "Lib/Cyclotomic/OddSha.lean",
+        "Lib/Cyclotomic/Voronoi.lean",
+        "Lib/GaloisRep/Main/SelmerModules.lean",
+        "New/UpperBound/Kernels/JetConjugatesAndBounds.lean"
+      ],
+      "note": "Deligne-Ribet replaced by Katz CM p-adic L-value theta elements (Bertolini-Darmon/Chida-Hsieh) and Voronoi congruence."
+    },
+    {
+      "pillar": "Pillar3_GaloisPadicHodgeCFT",
+      "id": "T3_09_GelfandKazhdanContragredient",
+      "description": "Gelfand-Kazhdan contragredient duality & algebraic Weil-Deligne characters",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 21,
+      "audit_79c_flag": "flagged_partial_cut_1dead",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "GelfandKazhdan|gelfandKazhdan",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED (dead GKD leaf already cut in Stage 1; remaining contragredient wrapper absent)."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_01_WeilRepresentationUnitaryPairs",
+      "description": "Weil / oscillator representation for unitary dual pairs (local & real metaplectic)",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 659,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/Weil/Construction/WeilOperators.lean",
+        "Lib/Weil/MixedModel/ThetaInvariance.lean",
+        "Lib/Weil/Fock/OscillatorPair.lean"
+      ],
+      "regex_pattern": "WeilOperators|ThetaInvariance|OscillatorPair",
+      "grh_grep_hit_count": 15,
+      "compact_grep_hit_count": 16,
+      "grh_grep_sample": [
+        "Lib/DiscreteSeries/Theta/LocalCorrespondence.lean",
+        "Lib/SiegelWeil/Reproduction.lean",
+        "Lib/Weil/Construction/CanonicalTheta.lean",
+        "Lib/Weil/Construction/FiniteCocycle.lean",
+        "Lib/Weil/Construction/HeisenbergModel.lean"
+      ],
+      "note": "Survives directly: adelic Weil representation, mixed/Fock models, and invariant theta functional."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_02_HoweDualityRealAndGL",
+      "description": "Howe duality for real reductive dual pairs & GL dual pairs",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 22405,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/DiscreteSeries/Theta/LocalCorrespondence.lean",
+        "Lib/Weil/Unramified/HeckeTransfer.lean",
+        "Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean"
+      ],
+      "regex_pattern": "LocalCorrespondence|HeckeTransfer|\\bHowe\\b",
+      "grh_grep_hit_count": 15,
+      "compact_grep_hit_count": 12,
+      "grh_grep_sample": [
+        "Lib/DiscreteSeries/Rigidity/KernelFixes.lean",
+        "Lib/DiscreteSeries/Theta/CasimirComparison.lean",
+        "Lib/DiscreteSeries/Theta/FockDualPair.lean",
+        "Lib/DiscreteSeries/Theta/FockJointHarmonics.lean",
+        "Lib/DiscreteSeries/Theta/LocalCorrespondence.lean"
+      ],
+      "note": "Full Howe duality replaced by real discrete-series joint-harmonics theta correspondence, unramified GL_n Hecke transfer, and Rallis tower property."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_03_SiegelWeilUnitaryConvergent",
+      "description": "Kudla-Rallis / Ichino convergent Siegel-Weil formula & Schrodinger model for unitary dual pairs",
+      "leaves_79c": 6,
+      "dag_nodes_79c": 169,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/SiegelWeil/Formula/WeilRange.lean",
+        "Lib/SiegelWeil/OneVector/SiegelClassSum.lean",
+        "Lib/SiegelWeil/RallisInner/Doubling.lean"
+      ],
+      "regex_pattern": "WeilRange|SiegelClassSum|RallisInner",
+      "grh_grep_hit_count": 20,
+      "compact_grep_hit_count": 5,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/Main/ThetaLift.lean",
+        "Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean",
+        "Lib/SiegelWeil/Mass.lean",
+        "Lib/SiegelWeil/OneVector/ClassGaussSums.lean",
+        "Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean"
+      ],
+      "note": "Survives directly: convergent unitary Siegel-Weil formula, Siegel class sums, and Rallis inner product formula."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_04_SiegelReductionUnitary",
+      "description": "Borel-Harish-Chandra Siegel fundamental domains for unitary groups",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 3,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/SiegelWeil/Formula/WeilRange.lean",
+        "Lib/Adelic/Reduction/FiniteVolume.lean"
+      ],
+      "regex_pattern": "Siegel sets|FiniteVolume|Adelic\\.Reduction",
+      "grh_grep_hit_count": 20,
+      "compact_grep_hit_count": 18,
+      "grh_grep_sample": [
+        "Lib/Adelic/AutomorphicForms/Basic.lean",
+        "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+        "Lib/Adelic/Reduction/DefiniteClassSums.lean",
+        "Lib/Adelic/Reduction/FiniteVolume.lean",
+        "Lib/Adelic/Reduction/FirstMinimumShortBases.lean"
+      ],
+      "note": "Survives directly: adelic reduction theory, finite covolume, and existence of Siegel sets for unitary groups."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_05_SiegelEisensteinContinuation",
+      "description": "Langlands meromorphic continuation of Siegel Eisenstein series & boundary/doubling limits",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 157,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "siegelEisenstein|SiegelEisenstein",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED: Siegel Eisenstein meromorphic continuation & boundary limits bypassed; convergent Weil-range doubling suffices."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_06_UnramifiedDoublingGL",
+      "description": "Piatetski-Shapiro-Rallis unramified doubling zeta integral computation",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 7066,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/SiegelWeil/RallisInner/Doubling.lean",
+        "Lib/SiegelWeil/RallisInner/SharpData.lean",
+        "Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean"
+      ],
+      "regex_pattern": "SiegelWeil\\.RallisInner|RallisSeries|rallisInner",
+      "grh_grep_hit_count": 12,
+      "compact_grep_hit_count": 5,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/Main/ThetaLift.lean",
+        "Lib/SiegelWeil/NeighbourLattices.lean",
+        "Lib/SiegelWeil/RallisInner/SharpData.lean",
+        "Lib/SiegelWeil/Reproduction.lean",
+        "Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean"
+      ],
+      "note": "Survives directly: Rallis doubling inner product formula and unramified coset series."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_07_SiegelKlingenRationality",
+      "description": "Siegel-Klingen rationality of special values of totally real Dedekind zeta functions",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 1,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "SiegelKlingen|siegelKlingen",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED completely."
+    },
+    {
+      "pillar": "Pillar4_ThetaSiegelWeilDoubling",
+      "id": "T4_08_ThetaLiftNonvanishingKernel",
+      "description": "Nonvanishing theta lift kernel for polarized cuspidal representations (TLiftK)",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 1,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/SiegelWeil/RallisInner/SharpData.lean",
+        "New/Determinant/Chain/ChainNorms.lean",
+        "New/UpperBound/Seesaw/SeesawIdentity.lean"
+      ],
+      "regex_pattern": "ChainNorms|SeesawIdentity|RallisInner\\.SharpData",
+      "grh_grep_hit_count": 28,
+      "compact_grep_hit_count": 6,
+      "grh_grep_sample": [
+        "Lib/GaloisRep/Main/ThetaLift.lean",
+        "Lib/SiegelWeil/Reproduction.lean",
+        "Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean",
+        "New/Determinant/AuxiliaryForms/FirstPath.lean",
+        "New/Determinant/Chain/NormOfChain.lean"
+      ],
+      "note": "Survives directly: nonvanishing of sharp-data unitary theta lifts and norm/seesaw chain bounds."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_01_PoitouTateGlobalDuality",
+      "description": "Poitou-Tate 9-term exact sequence & global duality for finite Galois modules",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 5,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean",
+        "Lib/ClassField/GreenbergWiles/CocycleCounts.lean"
+      ],
+      "regex_pattern": "\\bPoitou\\b|SplitPrimeReciprocity|CocycleCounts",
+      "grh_grep_hit_count": 10,
+      "compact_grep_hit_count": 1,
+      "grh_grep_sample": [
+        "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+        "Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean",
+        "Lib/ClassField/GaloisCohomology/TateIndexFormula.lean",
+        "Lib/ClassField/GreenbergWiles/CocycleCounts.lean",
+        "Lib/ClassField/GreenbergWiles/Relations.lean"
+      ],
+      "note": "Full 9-term Poitou-Tate global duality eliminated (0 formal defs), replaced by an explicit split-prime reciprocity / Greenberg-Wiles cocycle bound."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_02_LocalTateDuality",
+      "description": "Tate local duality pairing in Galois cohomology",
+      "leaves_79c": 2,
+      "dag_nodes_79c": 22671,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/LocalDuality/DualityInequality.lean",
+        "Lib/ClassField/LocalDuality/CrystallineDuality.lean"
+      ],
+      "regex_pattern": "DualityInequality|CrystallineDuality|ClassField\\.LocalDuality",
+      "grh_grep_hit_count": 10,
+      "compact_grep_hit_count": 6,
+      "grh_grep_sample": [
+        "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+        "Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean",
+        "Lib/ClassField/Local/ArtinMap.lean",
+        "Lib/ClassField/Local/InvariantMap.lean",
+        "Lib/ClassField/LocalDuality/CrystallineDuality.lean"
+      ],
+      "note": "Full TateCohomology library eliminated (0 hits); replaced by degree-1 local Tate duality as an upper-bound inequality."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_03_LocalAndGlobalEulerCharacteristic",
+      "description": "Tate local and global Euler-Poincare characteristic formulas",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 12583,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/GaloisCohomology/TateIndexFormula.lean",
+        "Lib/General/Algebra/CartanMap.lean"
+      ],
+      "regex_pattern": "TateIndexFormula|CartanMap",
+      "grh_grep_hit_count": 2,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [
+        "Lib/ClassField/LocalDuality/DualityInequality.lean",
+        "Lib/ClassField/LocalDuality/KummerFiniteness.lean"
+      ],
+      "note": "Full global Euler-Poincare characteristic replaced by local Tate index formula and finite-group Cartan map."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_04_LocalAndGlobalCohomologyFiniteness",
+      "description": "Finiteness of local & S-ramified global Galois cohomology",
+      "leaves_79c": 3,
+      "dag_nodes_79c": 15373,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/ClassField/LocalDuality/KummerFiniteness.lean",
+        "Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean",
+        "New/Congruences/Selmer/OneSystem.lean"
+      ],
+      "regex_pattern": "KummerFiniteness|TameSelmerCocycles|finite_selmerModule",
+      "grh_grep_hit_count": 6,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [
+        "Lib/ClassField/Local/InvariantMap.lean",
+        "Lib/Cyclotomic/OddSha.lean",
+        "New/Congruences/FirstOrder/EvenClasses.lean",
+        "New/Congruences/Selmer/Descent.lean",
+        "New/Congruences/Selmer/OneSystem.lean"
+      ],
+      "note": "Survives directly: Kummer finiteness, tame Selmer cocycle finiteness, and global Selmer module finiteness."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_05_UnramifiedLocalOrthogonality",
+      "description": "Self-orthogonality of unramified local cohomology H^1_ur under local Tate pairing",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 7,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/ClassField/Global/ArtinMap.lean",
+        "Lib/ClassField/LocalDuality/CrystallineDuality.lean"
+      ],
+      "regex_pattern": "unramifiedOrthogonality|CrystallineDuality|DualityInequality",
+      "grh_grep_hit_count": 9,
+      "compact_grep_hit_count": 5,
+      "grh_grep_sample": [
+        "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+        "Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean",
+        "Lib/ClassField/Local/ArtinMap.lean",
+        "Lib/ClassField/LocalDuality/CrystallineDuality.lean",
+        "Lib/ClassField/LocalDuality/DualityInequality.lean"
+      ],
+      "note": "Full H^1_ur self-orthogonality under local Tate pairing replaced by one-sided global character annihilation (ArtinMap.lean) and product-of-orders crystalline duality bounds (CrystallineDuality.lean explicitly notes mutual annihilation is not stated)."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_06_BlochKatoLocalExponential",
+      "description": "Bloch-Kato local crystalline/finite Selmer subgroup dimensions (H^1_f)",
+      "leaves_79c": 1,
+      "dag_nodes_79c": 9744,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SURVIVES",
+      "grh_cited_files": [
+        "Lib/PadicHodge/BlochKato.lean",
+        "New/Congruences/LocalLoss/CrystallineDefect.lean"
+      ],
+      "regex_pattern": "PadicHodge\\.BlochKato|CrystallineDefect",
+      "grh_grep_hit_count": 7,
+      "compact_grep_hit_count": 6,
+      "grh_grep_sample": [
+        "Lib/ClassField/LocalDuality/CrystallineDuality.lean",
+        "Lib/PadicHodge/Crystalline/Basic.lean",
+        "New/Congruences/FirstOrder/TateTwistCocycles.lean",
+        "New/Congruences/FirstOrder/TraceRelations.lean",
+        "New/Congruences/LocalLoss/Basic.lean"
+      ],
+      "note": "Survives directly: Bloch-Kato finite local condition and rank formula."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_07_FerreroWashington",
+      "description": "Ferrero-Washington vanishing of Iwasawa mu-invariant in cyclotomic Z_p-extensions",
+      "leaves_79c": 1,
+      "dag_nodes_79c": null,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "ELIMINATED",
+      "grh_cited_files": [],
+      "regex_pattern": "\\bFerrero\\b|ferreroWashington",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0,
+      "grh_grep_sample": [],
+      "note": "ELIMINATED completely (0 hits in both grh/ and grh-compact/; odd-Sha bounded directly via Kolyvagin-Rubin/Stickelberger)."
+    },
+    {
+      "pillar": "Pillar5_GaloisCohomologyDuality",
+      "id": "T5_08_TaylorWilesKatoSelmerBounds",
+      "description": "Taylor-Wiles-Kisin patching, Kato Euler system & Sp_4 / Galois Selmer rank bounds (principal_host_bound)",
+      "leaves_79c": 3,
+      "dag_nodes_79c": null,
+      "audit_79c_flag": "live_in_79c",
+      "condensed_status": "SUBSTITUTED",
+      "grh_cited_files": [
+        "Lib/GaloisRep/TaylorWiles.lean",
+        "New/Congruences/FirstOrder/TrianglePrimes.lean",
+        "New/Congruences/FirstOrder/RibetElement.lean",
+        "New/Congruences/Selmer/Descent.lean",
+        "Lib/Cyclotomic/OddSha.lean"
+      ],
+      "regex_pattern": "TaylorWiles|RibetElement|\\bKolyvagin\\b|OddSha",
+      "grh_grep_hit_count": 18,
+      "compact_grep_hit_count": 24,
+      "grh_grep_sample": [
+        "Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean",
+        "Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean",
+        "Lib/Cyclotomic/OddSha.lean",
+        "Lib/GaloisRep/Main/SelmerModules.lean",
+        "Lib/GaloisRep/TaylorWiles.lean"
+      ],
+      "note": "Taylor-Wiles freeness & Selmer descent survive directly; Kato Sp_4 Euler system replaced by Ribet's method + Kolyvagin-Rubin Gauss-sum Euler system + Stickelberger odd-Sha bound."
+    }
+  ],
+  "dead16_details": {
+    "GlobalTheory.metaplecticRepresentation_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/Weil/Construction/WeilOperators.lean"
+    },
+    "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/SiegelWeil/RallisInner/Doubling.lean"
+    },
+    "GlobalTheory.kudlaSplittingSplitUnitary": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/Weil/MixedModel/ThetaInvariance.lean"
+    },
+    "GlobalTheory.Published.StoneVonNeumann_holds": {
+      "status": "ELIMINATED_CONCEPT",
+      "grh_file": null,
+      "regex_pattern": "StoneVonNeumann|Stone[\u2013 -]von[ -]Neumann",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    "UpperTheory.Lit.linnik": {
+      "status": "ELIMINATED_CONCEPT",
+      "grh_file": null,
+      "regex_pattern": "\\blinnik\\b|UpperTheory\\.Lit\\.linnik",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    "GlobalTheory.Published.weylBranching_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/GLn/Branching/IntegralMap.lean"
+    },
+    "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean"
+    },
+    "GlobalTheory.gkGlobalisation_holds": {
+      "status": "ELIMINATED_CONCEPT",
+      "grh_file": null,
+      "regex_pattern": "gkGlobalisation|gkGlobalization",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    "CompanionTheory.Mirab.cuspidalMirabolic": {
+      "status": "ELIMINATED_CONCEPT",
+      "grh_file": null,
+      "regex_pattern": "cuspidalMirabolic|CuspidalMirabolic",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    "GlobalTheory.Published.thetaRationalInvariance_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/Weil/DualPair/GaloisLaw.lean"
+    },
+    "GlobalTheory.Published.hermitianLocalGlobal_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/Adelic/Landherr.lean"
+    },
+    "GlobalTheory.Published.quadraticClassFieldTheory_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/ClassField/Global/ArtinReciprocity.lean"
+    },
+    "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/CM/ChowlaSelberg.lean"
+    },
+    "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean"
+    },
+    "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+      "status": "SURVIVES_CONCEPT",
+      "grh_file": "Lib/ClassField/HeckeL/ContinuationAtOne.lean"
+    },
+    "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": {
+      "status": "ELIMINATED_CONCEPT",
+      "grh_file": null,
+      "regex_pattern": "gelfandKazhdan|GelfandKazhdan",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    }
+  },
+  "landmarks_27_audit": [
+    {
+      "index": 1,
+      "cut_group": "Hironaka",
+      "full_name": "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero",
+      "regex_pattern": "PositivityTheory\\.Resplug\\.ResolutionBlowup\\.resolutionCharZero|resolutionCharZero",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 2,
+      "cut_group": "Hironaka",
+      "full_name": "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed",
+      "regex_pattern": "PositivityTheory\\.ResPlug\\.WeightsCompactStabilizer\\.principalisationCharZero_closed|principalisationCharZero_closed",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 3,
+      "cut_group": "P",
+      "full_name": "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne",
+      "regex_pattern": "PositivityTheory\\.PRW\\.GKD\\.gelfandKazhdanDual_of_multiplicityOne|gelfandKazhdanDual_of_multiplicityOne",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 4,
+      "cut_group": "F",
+      "full_name": "CompanionTheory.Mirab.cuspidalMirabolic",
+      "regex_pattern": "CompanionTheory\\.Mirab\\.cuspidalMirabolic|cuspidalMirabolic",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 5,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit",
+      "regex_pattern": "GlobalTheory\\.CompanionTheory\\.CM\\.idealInvariantsOneOrbit|idealInvariantsOneOrbit",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 6,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType",
+      "regex_pattern": "GlobalTheory\\.CompanionTheory\\.Glob\\.discreteSeriesLowestKType|discreteSeriesLowestKType",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 7,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds",
+      "regex_pattern": "GlobalTheory\\.HolDS\\.holomorphicDiscreteSeries_holds|holomorphicDiscreteSeries_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 8,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "regex_pattern": "GlobalTheory\\.LogDerOneProof\\.logDerOne_holds|logDerOne_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 9,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.Published.StoneVonNeumann_holds",
+      "regex_pattern": "GlobalTheory\\.Published\\.StoneVonNeumann_holds|StoneVonNeumann_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 10,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.Published.hermitianLocalGlobal_holds",
+      "regex_pattern": "GlobalTheory\\.Published\\.hermitianLocalGlobal_holds|hermitianLocalGlobal_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 11,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.Published.quadraticClassFieldTheory_holds",
+      "regex_pattern": "GlobalTheory\\.Published\\.quadraticClassFieldTheory_holds|quadraticClassFieldTheory_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 12,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.Published.thetaRationalInvariance_holds",
+      "regex_pattern": "GlobalTheory\\.Published\\.thetaRationalInvariance_holds|thetaRationalInvariance_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 13,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.Published.weylBranching_holds",
+      "regex_pattern": "GlobalTheory\\.Published\\.weylBranching_holds|weylBranching_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 14,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.gkGlobalisation_holds",
+      "regex_pattern": "GlobalTheory\\.gkGlobalisation_holds|gkGlobalisation_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 15,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.kudlaSplittingSplitUnitary",
+      "regex_pattern": "GlobalTheory\\.kudlaSplittingSplitUnitary|kudlaSplittingSplitUnitary",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 16,
+      "cut_group": "F",
+      "full_name": "GlobalTheory.metaplecticRepresentation_holds",
+      "regex_pattern": "GlobalTheory\\.metaplecticRepresentation_holds|metaplecticRepresentation_holds",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 17,
+      "cut_group": "F",
+      "full_name": "UpperTheory.Lit.linnik",
+      "regex_pattern": "UpperTheory\\.Lit\\.linnik|\\blinnik\\b|UpperTheory\\.Lit\\.linnik",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 18,
+      "cut_group": "F",
+      "full_name": "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm",
+      "regex_pattern": "UpperTheory\\.Lit\\.Rallis\\.RallisIPProof\\.rallis_of_dm|rallis_of_dm",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 19,
+      "cut_group": "cm",
+      "full_name": "UpperTheory.One.Join.cm_abelian_inputs_from_literature",
+      "regex_pattern": "UpperTheory\\.One\\.Join\\.cm_abelian_inputs_from_literature|cm_abelian_inputs_from_literature",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 20,
+      "cut_group": "cm",
+      "full_name": "GlobalTheory.GaussManinTop.main",
+      "regex_pattern": "GlobalTheory\\.GaussManinTop\\.main|GaussManinTop",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 21,
+      "cut_group": "cm",
+      "full_name": "UpperTheory.Lit.serreTateGoodReduction",
+      "regex_pattern": "UpperTheory\\.Lit\\.serreTateGoodReduction|serreTateGoodReduction",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 22,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.Odd.stickBound",
+      "regex_pattern": "UpperTheory\\.V\\.Odd\\.stickBound|\\bstickBound\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 23,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.Odd.StickBound",
+      "regex_pattern": "UpperTheory\\.V\\.Odd\\.StickBound|\\bStickBound\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 24,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.Odd.thmBcFree_of",
+      "regex_pattern": "UpperTheory\\.V\\.Odd\\.thmBcFree_of|thmBcFree_of",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 25,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.ThmBc",
+      "regex_pattern": "UpperTheory\\.V\\.ThmBc|\\bThmBc\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 26,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.ThmBcFree",
+      "regex_pattern": "UpperTheory\\.V\\.ThmBcFree|\\bThmBcFree\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "index": 27,
+      "cut_group": "Stickel.",
+      "full_name": "UpperTheory.V.thmBc_iff",
+      "regex_pattern": "UpperTheory\\.V\\.thmBc_iff|thmBc_iff",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    }
+  ],
+  "archive_wrappers_audit": [
+    {
+      "wrapper": "Hironaka",
+      "regex_pattern": "\\bHironaka\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "wrapper": "ResolutionOfSingularities",
+      "regex_pattern": "ResolutionOfSingularities",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "wrapper": "ThetaLocalInputs",
+      "regex_pattern": "\\bThetaLocalInputs\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "wrapper": "LiteratureCMHypothesis",
+      "regex_pattern": "\\bLiteratureCMHypothesis\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "wrapper": "ThmBc",
+      "regex_pattern": "\\bThmBc\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    },
+    {
+      "wrapper": "stickBound",
+      "regex_pattern": "\\bstickBound\\b",
+      "grh_grep_hit_count": 0,
+      "compact_grep_hit_count": 0
+    }
+  ]
+}

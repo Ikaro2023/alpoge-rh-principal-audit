@@ -1,22 +1,23 @@
 #!/usr/bin/env bash
-# Clean-machine Linux verification runner for Paper #2 (v2.1.0).
+# Clean-machine Linux verification runner for Paper #2 (v2.2.0).
 #
 # Modes:
-#   Default (~40-60 min on a fresh machine, depending on network/disk; leanchecker ~54-62 s on
-#   19 of 24 modules and ~15-38 s on the other five):
+#   Default (24 baseline v2.0.0 modules timed at 49m 55s on Ubuntu 26.04.1 LTS with leanchecker
+#   ~54-62 s on 19 of 24 modules and ~15-38 s on the other five; full 31-module v2.2.0 default
+#   estimated ~55-80 min, not yet timed to completion on Linux):
 #     1. Zero-download bundle & receipt-redaction verification
 #        (tools/live_cuts/run_live_cuts_repro.py --verify-bundle,
 #         tools/verify_receipt_redaction.py)
 #     2. Pinned Lean 4.33.1 + Mathlib 0df444a3 cache fetch (`lake exe cache get && lake build Mathlib`)
-#     3. Clean compilation & kernel check (`lean` + `leanchecker`) of all 24 archive-free modules
-#        (7 support + 8 core + 6 companion + 3 checker diagnostics) + exhaustive 151-target
-#        `#print axioms` audit (`pp.fullNames=true`) -> LINUX_CLEAN_REPLAY_RECEIPT.json
+#     3. Clean compilation & kernel check (`lean` + `leanchecker`) of all 31 archive-free modules
+#        (7 support + 8 core + 6 companion + 7 v2.1/v2.2 upgrades + 3 checker diagnostics) +
+#        exhaustive 252-target `#print axioms` audit (`pp.fullNames=true`) -> LINUX_CLEAN_REPLAY_RECEIPT.json
 #
 #   Full three-kernel external replay (`--auto-external`, requires git + cargo + curl; estimated
-#   ~70-100 min, not yet timed to completion on Linux):
+#   ~90-140 min for all 31 modules, not yet timed to completion on Linux):
 #     Also fetches/builds lean4export@15f6055, installs leanprover/lean4:v4.36.0 (for con-leche /
 #     con-ron), builds pinned nanoda_bin (ammkrn/nanoda_lib@0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929),
-#     and runs `--external-check` across all 14 primary modules (147 targets) + 3 diagnostics!
+#     and runs `--external-check` across all 21 primary modules (248 targets) + 3 diagnostics!
 #
 # Usage:
 #   bash tools/run_linux_clean_replay.sh
@@ -141,7 +142,7 @@ if [ "$AUTO_EXT" = "1" ]; then
   PASSTHRU+=(--external-check --allow-export-drift --lean4export "$CHK_BIN/lean4export" --checker-bin "$CHK_BIN")
 fi
 
-echo "=== [4/4] Compiling & checking all 24 archive-free Lean 4.33.1 modules ==="
+echo "=== [4/4] Compiling & checking archive-free Lean 4.33.1 modules (31 total; or 24 with --baseline-only) ==="
 PYTHONUNBUFFERED=1 python3 -u -B tools/reproduce_lean4.py \
   --packages-dir "$REPO_ROOT/.lake/packages" \
   --json-out "$RECEIPT_OUT" \

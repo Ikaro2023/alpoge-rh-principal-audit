@@ -1,0 +1,64 @@
+{
+  "module": "SubPolySuperoscSeries",
+  "targets": [
+    "SubPolySuperoscSeries.superoscillation_exact_remainder",
+    "SubPolySuperoscSeries.superoscillation_arc_bound",
+    "SubPolySuperoscSeries.superosc_choose_mul_sum",
+    "SubPolySuperoscSeries.superoscPoly5_monomial_expansion",
+    "SubPolySuperoscSeries.superoscCoeff_ne_zero",
+    "SubPolySuperoscSeries.superoscCoeff_abs_sum_le",
+    "SubPolySuperoscSeries.superoscPoly5_norm_le_of_norm_one",
+    "SubPolySuperoscSeries.exists_admissibleSeq",
+    "SubPolySuperoscSeries.series_summable_norm",
+    "SubPolySuperoscSeries.gStar_abs_le_exp",
+    "SubPolySuperoscSeries.gStar_nonpos_on_window",
+    "SubPolySuperoscSeries.laplace_gStar_eq_FStar",
+    "SubPolySuperoscSeries.FStar_differentiableOn_compl_poles",
+    "SubPolySuperoscSeries.FStar_simple_pole_of_mem_poleSet",
+    "SubPolySuperoscSeries.poleSet_re_lt_one",
+    "SubPolySuperoscSeries.poleSet_re_isLUB_one",
+    "SubPolySuperoscSeries.prop_6_5_superosc_series"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 13.417,
+    "stdout": "'SubPolySuperoscSeries.superoscillation_exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superoscillation_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superosc_choose_mul_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superoscPoly5_monomial_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superoscCoeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superoscCoeff_abs_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.superoscPoly5_norm_le_of_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.exists_admissibleSeq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.series_summable_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.gStar_abs_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.gStar_nonpos_on_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.laplace_gStar_eq_FStar' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.FStar_differentiableOn_compl_poles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.FStar_simple_pole_of_mem_poleSet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.poleSet_re_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.poleSet_re_isLUB_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SubPolySuperoscSeries.prop_6_5_superosc_series' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 17.391,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 14.678,
+    "stdout": "<written to SubPolySuperoscSeries.export>",
+    "stderr": "",
+    "bytes": 298669300,
+    "sha256": "0d5b35c447ba10e2167347d9fdf83678b71f435c5b9f6bb292af482ff41356c4"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 6.847,
+    "stdout": "con-leche: accepted 45489 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 12.644,
+    "stdout": "con-ron: accepted 45489 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 19.507,
+    "stdout": "Checked 47399 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 1676,
+  "source_sha256": "b68cbc04b98ee3260db27b67df3104a0edfaf65e83fc78ec668f703ae60dbb1d",
+  "olean_sha256": "aa926a3b950bda9fb9491c86a16e1a42fc9ff1daa210e6816a61a778cf991c11",
+  "all_five_passed": true
+}

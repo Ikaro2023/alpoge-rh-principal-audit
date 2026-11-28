@@ -8,7 +8,7 @@ authors:
     affiliation: "Masaryk University, Brno, Czech Republic"
     email: "kadlecr@mail.muni.cz"
     orcid: "https://orcid.org/0009-0003-9245-8130"
-version: "2.1.0"
+version: "2.2.0"
 doi: "10.5281/zenodo.24555198"
 url: "https://doi.org/10.5281/zenodo.24555198"
 date-released: "2026-11-28"
@@ -26,7 +26,7 @@ preferred-citation:
   month: 11
   doi: "10.5281/zenodo.24555198"
   url: "https://doi.org/10.5281/zenodo.24555198"
-  notes: "Preprint v2.1.0 (CC BY 4.0) archived under all-versions Zenodo concept DOI 10.5281/zenodo.24555198 (superseding v1.0.0 10.5281/zenodo.24555199, v1.1.0 10.5281/zenodo.24558569, and v2.0.0 10.5281/zenodo.24584643); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
+  notes: "Preprint v2.2.0 (CC BY 4.0) archived under all-versions Zenodo concept DOI 10.5281/zenodo.24555198 (superseding published Zenodo deposits v1.0.0 [10.5281/zenodo.24555199] and v1.1.0 [10.5281/zenodo.24558569], and subsuming GitHub tags v2.0.0 and v2.1.0); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
 keywords:
   - "Lean 4"
   - "formal verification"
@@ -36,6 +36,7 @@ keywords:
   - "Behrend-Moser sets"
   - "Landau windows"
   - "Bohr almost-periodic functions"
+  - "Rankin-Selberg L-functions"
 references:
   - type: unpublished
     title: "Untitled announcement note on the formalization of the Riemann Hypothesis"
@@ -189,3 +190,15 @@ references:
       - { family-names: "Sutherland", given-names: "Andrew V." }
     year: 2026
     url: "https://math.mit.edu/~drew/grh/index.html"
+  - type: software
+    title: "lsernau/grh-lean: Condensed Lean 4 formalization of the Generalized Riemann Hypothesis (commit 72fead10; Copyright 2026 Anthropic, PBC)"
+    authors:
+      - { family-names: "Sernau", given-names: "L." }
+    year: 2026
+    url: "https://github.com/lsernau/grh-lean"
+  - type: misc
+    title: "riemann-rev: Community dependency atlas and two-kernel cut verification for the Lean Riemann Hypothesis proof"
+    authors:
+      - { name: "nasqret et al." }
+    year: 2026
+    url: "https://nasqret.github.io/riemann-rev/atlas/"

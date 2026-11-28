@@ -1,0 +1,35 @@
+{
+  "status": "ALL_NEGATIVE_SELF_TESTS_PASSED",
+  "script_sha256": "abec450ecc262d278de6477645cf90ebf51a61f1b3e6db2d05c3919f378559f8",
+  "total_cases": 4,
+  "cases": [
+    {
+      "case": "missing_compact_root",
+      "expected_fail": true,
+      "returncode": 1,
+      "stderr_head": "ERROR: Missing grh-compact src directory: <TEMP_DIR>\\nonexistent\\src",
+      "pass": true
+    },
+    {
+      "case": "inject_dead16_linnik",
+      "expected_fail": true,
+      "returncode": 1,
+      "stderr_head": "[UNEXPECTED HIT ON ELIMINATED DEAD-16] UpperTheory.Lit.linnik: grh=['Main.lean'], compact=[]",
+      "pass": true
+    },
+    {
+      "case": "inject_landmark_ThmBc",
+      "expected_fail": true,
+      "returncode": 1,
+      "stderr_head": "[UNEXPECTED HIT ON LANDMARK #25] UpperTheory.V.ThmBc: grh=['Main.lean'], compact=[]",
+      "pass": true
+    },
+    {
+      "case": "inject_cluster_Hironaka",
+      "expected_fail": true,
+      "returncode": 1,
+      "stderr_head": "[UNEXPECTED HIT ON ELIMINATED CLUSTER] T2_01_HironakaResolutionPrincipalisation: grh=['Main.lean'], compact=[]",
+      "pass": true
+    }
+  ]
+}

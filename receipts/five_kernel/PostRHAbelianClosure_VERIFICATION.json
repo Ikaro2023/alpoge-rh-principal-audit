@@ -1,0 +1,75 @@
+{
+  "module": "PostRHAbelianClosure",
+  "targets": [
+    "PostRHAbelianClosure.alpogeRiemannZetaZerosOnLine_iff_RiemannHypothesis",
+    "PostRHAbelianClosure.primitive_LFunction_one_sub_eq_zero",
+    "PostRHAbelianClosure.riemannHypothesis_of_alpogeGRH",
+    "PostRHAbelianClosure.dirichletLZerosOnLine_of_alpogeGRH",
+    "PostRHAbelianClosure.alpogeGRH_master_closure",
+    "PostRHAbelianClosure.oneSidedWindowsLambda_Gz_of_RH",
+    "PostRHAbelianClosure.oneSidedWindowsLambda_Gz_of_alpogeGRH",
+    "PostRHAbelianClosure.primeCounting_suite_of_alpogeGRH",
+    "PostRHAbelianClosure.gaussianDedekindZeta_GRH_of_alpogeGRH",
+    "PostRHAbelianClosure.abelianQuadFamily_GRH_of_alpogeGRH",
+    "PostRHAbelianClosure.paper2_six_concrete_abelian_fields_closed",
+    "PostRHAbelianClosure.arbitraryAbelianDirichletProduct_GRH_of_alpogeGRH",
+    "PostRHAbelianClosure.s3_nonabelian",
+    "PostRHAbelianClosure.s3Cycle3_is_commutator",
+    "PostRHAbelianClosure.abelian_hom_kills_s3Cycle3",
+    "PostRHAbelianClosure.rho2Hom",
+    "PostRHAbelianClosure.rho2_det_pm_one",
+    "PostRHAbelianClosure.rho2_injective",
+    "PostRHAbelianClosure.rho2Trace_values",
+    "PostRHAbelianClosure.rho2_irreducible_inner_product",
+    "PostRHAbelianClosure.s3_cubic_perm_char_decomp",
+    "PostRHAbelianClosure.s3_regular_char_decomp",
+    "PostRHAbelianClosure.rho2_not_sum_of_oneDim_characters",
+    "PostRHAbelianClosure.cubicDisc23_discriminant",
+    "PostRHAbelianClosure.cubicDisc23_frobenius_splitting",
+    "PostRHAbelianClosure.postAlpoge_nonAbelian_cubic_reduction",
+    "PostRHAbelianClosure.nonAbelian_cubic_frontier_window_bridge",
+    "PostRHAbelianClosure.alpogeGRH_does_not_force_arbitrary_symmetric_factor"
+  ],
+  "lean": {
+    "exit": 0,
+    "sec": 20.316,
+    "stdout": "'PostRHAbelianClosure.alpogeRiemannZetaZerosOnLine_iff_RiemannHypothesis' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PostRHAbelianClosure.primitive_LFunction_one_sub_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.riemannHypothesis_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.dirichletLZerosOnLine_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.alpogeGRH_master_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.oneSidedWindowsLambda_Gz_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.oneSidedWindowsLambda_Gz_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.primeCounting_suite_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.gaussianDedekindZeta_GRH_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.abelianQuadFamily_GRH_of_alpogeGRH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.paper2_six_concrete_abelian_fields_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PostRHAbelianClosure.arbitraryAbelianDirichletProduct_GRH_of_alpogeGRH' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PostRHAbelianClosure.s3_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.s3Cycle3_is_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.abelian_hom_kills_s3Cycle3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2Hom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2_det_pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2Trace_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2_irreducible_inner_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.s3_cubic_perm_char_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.s3_regular_char_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.rho2_not_sum_of_oneDim_characters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.cubicDisc23_discriminant' depends on axioms: [propext, Quot.sound]\n'PostRHAbelianClosure.cubicDisc23_frobenius_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.postAlpoge_nonAbelian_cubic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PostRHAbelianClosure.nonAbelian_cubic_frontier_window_bridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PostRHAbelianClosure.alpogeGRH_does_not_force_arbitrary_symmetric_factor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 21.864,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 26.516,
+    "stdout": "<written to PostRHAbelianClosure.export>",
+    "stderr": "",
+    "bytes": 466622145,
+    "sha256": "7aee0d83e5d73bef6ccdc1aeb867e8d4ee162b3ee419565ce1c8fc5da3a394cb"
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 10.699,
+    "stdout": "con-leche: accepted 61345 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 22.023,
+    "stdout": "con-ron: accepted 61345 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 41.951,
+    "stdout": "Checked 63537 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "source_lines": 743,
+  "source_sha256": "5743f12eb7844d9db99a538fcb2d8320d0c2e2b4eb4261280cec9a5e8597017e",
+  "olean_sha256": "7e05c0456db2a283e4e293fc3f3825569ccd1e3d9ea8328443f40d9876d40521",
+  "all_five_passed": true
+}

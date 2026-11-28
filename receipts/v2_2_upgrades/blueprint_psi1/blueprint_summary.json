@@ -1,0 +1,16 @@
+{
+  "clusters_count": 60,
+  "pillars": {
+    "T1": 23,
+    "T2": 12,
+    "T3": 9,
+    "T4": 8,
+    "T5": 8
+  },
+  "total_live_leaves": 145,
+  "chokepoints_count": 5,
+  "outputs": [
+    "blueprint_psi1.tex",
+    "blueprint_psi1.dot"
+  ]
+}

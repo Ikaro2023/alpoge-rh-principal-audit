@@ -1,0 +1,200 @@
+{
+  "slug": "T6_PostRHNonAbelianFrontier",
+  "track": "T6",
+  "toolchain": "4.33.1",
+  "module": "PostRHNonAbelianFrontier",
+  "source_path": "D:\\math_science_campaign_20261127\\T6_post_rh_s3_hecke\\PostRHNonAbelianFrontier.lean",
+  "source_sha256": "8b7082c67f4de7a2e47daabd4e3c17c2b5e9b747bd772b7681b2780a7214ea22",
+  "exported_targets": [
+    "PostRHNonAbelianFrontier.ArchiveSurface.endpoint_specification",
+    "PostRHNonAbelianFrontier.ArchiveSurface.endpoint_closure",
+    "PostRHNonAbelianFrontier.ArchiveSurface.zeta_windows",
+    "PostRHNonAbelianFrontier.ArchiveSurface.prime_counting",
+    "PostRHNonAbelianFrontier.ArchiveSurface.six_abelian_packages",
+    "PostRHNonAbelianFrontier.ArchiveSurface.finite_abelian_product",
+    "PostRHNonAbelianFrontier.s3_tensor_character",
+    "PostRHNonAbelianFrontier.transposition_inertia_averages",
+    "PostRHNonAbelianFrontier.f23_tensor_weight_at_23",
+    "PostRHNonAbelianFrontier.delta_tensor_GRH_of_windows",
+    "PostRHNonAbelianFrontier.f23_tensor_GRH_of_windows",
+    "PostRHNonAbelianFrontier.f23_tensor_weights_nonneg",
+    "PostRHNonAbelianFrontier.delta_tensor_weights_nonneg",
+    "PostRHNonAbelianFrontier.cubic_hecke_GRH_of_tensor_windows",
+    "PostRHNonAbelianFrontier.hilbert_average_windows",
+    "PostRHNonAbelianFrontier.smoothed_hilbert_average",
+    "PostRHNonAbelianFrontier.no_mod23_trace_selector",
+    "PostRHNonAbelianFrontier.good_weight_from_local_log",
+    "PostRHNonAbelianFrontier.f23_weight_from_inertia_log"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-28T16:06:20.013726+00:00",
+  "static_audit": {
+    "source_lines": 209,
+    "source_bytes": 11162,
+    "source_sha256": "8b7082c67f4de7a2e47daabd4e3c17c2b5e9b747bd772b7681b2780a7214ea22",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 18.221,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "PostRHNonAbelianFrontier.ArchiveSurface.endpoint_specification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.ArchiveSurface.endpoint_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.ArchiveSurface.zeta_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.ArchiveSurface.prime_counting": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.ArchiveSurface.six_abelian_packages": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.ArchiveSurface.finite_abelian_product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.s3_tensor_character": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.transposition_inertia_averages": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.f23_tensor_weight_at_23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.delta_tensor_GRH_of_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.f23_tensor_GRH_of_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.f23_tensor_weights_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.delta_tensor_weights_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.cubic_hecke_GRH_of_tensor_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.hilbert_average_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.smoothed_hilbert_average": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.no_mod23_trace_selector": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.good_weight_from_local_log": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PostRHNonAbelianFrontier.f23_weight_from_inertia_log": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 19,
+      "expected_count": 19,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [
+        "PostRHNonAbelianFrontier.ArchiveSurface.endpoint_specification",
+        "PostRHNonAbelianFrontier.ArchiveSurface.six_abelian_packages",
+        "PostRHNonAbelianFrontier.ArchiveSurface.finite_abelian_product"
+      ],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "5f8921ef78bd45b2b7b466e4e02e8158fc040c37bf9aebbf7c8c24715580e3c4",
+    "olean_bytes": 295728,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 21.621,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 26.472,
+    "bytes": 475858118,
+    "sha256": "72993f7c677a575c2623d3e83f7248632dd1f59996919856f56c0121065a5b2e",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 61.761,
+    "stdout": "con-leche: accepted 62642 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 79.774,
+    "stdout": "con-ron: accepted 62642 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 91.04,
+    "stdout": "Checked 64845 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-28T16:11:19.153348+00:00"
+}

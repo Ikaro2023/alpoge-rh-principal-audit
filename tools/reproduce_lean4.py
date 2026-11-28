@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Dependency-ordered reproduction runner for all 14 archive-free Lean 4.33.1 modules,
-7 pure-Mathlib support modules, and 3 checker-diagnostic modules.
+"""Dependency-ordered reproduction runner for all 21 archive-free primary Lean 4.33.1 modules
+(14 baseline v2.0.0 + 7 v2.2.0 upgrades; 248 primary targets), 7 pure-Mathlib support
+modules, and 3 checker-diagnostic modules (31 standalone modules, 252 receipt targets total).
 
 Usage (after `lake exe cache get && lake build Mathlib` with leanprover/lean4:v4.33.1):
   python -B tools/reproduce_lean4.py --packages-dir .lake/packages
   python -B tools/reproduce_lean4.py --packages-dir .lake/packages --external-check \
       --lean4export /path/to/lean4export --checker-bin /path/to/checkers/bin
+  python -B tools/reproduce_lean4.py --packages-dir .lake/packages --baseline-only
 """
 import argparse
 import hashlib
@@ -55,6 +57,16 @@ COMPANION_ORDER = [
     ("GeneralizedWindowRH", "GOAL_C2_VERIFICATION.json"),
 ]
 
+UPGRADES_ORDER = [
+    ("SubPolySuperoscSeries", "SubPolySuperoscSeries_VERIFICATION.json"),
+    ("PostRHAbelianClosure", "PostRHAbelianClosure_VERIFICATION.json"),
+    ("T6Growth", "T6_T6Growth_WAVE2.json"),
+    ("T6Coefficients", "T6_T6Coefficients_WAVE2.json"),
+    ("T6LocalEuler", "T6_T6LocalEuler_WAVE2.json"),
+    ("T6Rankin", "T6_T6Rankin_WAVE2.json"),
+    ("PostRHNonAbelianFrontier", "T6_PostRHNonAbelianFrontier_WAVE2.json"),
+]
+
 DIAGNOSTICS_ORDER = [
     ("ConLecheNestedRepro", "ConLecheNestedRepro_VERIFICATION.json", True),
     ("ConLecheMutualRepro", "ConLecheMutualRepro_VERIFICATION.json", True),
@@ -89,6 +101,8 @@ def resolve_bin(name: str, bin_dir: str | None) -> str:
 
 def extract_targets(receipt_path: Path, repo_root: Path) -> list[str]:
     data = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if isinstance(data.get("exported_targets"), list):
+        return data["exported_targets"]
     if isinstance(data.get("targets"), list):
         return data["targets"]
     if "lean" in data and "stdout" in data["lean"]:
@@ -114,12 +128,13 @@ def run_cmd(cmd: list[str], cwd: Path, env: dict, stdout_file: Path | None = Non
 
 def main():
     repo_root = Path(__file__).resolve().parent.parent
-    ap = argparse.ArgumentParser(description="Dependency-ordered Lean 4.33.1 reproduction runner")
+    ap = argparse.ArgumentParser(description="Dependency-ordered Lean 4.33.1 reproduction runner (v2.2.0)")
     ap.add_argument("--packages-dir", default=os.environ.get("LAKE_PACKAGES_DIR", str(repo_root / ".lake/packages")),
                     help="Path to Lake .lake/packages directory containing built Mathlib .olean files")
     ap.add_argument("--lean-bin", default=os.environ.get("LEAN_BIN"), help="Directory containing lean and leanchecker")
     ap.add_argument("--external-check", action="store_true", help="Also run lean4export, con-leche, con-ron, nanoda_bin")
     ap.add_argument("--allow-export-drift", action="store_true", help="Warn instead of failing if rebuilt .export bytes/SHA-256 differ from archived receipt")
+    ap.add_argument("--baseline-only", action="store_true", help="Run only the 24 baseline v2.0.0 modules (151 targets) instead of all 31 v2.2.0 modules (252 targets)")
     ap.add_argument("--lean4export", default=os.environ.get("LEAN4EXPORT_BIN"), help="Path to lean4export binary or directory")
     ap.add_argument("--checker-bin", default=os.environ.get("CHECKER_BIN"), help="Directory containing con-leche, con-ron, nanoda_bin")
     ap.add_argument("--json-out", default=None, help="Optional path to write a structured JSON verification receipt")
@@ -133,6 +148,7 @@ def main():
     support_root = (lean_dir / "support").resolve()
     core_root = (lean_dir / "core").resolve()
     companion_root = (lean_dir / "companion").resolve()
+    upgrades_root = (lean_dir / "upgrades").resolve()
     diag_root = (lean_dir / "checker_diagnostics").resolve()
 
     pkg_dir = Path(args.packages_dir).resolve()
@@ -148,7 +164,7 @@ def main():
         env["PATH"] = str(Path(args.lean_bin).resolve()) + os.pathsep + env.get("PATH", "")
 
     existing_lp = [p for p in env.get("LEAN_PATH", "").split(os.pathsep) if p]
-    base_lp = [str(support_root), str(core_root), str(companion_root), str(diag_root)] + [str(p) for p in pkg_libs] + existing_lp
+    base_lp = [str(support_root), str(core_root), str(companion_root), str(upgrades_root), str(diag_root)] + [str(p) for p in pkg_libs] + existing_lp
     env["LEAN_PATH"] = os.pathsep.join(dict.fromkeys(base_lp))
 
     lean_exe = "lean" if args.dry_run else resolve_bin("lean", args.lean_bin)
@@ -262,25 +278,40 @@ def main():
         if args.external_check and rname:
             replay_external(companion_root, mod, repo_root / "receipts/five_kernel" / rname, True)
 
+    if not args.baseline_only:
+        print("=== 3b. Upgrade modules v2.2.0 (7 files, 101 targets) ===", flush=True)
+        for mod, rname in UPGRADES_ORDER:
+            compile_and_check(upgrades_root, mod)
+            if args.external_check:
+                replay_external(upgrades_root, mod, repo_root / "receipts/five_kernel" / rname, True)
+
     print("=== 4. Checker diagnostics (3 files, 4 targets) ===", flush=True)
     for mod, rname, expect_con in DIAGNOSTICS_ORDER:
         compile_and_check(diag_root, mod)
         if args.external_check:
             replay_external(diag_root, mod, repo_root / "receipts/checker_diagnostics" / rname, expect_con)
 
-    # 5. Exhaustive independent axiom audit across all 151 receipt targets (with pp.fullNames true)
+    # 5. Exhaustive independent axiom audit across all receipt targets (with pp.fullNames true)
+    expected_total_targets = 151 if args.baseline_only else 252
     axiom_audit = {"status": "SKIPPED_DRY_RUN"}
     if not args.dry_run:
-        print("=== 5. Exhaustive axiom audit (151 receipt targets, pp.fullNames=true) ===", flush=True)
+        print(f"=== 5. Exhaustive axiom audit ({expected_total_targets} receipt targets, pp.fullNames=true) ===", flush=True)
         allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
         all_target_groups = [
             ("core", core_root, [m for m, _ in CORE_ORDER],
              [t for _, rn in CORE_ORDER for t in extract_targets(repo_root / "receipts/five_kernel" / rn, repo_root)]),
             ("companion", companion_root, [m for m, _ in COMPANION_ORDER],
              [t for _, rn in COMPANION_ORDER if rn for t in extract_targets(repo_root / "receipts/five_kernel" / rn, repo_root)]),
-            ("diag", diag_root, [m for m, _, _ in DIAGNOSTICS_ORDER],
-             [t for _, rn, _ in DIAGNOSTICS_ORDER for t in extract_targets(repo_root / "receipts/checker_diagnostics" / rn, repo_root)]),
         ]
+        if not args.baseline_only:
+            all_target_groups.append(
+                ("upgrades", upgrades_root, [m for m, _ in UPGRADES_ORDER],
+                 [t for _, rn in UPGRADES_ORDER for t in extract_targets(repo_root / "receipts/five_kernel" / rn, repo_root)])
+            )
+        all_target_groups.append(
+            ("diag", diag_root, [m for m, _, _ in DIAGNOSTICS_ORDER],
+             [t for _, rn, _ in DIAGNOSTICS_ORDER for t in extract_targets(repo_root / "receipts/checker_diagnostics" / rn, repo_root)])
+        )
         checked_targets = 0
         axiom_free_count = 0
         axiom_union = set()
@@ -310,8 +341,8 @@ def main():
             finally:
                 if probe_lean.exists():
                     probe_lean.unlink()
-        if checked_targets != 151:
-            fail(f"Expected 151 audited receipt targets, got {checked_targets}")
+        if checked_targets != expected_total_targets:
+            fail(f"Expected {expected_total_targets} audited receipt targets, got {checked_targets}")
         axiom_audit = {
             "status": "PASS",
             "targets_checked": checked_targets,
@@ -335,6 +366,8 @@ def main():
             }
         receipt = {
             "status": "ALL_CHECKS_PASSED",
+            "runner_sha256": sha256_file(Path(__file__).resolve()),
+            "baseline_only": bool(args.baseline_only),
             "platform": platform.platform(),
             "machine": platform.machine(),
             "python": sys.version.split()[0],

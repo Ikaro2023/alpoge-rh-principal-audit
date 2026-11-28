@@ -1,0 +1,154 @@
+{
+  "slug": "T6_T6Rankin",
+  "track": "T6",
+  "toolchain": "4.33.1",
+  "module": "T6Rankin",
+  "source_path": "D:\\math_science_campaign_20261127\\T6_post_rh_s3_hecke\\T6Rankin.lean",
+  "source_sha256": "02379cdf9e8b3e93b091cd03344762cde9f108560e9c8002cc89b41951f2cf89",
+  "exported_targets": [
+    "T6Rankin.powerTrace_roots",
+    "T6Rankin.goodWeight_roots",
+    "T6Rankin.goodWeight_real_square",
+    "T6Rankin.goodWeight_nonneg",
+    "T6Rankin.weights_prime_pow",
+    "T6Rankin.weights_zero",
+    "T6Rankin.weights_nonneg",
+    "T6Rankin.deltaLocal_nonneg",
+    "T6Rankin.level23Local_nonneg",
+    "T6Rankin.level23_weight_at_conductor",
+    "T6Rankin.AnalyticInput.positiveData",
+    "T6Rankin.rankinSelberg_GRH_of_windows"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T21:24:54.032249+00:00",
+  "static_audit": {
+    "source_lines": 155,
+    "source_bytes": 6514,
+    "source_sha256": "02379cdf9e8b3e93b091cd03344762cde9f108560e9c8002cc89b41951f2cf89",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 111.915,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "T6Rankin.powerTrace_roots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.goodWeight_roots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.goodWeight_real_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.goodWeight_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.weights_prime_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.weights_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.weights_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.deltaLocal_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.level23Local_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.level23_weight_at_conductor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.AnalyticInput.positiveData": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6Rankin.rankinSelberg_GRH_of_windows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 12,
+      "expected_count": 12,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "cf74c5f81b80df8467caa4d1455fa4b8c9bb3fd3c77c5cab70284b837928ae07",
+    "olean_bytes": 322072,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 39.38,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 43.094,
+    "bytes": 367190607,
+    "sha256": "604498ae4ba8f0bc7800fb28203e17db21f457f500c9a8debdd7572dff148377",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 11.101,
+    "stdout": "con-leche: accepted 52559 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 23.93,
+    "stdout": "con-ron: accepted 52559 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 38.74,
+    "stdout": "Checked 54622 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T21:29:23.199447+00:00"
+}

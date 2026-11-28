@@ -1,0 +1,118 @@
+{
+  "slug": "T6_T6LocalEuler",
+  "track": "T6",
+  "toolchain": "4.33.1",
+  "module": "T6LocalEuler",
+  "source_path": "D:\\math_science_campaign_20261127\\T6_post_rh_s3_hecke\\T6LocalEuler.lean",
+  "source_sha256": "5ea665fa19af9aad86916e64f6d8b7b74c0c8a5a49ad349027d9991f3dfbfe3c",
+  "exported_targets": [
+    "T6LocalEuler.powerSums_mul_denominator",
+    "T6LocalEuler.denominator_constant",
+    "T6LocalEuler.localLog_eq_powerSums",
+    "T6LocalEuler.coeff_localLog",
+    "T6LocalEuler.coeff_good_tensor",
+    "T6LocalEuler.coeff_ramified_tensor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "utc_start": "2026-11-27T21:21:21.839157+00:00",
+  "static_audit": {
+    "source_lines": 89,
+    "source_bytes": 3723,
+    "source_sha256": "5ea665fa19af9aad86916e64f6d8b7b74c0c8a5a49ad349027d9991f3dfbfe3c",
+    "forbidden_hits": {},
+    "clean": true
+  },
+  "lean": {
+    "exit": 0,
+    "sec": 145.118,
+    "warning_or_error_lines": [],
+    "axiom_audit": {
+      "axioms_by_decl": {
+        "T6LocalEuler.powerSums_mul_denominator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6LocalEuler.denominator_constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6LocalEuler.localLog_eq_powerSums": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6LocalEuler.coeff_localLog": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6LocalEuler.coeff_good_tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "T6LocalEuler.coeff_ramified_tensor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "parsed_count": 6,
+      "expected_count": 6,
+      "missing_targets": [],
+      "extra_targets": [],
+      "wrapped_decls": [],
+      "duplicate_decls": [],
+      "all_targets_accounted": true,
+      "unpermitted_axioms": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "clean": true
+    },
+    "olean_sha256": "b594346e96042a37993db631b12218408897cc5bb1ae2f4b87f98c0d8864a21f",
+    "olean_bytes": 241328,
+    "stderr": ""
+  },
+  "leanchecker": {
+    "exit": 0,
+    "sec": 40.424,
+    "stdout": "",
+    "stderr": ""
+  },
+  "export": {
+    "exit": 0,
+    "sec": 19.147,
+    "bytes": 52300238,
+    "sha256": "fd9b570ea22e226bd80a860a27ba5c5a1b911051251fc63815fcc41f118f3e2e",
+    "stderr": ""
+  },
+  "con_leche_verified": {
+    "exit": 0,
+    "sec": 1.707,
+    "stdout": "con-leche: accepted 10914 declarations (--verified)\n",
+    "stderr": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "con_ron_verified": {
+    "exit": 0,
+    "sec": 2.39,
+    "stdout": "con-ron: accepted 10914 declarations (--verified)\n",
+    "stderr": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+  },
+  "nanoda_bin": {
+    "exit": 0,
+    "sec": 3.267,
+    "stdout": "Checked 11807 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n",
+    "stderr": ""
+  },
+  "all_five_passed": true,
+  "utc_end": "2026-11-27T21:24:54.023047+00:00"
+}
