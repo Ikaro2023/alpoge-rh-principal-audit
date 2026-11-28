@@ -1,0 +1,29 @@
+[
+  {
+    "module": "ConLecheMutualRepro",
+    "cli_exit": 0,
+    "export_bytes_match": true,
+    "export_sha_match": true,
+    "con_leche_exit": 0,
+    "con_ron_exit": 0,
+    "nanoda_bin_exit": 0
+  },
+  {
+    "module": "ConLecheNestedRepro",
+    "cli_exit": 0,
+    "export_bytes_match": true,
+    "export_sha_match": true,
+    "con_leche_exit": 0,
+    "con_ron_exit": 0,
+    "nanoda_bin_exit": 0
+  },
+  {
+    "module": "PrincipalizationCertRepro",
+    "cli_exit": 1,
+    "export_bytes_match": true,
+    "export_sha_match": true,
+    "con_leche_exit": 2,
+    "con_ron_exit": 2,
+    "nanoda_bin_exit": 0
+  }
+]

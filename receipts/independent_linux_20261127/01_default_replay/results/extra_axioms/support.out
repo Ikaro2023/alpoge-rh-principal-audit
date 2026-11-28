@@ -1,0 +1,8 @@
+GROUP_DECLS 497 PER_MODULE [(AlpogeSimplified.CoreGeometricLemmas, 44),
+ (AlpogeSimplified.Footnote7NoBehrend, 73),
+ (AlpogeSimplified.ZetaAnalyticEngine, 92),
+ (AlpogeSimplified.ZetaCharacterCollapse, 30),
+ (AlpogeSimplified.ArchitectureSimplified, 7),
+ (RHPrimeCounting, 231),
+ (AlpogePrimeCountingBridge, 20)]
+GROUP_AXIOM_UNION [Quot.sound, Classical.choice, propext]

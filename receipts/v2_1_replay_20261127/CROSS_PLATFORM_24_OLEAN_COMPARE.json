@@ -1,0 +1,152 @@
+{
+  "source_win_receipt": "receipts/v2_1_replay_20261127/WIN_V21_RUNNER_RECEIPT.json",
+  "source_linux_tsv": "receipts/independent_linux_20261127/01_default_replay/results/modules_olean_compare.tsv",
+  "total": 24,
+  "exact_cross_platform_matches": 24,
+  "modules": [
+    {
+      "module": "AlpogeSimplified.CoreGeometricLemmas",
+      "linux_sha256": "4cbad37840af681c3830a8ad278e0bbd0a449c597276cc470d2ee5734cce9f83",
+      "win_sha256": "4cbad37840af681c3830a8ad278e0bbd0a449c597276cc470d2ee5734cce9f83",
+      "match": true
+    },
+    {
+      "module": "AlpogeSimplified.Footnote7NoBehrend",
+      "linux_sha256": "af04af31f3e684c81f4a157e0898ad8c15b707f55248cce56117a7c8eb85dae8",
+      "win_sha256": "af04af31f3e684c81f4a157e0898ad8c15b707f55248cce56117a7c8eb85dae8",
+      "match": true
+    },
+    {
+      "module": "AlpogeSimplified.ZetaAnalyticEngine",
+      "linux_sha256": "05752a0c0834f6b53cfcd798aeb24740d5b3428d3835734bd9bcfbeaa2b60789",
+      "win_sha256": "05752a0c0834f6b53cfcd798aeb24740d5b3428d3835734bd9bcfbeaa2b60789",
+      "match": true
+    },
+    {
+      "module": "AlpogeSimplified.ZetaCharacterCollapse",
+      "linux_sha256": "462ca135f458a45fe384a1857f40dd9cebafe14dc7d85700307f7cf038bc60df",
+      "win_sha256": "462ca135f458a45fe384a1857f40dd9cebafe14dc7d85700307f7cf038bc60df",
+      "match": true
+    },
+    {
+      "module": "AlpogeSimplified.ArchitectureSimplified",
+      "linux_sha256": "6375da5a145fa3f4bc551dd0169a42c98a193d2d7163142cb39f53a43ca49c8b",
+      "win_sha256": "6375da5a145fa3f4bc551dd0169a42c98a193d2d7163142cb39f53a43ca49c8b",
+      "match": true
+    },
+    {
+      "module": "RHPrimeCounting",
+      "linux_sha256": "2158e40a656fc54d1901b867fd03e6b86331e01cc1df7d5f6716c64ee0cbc536",
+      "win_sha256": "2158e40a656fc54d1901b867fd03e6b86331e01cc1df7d5f6716c64ee0cbc536",
+      "match": true
+    },
+    {
+      "module": "AlpogePrimeCountingBridge",
+      "linux_sha256": "2f300700db1ad922d0c15ea3dd30fcd38bb18ae5105c09e205b18bafbeebc884",
+      "win_sha256": "2f300700db1ad922d0c15ea3dd30fcd38bb18ae5105c09e205b18bafbeebc884",
+      "match": true
+    },
+    {
+      "module": "SphereFreeBehrend",
+      "linux_sha256": "38ed04f7d957aded10263a771c5b8fe7bf60710ee36574c09fc1f6bf0149408c",
+      "win_sha256": "38ed04f7d957aded10263a771c5b8fe7bf60710ee36574c09fc1f6bf0149408c",
+      "match": true
+    },
+    {
+      "module": "KLevelPAdicInterpolation",
+      "linux_sha256": "5fc665c34e81e354ee0ab654b8db038f719e5e7439ec149080054b6aaad87607",
+      "win_sha256": "5fc665c34e81e354ee0ab654b8db038f719e5e7439ec149080054b6aaad87607",
+      "match": true
+    },
+    {
+      "module": "KLevelChainIIArcs",
+      "linux_sha256": "49a64f8382e3cceb02b8e9fc5be89da27d2f582f3b9fe18187793f585b60d847",
+      "win_sha256": "49a64f8382e3cceb02b8e9fc5be89da27d2f582f3b9fe18187793f585b60d847",
+      "match": true
+    },
+    {
+      "module": "SelbergPositiveWindowRH",
+      "linux_sha256": "71672fae0d9f443dcd5e62850a926681b9b0b88fccc24286de9eed475572b305",
+      "win_sha256": "71672fae0d9f443dcd5e62850a926681b9b0b88fccc24286de9eed475572b305",
+      "match": true
+    },
+    {
+      "module": "DedekindAndDirichletWindows",
+      "linux_sha256": "758d111c714041320cb3d16b3ceb9aa9bf3401de258ecdb09b5ac5731371b4eb",
+      "win_sha256": "758d111c714041320cb3d16b3ceb9aa9bf3401de258ecdb09b5ac5731371b4eb",
+      "match": true
+    },
+    {
+      "module": "AbelianDedekindWindows",
+      "linux_sha256": "2cf471d14d0532e934819f0621f21f6ad3863d99f7e5872ed44822db59fcb8a8",
+      "win_sha256": "2cf471d14d0532e934819f0621f21f6ad3863d99f7e5872ed44822db59fcb8a8",
+      "match": true
+    },
+    {
+      "module": "SubPolynomialWindowRH",
+      "linux_sha256": "1c12ea77643c268d492bb62f3546fac9a2bb876beb56a650e43ba410e4e863f0",
+      "win_sha256": "1c12ea77643c268d492bb62f3546fac9a2bb876beb56a650e43ba410e4e863f0",
+      "match": true
+    },
+    {
+      "module": "SubPolyZetaDensityBarriers",
+      "linux_sha256": "a09a719a2cff1947cada274bcdc7236ac63e08796832c65aea8cfa114e54769f",
+      "win_sha256": "a09a719a2cff1947cada274bcdc7236ac63e08796832c65aea8cfa114e54769f",
+      "match": true
+    },
+    {
+      "module": "AlpogeHumanCore.TextbookCatalogue",
+      "linux_sha256": "fdd3948bccb7fbe8802f4bb5d99a620c466409a6b9b03a9ece14a3a85aebb92d",
+      "win_sha256": "fdd3948bccb7fbe8802f4bb5d99a620c466409a6b9b03a9ece14a3a85aebb92d",
+      "match": true
+    },
+    {
+      "module": "AlpogeHumanCore.FormalismDecompressed",
+      "linux_sha256": "82a3aa339d1557fd8b09ed8cad8fe96eb798c77baf57961c6eeb22a745e86e09",
+      "win_sha256": "82a3aa339d1557fd8b09ed8cad8fe96eb798c77baf57961c6eeb22a745e86e09",
+      "match": true
+    },
+    {
+      "module": "AlpogeHumanCore.PrincipalReductionEngine",
+      "linux_sha256": "6f959dca11718f9055f66b51ce1d3b23c74decfc866599bf2bc439e498503ab5",
+      "win_sha256": "6f959dca11718f9055f66b51ce1d3b23c74decfc866599bf2bc439e498503ab5",
+      "match": true
+    },
+    {
+      "module": "AlpogeHumanCore.RHAndSharpPrimes",
+      "linux_sha256": "53ca594e3f4a1bd83ac641eb0dfbbb2fb1e23e2bd52eb387a914fddc1cdd480e",
+      "win_sha256": "53ca594e3f4a1bd83ac641eb0dfbbb2fb1e23e2bd52eb387a914fddc1cdd480e",
+      "match": true
+    },
+    {
+      "module": "CertificateGroundingFamP",
+      "linux_sha256": "9834c458f42fcd4fc1535b0ceadb4d52415ae4d9d2be364d6fd8612def859f93",
+      "win_sha256": "9834c458f42fcd4fc1535b0ceadb4d52415ae4d9d2be364d6fd8612def859f93",
+      "match": true
+    },
+    {
+      "module": "GeneralizedWindowRH",
+      "linux_sha256": "8f91e557344841495c594b0c85f889920392c026ec792d07fac43597cb40ea35",
+      "win_sha256": "8f91e557344841495c594b0c85f889920392c026ec792d07fac43597cb40ea35",
+      "match": true
+    },
+    {
+      "module": "ConLecheNestedRepro",
+      "linux_sha256": "21c56182475ee6fcd44aa21e5d4ebada5ca497f8f5427d01b4b52a123abc1645",
+      "win_sha256": "21c56182475ee6fcd44aa21e5d4ebada5ca497f8f5427d01b4b52a123abc1645",
+      "match": true
+    },
+    {
+      "module": "ConLecheMutualRepro",
+      "linux_sha256": "ff58f7c081c099a379d942fcebd1a390783e35e6b98a2969bb95ece2f4c0529c",
+      "win_sha256": "ff58f7c081c099a379d942fcebd1a390783e35e6b98a2969bb95ece2f4c0529c",
+      "match": true
+    },
+    {
+      "module": "PrincipalizationCertRepro",
+      "linux_sha256": "b01d8463ac6ff6ac5a719e8d1306bb55adf3028475ad83e4d5e1b85a63b32125",
+      "win_sha256": "b01d8463ac6ff6ac5a719e8d1306bb55adf3028475ad83e4d5e1b85a63b32125",
+      "match": true
+    }
+  ]
+}

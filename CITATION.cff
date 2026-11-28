@@ -8,10 +8,10 @@ authors:
     affiliation: "Masaryk University, Brno, Czech Republic"
     email: "kadlecr@mail.muni.cz"
     orcid: "https://orcid.org/0009-0003-9245-8130"
-version: "2.0.0"
-doi: "10.5281/zenodo.24584643"
-url: "https://doi.org/10.5281/zenodo.24584643"
-date-released: "2026-11-27"
+version: "2.1.0"
+doi: "10.5281/zenodo.24555198"
+url: "https://doi.org/10.5281/zenodo.24555198"
+date-released: "2026-11-28"
 license: "Apache-2.0"
 preferred-citation:
   type: unpublished
@@ -24,9 +24,9 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-9245-8130"
   year: 2026
   month: 11
-  doi: "10.5281/zenodo.24584643"
-  url: "https://doi.org/10.5281/zenodo.24584643"
-  notes: "Preprint v2.0.0 (CC BY 4.0) at versioned Zenodo DOI 10.5281/zenodo.24584643 under all-versions concept DOI 10.5281/zenodo.24555198 (superseding v1.0.0 10.5281/zenodo.24555199 and v1.1.0 10.5281/zenodo.24558569); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
+  doi: "10.5281/zenodo.24555198"
+  url: "https://doi.org/10.5281/zenodo.24555198"
+  notes: "Preprint v2.1.0 (CC BY 4.0) archived under all-versions Zenodo concept DOI 10.5281/zenodo.24555198 (superseding v1.0.0 10.5281/zenodo.24555199, v1.1.0 10.5281/zenodo.24558569, and v2.0.0 10.5281/zenodo.24584643); pure AI-generated research directed and supervised by the author; formal journal peer review not yet performed."
 keywords:
   - "Lean 4"
   - "formal verification"

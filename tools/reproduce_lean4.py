@@ -63,7 +63,7 @@ DIAGNOSTICS_ORDER = [
 
 
 def fail(msg: str) -> None:
-    print(f"ERROR: {msg}", file=sys.stderr)
+    print(f"ERROR: {msg}", file=sys.stderr, flush=True)
     sys.exit(1)
 
 
@@ -175,6 +175,7 @@ def main():
         rec_modules.append({
             "module": mod,
             "source_sha256": sha256_file(src),
+            "olean_sha256": sha256_file(out),
             "lean_exit": 0,
             "lean_sec": t_lean,
             "leanchecker_exit": 0,
@@ -197,7 +198,7 @@ def main():
         if exp_meta.get("bytes") is not None:
             match_b = (actual_bytes == exp_meta["bytes"])
             match_s = (actual_sha == exp_meta.get("sha256"))
-            print(f"  [export-compare] {mod}: bytes={actual_bytes} (receipt={exp_meta['bytes']}, match={match_b}), sha_match={match_s}")
+            print(f"  [export-compare] {mod}: bytes={actual_bytes} (receipt={exp_meta['bytes']}, match={match_b}), sha_match={match_s}", flush=True)
             if (not match_b or not match_s) and not args.allow_export_drift:
                 fail(f"Rebuilt export mismatch on {mod} (pass --allow-export-drift to warn only)")
 
@@ -224,7 +225,7 @@ def main():
                 if not expect_con_pass:
                     if rc not in (0, 2):
                         fail(f"Unexpected {cname} exit code {rc} on diagnostic {mod} (expected 2 on v4.36.0 bundled build, or 0 on newer source builds)")
-                    print(f"  [diagnostic] {cname} on {mod}: exit={rc} ({'declined as in v4.36.0 bundled build' if rc == 2 else 'accepted by newer build'})")
+                    print(f"  [diagnostic] {cname} on {mod}: exit={rc} ({'declined as in v4.36.0 bundled build' if rc == 2 else 'accepted by newer build'})", flush=True)
             if run_cmd([resolve_bin("nanoda_bin", args.checker_bin), str(cfg)], root, env_chk) != 0:
                 fail(f"nanoda_bin failed on {mod}")
             rec_external.append({
@@ -244,31 +245,94 @@ def main():
             if cfg.exists():
                 cfg.unlink()
 
-    print("=== 1. Support modules (7 files, lean + leanchecker) ===")
+    print("=== 1. Support modules (7 files, lean + leanchecker) ===", flush=True)
     for mod in SUPPORT_ORDER:
         flags = SUPPORT_LEAN_FLAGS if mod.startswith("AlpogeSimplified.") else []
         compile_and_check(support_root, mod, extra_flags=flags)
 
-    print("=== 2. Pure-Mathlib core modules (8 files, 103 targets) ===")
+    print("=== 2. Pure-Mathlib core modules (8 files, 103 targets) ===", flush=True)
     for mod, rname in CORE_ORDER:
         compile_and_check(core_root, mod)
         if args.external_check:
             replay_external(core_root, mod, repo_root / "receipts/five_kernel" / rname, True)
 
-    print("=== 3. Archive-free companion modules (6 files, 44 targets) ===")
+    print("=== 3. Archive-free companion modules (6 files, 44 targets) ===", flush=True)
     for mod, rname in COMPANION_ORDER:
         compile_and_check(companion_root, mod)
         if args.external_check and rname:
             replay_external(companion_root, mod, repo_root / "receipts/five_kernel" / rname, True)
 
-    print("=== 4. Checker diagnostics (3 files, 4 targets) ===")
+    print("=== 4. Checker diagnostics (3 files, 4 targets) ===", flush=True)
     for mod, rname, expect_con in DIAGNOSTICS_ORDER:
         compile_and_check(diag_root, mod)
         if args.external_check:
             replay_external(diag_root, mod, repo_root / "receipts/checker_diagnostics" / rname, expect_con)
 
+    # 5. Exhaustive independent axiom audit across all 151 receipt targets (with pp.fullNames true)
+    axiom_audit = {"status": "SKIPPED_DRY_RUN"}
+    if not args.dry_run:
+        print("=== 5. Exhaustive axiom audit (151 receipt targets, pp.fullNames=true) ===", flush=True)
+        allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+        all_target_groups = [
+            ("core", core_root, [m for m, _ in CORE_ORDER],
+             [t for _, rn in CORE_ORDER for t in extract_targets(repo_root / "receipts/five_kernel" / rn, repo_root)]),
+            ("companion", companion_root, [m for m, _ in COMPANION_ORDER],
+             [t for _, rn in COMPANION_ORDER if rn for t in extract_targets(repo_root / "receipts/five_kernel" / rn, repo_root)]),
+            ("diag", diag_root, [m for m, _, _ in DIAGNOSTICS_ORDER],
+             [t for _, rn, _ in DIAGNOSTICS_ORDER for t in extract_targets(repo_root / "receipts/checker_diagnostics" / rn, repo_root)]),
+        ]
+        checked_targets = 0
+        axiom_free_count = 0
+        axiom_union = set()
+        for grp_name, grp_root, grp_mods, grp_targets in all_target_groups:
+            probe_lean = grp_root / f"_axiom_audit_{grp_name}.lean"
+            try:
+                lines = [f"import {m}" for m in grp_mods] + ["set_option pp.fullNames true"] + [f"#print axioms {t}" for t in grp_targets]
+                probe_lean.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                res_ax = subprocess.run([lean_exe, str(probe_lean)], cwd=str(grp_root), env=env, capture_output=True, text=True)
+                if res_ax.returncode != 0:
+                    fail(f"Exhaustive axiom audit failed on group {grp_name}: {(res_ax.stdout + res_ax.stderr).strip()}")
+                out_ax = res_ax.stdout
+                for t in grp_targets:
+                    if f"'{t}' does not depend on any axioms" in out_ax:
+                        checked_targets += 1
+                        axiom_free_count += 1
+                        continue
+                    m_ax = re.search(rf"'{re.escape(t)}' depends on axioms:\s*\[([^\]]*)\]", out_ax, flags=re.S)
+                    if not m_ax:
+                        fail(f"Missing #print axioms output for target {t}")
+                    axs = {a.strip() for a in m_ax.group(1).split(",") if a.strip()}
+                    bad = axs - allowed_axioms
+                    if bad:
+                        fail(f"Disallowed axioms {bad} on target {t}")
+                    axiom_union |= axs
+                    checked_targets += 1
+            finally:
+                if probe_lean.exists():
+                    probe_lean.unlink()
+        if checked_targets != 151:
+            fail(f"Expected 151 audited receipt targets, got {checked_targets}")
+        axiom_audit = {
+            "status": "PASS",
+            "targets_checked": checked_targets,
+            "axiom_free_count": axiom_free_count,
+            "axiom_union": sorted(axiom_union),
+            "pp_full_names": True,
+        }
+        print(f"  [axiom-audit] PASS: {checked_targets} targets checked ({axiom_free_count} axiom-free); union={sorted(axiom_union)}", flush=True)
+
     if args.json_out and not args.dry_run:
         lean_ver = subprocess.run([lean_exe, "--version"], capture_output=True, text=True).stdout.strip()
+        exp_summary = None
+        if args.external_check:
+            with_rcpt = [e for e in rec_external if e["receipt_export_sha256"] is not None]
+            exp_summary = {
+                "total_exports_checked": len(rec_external),
+                "compared_against_receipt": len(with_rcpt),
+                "exact_bytes_matches": sum(1 for e in with_rcpt if e["export_bytes_match"]),
+                "exact_sha256_matches": sum(1 for e in with_rcpt if e["export_sha256_match"]),
+                "drifted_modules": [e["module"] for e in with_rcpt if not e["export_sha256_match"]],
+            }
         receipt = {
             "status": "ALL_CHECKS_PASSED",
             "platform": platform.platform(),
@@ -279,11 +343,13 @@ def main():
             "wall_sec": round(time.time() - t_start, 3),
             "modules_checked": len(rec_modules),
             "modules": rec_modules,
+            "axiom_audit": axiom_audit,
+            "export_compare_summary": exp_summary,
             "external_exports": rec_external,
         }
         Path(args.json_out).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        print(f"Wrote JSON replay receipt to {args.json_out}")
-    print("REPRODUCTION_PLAN_COMPLETE" if args.dry_run else "ALL_CHECKS_PASSED")
+        print(f"Wrote JSON replay receipt to {args.json_out}", flush=True)
+    print("REPRODUCTION_PLAN_COMPLETE" if args.dry_run else "ALL_CHECKS_PASSED", flush=True)
 
 
 if __name__ == "__main__":

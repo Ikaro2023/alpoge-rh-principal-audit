@@ -1,0 +1,152 @@
+receipt	target	linux_axioms	receipt_axioms	standard_only	match
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.abelianQuadFamily_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.abelianQuadFamily_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.not_factorsThrough_of_nat_witness	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.chiMod3_isPrimitive	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.chiMod5_isPrimitive	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.chiMod12_isPrimitive	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.chiMod15_isPrimitive	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.eisensteinDedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.goldenRealQuadDedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.discM15DedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.cyclotomic12DedekindZeta_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.cyclotomic12DedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/AbelianDedekindWindows_VERIFICATION.json	SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/CertificateGroundingFamP_VERIFICATION.json	CertificateGroundingFamP.FamPSkel.windows_iff	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/CertificateGroundingFamP_VERIFICATION.json	CertificateGroundingFamP.FamPSkel.ofCert_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/CertificateGroundingFamP_VERIFICATION.json	CertificateGroundingFamP.famPSkelEngine	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/CertificateGroundingFamP_VERIFICATION.json	CertificateGroundingFamP.famPSkel_oneSidedWindows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/CertificateGroundingFamP_VERIFICATION.json	CertificateGroundingFamP.famPSkel_familyWindowBound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.PositiveLFunctionData.mul	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.selbergG_mul	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_pow_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_poleOrder	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_L	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.GRH_of_lambda_windows_and_zeroSymmetry	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_zeroSymmetry	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.primitiveQuadDirichlet_zeroSymmetry	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.dirichletQuadProduct_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.dirichletQuadProduct_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.chiMod4_isPrimitive	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.gaussianDedekindZeta_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/DedekindAndDirichletWindows_VERIFICATION.json	SelbergPositiveWindowRH.gaussianDedekindZeta_full_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.classical_textbook_pillar_census		-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.glued_chain_sqrt_balance	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.principal_frame_exact_dyadic_order	Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.principal_selmer_caseIII_empty	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.bost_slope_balance	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.local_two_by_two_minor_dvd	Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.decompressed_topDesWin	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.legacy_true_slots_eliminated		-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.Formalism.dead_bundle_field_elimination		-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_principal_windows	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_oneSidedWindows_Gz	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_Gz_rpow_bound	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_hSup	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_riemannHypothesis	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_chebyshevPsi_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_chebyshevTheta_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_primeCounting_sub_li_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_PNT_psi	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_PNT_theta	Classical.choice,Quot.sound,propext	-	True	n/a (receipt has no axiom text)
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_PNT_pi	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json	AlpogeHumanCore.humanCore_short_interval_prime	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.erlang_density_integral_one	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.landau_tails_general	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.zeta_zeroFree_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.RH_iff_oneSidedWindowsLambda	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.oneSidedWindowsLambda_equiv	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.primeCounting_suite_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.sharp_primeCounting_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.glued_chain_gamma_optimal	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.glued_chain_gamma_lower_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.glued_chain_gamma_unique	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.glued_chain_sqrt_barrier	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.quasiRH_zeroFree_of_gamma_chain	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.RH_of_gamma_one_chain	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.poisson_peak_le	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.erlang_density_le_peak	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_le	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.sub_sqrt_window_kernel_mass_vanishes	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/GOAL_C2_VERIFICATION.json	AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_vanishes	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.lenT_spec	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.lenT_le_R	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.lenT_le_three	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.sum_lenT	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.arc_cost_le	Quot.sound,propext	Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.global_cost_le	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.global_cost_le_three	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.kappa_window_card	Quot.sound,propext	Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.kappa_window_card_sharp	propext	propext	True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.wordShape_of_card_le_two	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.altWord_not_shape	Quot.sound,propext	Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.const_word_shape			True	MATCH
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.card_shapes_three	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.card_nonshapes_three	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.card_shapes_four	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.card_shapes_five	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.exp_budget	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.arith_R	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelChainIIArcs_VERIFICATION.json	KLevelChainIIArcs.arith_R_three	Classical.choice,Quot.sound,propext	Quot.sound,choice,propext	True	MATCH (receipt pp name `choice` = Classical.choice)
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.keyMinorDvdK	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.keyMinorDvdK_submatrix	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.vandermonde_ideal_dvdK	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.constLift_two_ideal_iff	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.kLevel_constLift_asymmetric	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.kLevel_constLift_of_pairwise_power	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.k3_pairwise_compatible_not_globally_liftable	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/KLevelPAdicInterpolation_VERIFICATION.json	KLevelPAdicInterpolation.k3_scaled_lift_exists	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selbergG_measurable	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selbergG_growth	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selberg_mellin_identity	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selberg_zeroFree_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selberg_GRH_of_lambda_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selberg_quasiGRH_of_gamma_chain_univ	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.selberg_GRH_of_gamma_one_chain	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.rankinSelberg_weights_nonneg	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.dedekind_weights_nonneg	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.realDirichletProduct_weights_nonneg	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.realDirichletProduct_zeroFree	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_positiveLData	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SelbergPositiveWindowRH_VERIFICATION.json	SelbergPositiveWindowRH.riemannZeta_zeroFree_from_universal	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.balanced_base_unique	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitMap_injective	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_card	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_noRel	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_threeAPFree	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_max_lt	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_range_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.digitFamily_erase_zero	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.sphereFree_hostThickExists_const_twelve	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SphereFreeBehrend_VERIFICATION.json	AlpogeSphereFreeBehrend.sphereFree_hostThickExists	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.superosc_choose_mul_sum	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.superoscPoly_coeff_eq	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.superoscPoly5_coeff_ne_zero	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.blockPoleCount_complete	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.original_superosc_quadratic_lower	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.strip_pole_modulus_le	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.original_block_recip_ge	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.original_superosc_recip_diverges	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.block_recip_le_of_carrier	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.sparse_carrier_pole_count_O_T_log_T	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.sparse_carrier_recip_summable	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.sparse_binomial_logarithmic_converse	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.sparse_binomial_superlog_impossible	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.trigPoly_nonneg_width_lt_pi_sum_inv	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolyZetaDensityBarriers_VERIFICATION.json	SubPolyZetaDensityBarriers.nonbinomial_bandlimited_log_barrier	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.trigPoly_almost_periodic	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.bohr_almost_periodic_of_uniform_approx	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.trigSeries_almost_periodic	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.bohr_positive_syndetic	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.attained_supremum_contradicts_subpoly_windows	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.gaussian_mills_tail_le	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.gaussian_beta_half_dichotomy	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.gaussian_two_mode_obstruction	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.short_constant_window_counterexample	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.superoscillation_exact_remainder	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/five_kernel/SubPolynomialWindowRH_VERIFICATION.json	AlpogeSubPolyWindows.superoscillation_arc_bound	Classical.choice,Quot.sound,propext	Classical.choice,Quot.sound,propext	True	MATCH
+receipts/checker_diagnostics/ConLecheMutualRepro_VERIFICATION.json	ConLecheRepro.sampleTree_nonempty		-	True	n/a (receipt has no axiom text)
+receipts/checker_diagnostics/ConLecheNestedRepro_VERIFICATION.json	ConLecheNestedRepro.sample_cert_nonempty		-	True	n/a (receipt has no axiom text)
+receipts/checker_diagnostics/ConLecheNestedRepro_VERIFICATION.json	ConLecheNestedRepro.sample_cert_is_blowup		-	True	n/a (receipt has no axiom text)
+receipts/checker_diagnostics/PrincipalizationCertRepro_VERIFICATION.json	PrincipalizationRepro.witness		-	True	n/a (receipt has no axiom text)

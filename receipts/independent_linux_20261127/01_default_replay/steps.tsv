@@ -1,0 +1,6 @@
+step	description	start_utc	end_utc	rc	result
+1/4	bundle integrity + receipt redaction (Python only)	2026-11-27T11:44:28Z	2026-11-27T11:44:29Z	0	BUNDLE_VERIFIED; REDACTION_VERIFIED (7 receipts, 53 paths)
+2/4	elan toolchain install leanprover/lean4:v4.33.1	2026-11-27T11:44:29Z	2026-11-27T11:47:17Z	0	Lean 4.33.1 (commit 819816b2), Lake 5.0.0
+3/4	lake exe cache get && lake build Mathlib (0df444a3)	2026-11-27T11:47:17Z	2026-11-27T11:58:44Z	0	clone of 8 packages; 8690 cache files; build completed (8705 jobs)
+4/4	reproduce_lean4.py: lean + leanchecker on 24 modules	2026-11-27T11:58:44Z	2026-11-27T12:34:24Z	0	ALL_CHECKS_PASSED; modules_checked=24; wall_sec=2140.241
+extra	independent #print axioms for 151 receipt targets + collectAxioms over all module constants	2026-11-27T12:37:49Z	2026-11-27T12:40:02Z	0	151/151 targets standard-only; 1712 constants; diag group rerun after adding `import Lean` to the generated check file

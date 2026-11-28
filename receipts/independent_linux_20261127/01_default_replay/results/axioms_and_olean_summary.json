@@ -1,0 +1,55 @@
+{
+  "targets": 151,
+  "printed": 151,
+  "standard_only": 151,
+  "no_axioms": 8,
+  "match_counts": {
+    "MATCH": 119,
+    "n/a (receipt has no axiom text)": 18,
+    "MATCH (receipt pp name `choice` = Classical.choice)": 14
+  },
+  "axioms_seen_in_targets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_module_decls_total": 1712,
+  "all_module_decls_by_group": {
+    "support": 497,
+    "core": 594,
+    "companion": 503,
+    "diag": 118
+  },
+  "all_module_decls_by_module": {
+    "support": "(AlpogeSimplified.CoreGeometricLemmas, 44), (AlpogeSimplified.Footnote7NoBehrend, 73), (AlpogeSimplified.ZetaAnalyticEngine, 92), (AlpogeSimplified.ZetaCharacterCollapse, 30), (AlpogeSimplified.ArchitectureSimplified, 7), (RHPrimeCounting, 231), (AlpogePrimeCountingBridge, 20)",
+    "core": "(SphereFreeBehrend, 42), (KLevelPAdicInterpolation, 15), (KLevelChainIIArcs, 48), (SelbergPositiveWindowRH, 132), (DedekindAndDirichletWindows, 78), (AbelianDedekindWindows, 132), (SubPolynomialWindowRH, 48), (SubPolyZetaDensityBarriers, 99)",
+    "companion": "(AlpogeHumanCore.TextbookCatalogue, 177), (AlpogeHumanCore.FormalismDecompressed, 130), (AlpogeHumanCore.PrincipalReductionEngine, 37), (AlpogeHumanCore.RHAndSharpPrimes, 12), (CertificateGroundingFamP, 41), (GeneralizedWindowRH, 106)",
+    "diag": "(ConLecheNestedRepro, 38), (ConLecheMutualRepro, 53), (PrincipalizationCertRepro, 27)"
+  },
+  "axiom_union_over_all_module_decls": {
+    "support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "companion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diag": [
+      "propext"
+    ]
+  },
+  "olean_compare": {
+    "n/a (no bundled receipt)": 7,
+    "MATCH": 17
+  },
+  "sources_matching_SHA256SUMS": 24,
+  "modules": 24
+}

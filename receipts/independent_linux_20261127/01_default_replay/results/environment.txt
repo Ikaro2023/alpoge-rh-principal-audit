@@ -1,0 +1,19 @@
+release_zip_sha256=d94603cdedbc587bc8622a545753a685b3b3af966d906182b3987e638739b59f
+os=Ubuntu 26.04.1 LTS
+kernel=7.0.0-38-generic
+arch=x86_64
+cpu=AMD EPYC 7713P 64-Core Processor nproc=64
+ram_total_gib=62 swap_gib=0
+elan=elan 4.4.0 (3cc76985a 2026-11-18)
+lean=Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lake=Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+python3=Python 3.14.4
+lean_toolchain_file=leanprover/lean4:v4.33.1
+mathlib_rev=0df444a360eaa60ab8c11dca51a86af692955474
+cargo=absent
+home_fs=nfs4
+unit_limits=MemoryHigh=20G MemoryMax=24G MemorySwapMax=0 CPUQuota=800% Nice=10 IOWeight=50 OOMScoreAdjust=1000
+LEAN_NUM_THREADS=4 (exported by wrapper run.sh)
+mathlib_olean_mtime=2026-11-27 11:52:19.991394161 +0000
+receipt_mtime=2026-11-27 12:34:24.292401962 +0000
+lake_dir_size=7.6G

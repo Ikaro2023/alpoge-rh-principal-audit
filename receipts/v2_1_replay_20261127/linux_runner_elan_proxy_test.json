@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "script_tested": "tools/run_linux_clean_replay.sh",
+  "bash_syntax_check": "PASS",
+  "pure_lf_verified": true,
+  "cases": {
+    "elan440_which_resolves_real_toolchain": "PASS",
+    "proxy_shim_rejected_and_direct_toolchain_fallback_succeeds": "PASS",
+    "stale_revision_cache_triggers_rebuild": "PASS"
+  },
+  "note": "Functional bash test executed under Git Bash with an isolated mock elan 4.4.0 proxy layout (shim in ELAN_HOME/bin/lean without con-leche/con-ron; real binaries in ELAN_HOME/toolchains/leanprover--lean4---v4.36.0/bin). Live Linux --auto-external execution remains open item (i)."
+}

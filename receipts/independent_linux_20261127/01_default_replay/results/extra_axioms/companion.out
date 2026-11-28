@@ -1,0 +1,61 @@
+GROUP_DECLS 503 PER_MODULE [(AlpogeHumanCore.TextbookCatalogue, 177),
+ (AlpogeHumanCore.FormalismDecompressed, 130),
+ (AlpogeHumanCore.PrincipalReductionEngine, 37),
+ (AlpogeHumanCore.RHAndSharpPrimes, 12),
+ (CertificateGroundingFamP, 41),
+ (GeneralizedWindowRH, 106)]
+GROUP_AXIOM_UNION [Quot.sound, Classical.choice, propext]
+'AlpogeHumanCore.classical_textbook_pillar_census' does not depend on any axioms
+'AlpogeHumanCore.Formalism.glued_chain_sqrt_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.Formalism.principal_frame_exact_dyadic_order' depends on axioms: [propext, Quot.sound]
+'AlpogeHumanCore.Formalism.principal_selmer_caseIII_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.Formalism.bost_slope_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.Formalism.local_two_by_two_minor_dvd' depends on axioms: [propext, Quot.sound]
+'AlpogeHumanCore.Formalism.decompressed_topDesWin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.Formalism.legacy_true_slots_eliminated' does not depend on any axioms
+'AlpogeHumanCore.Formalism.dead_bundle_field_elimination' does not depend on any axioms
+'AlpogeHumanCore.humanCore_principal_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_oneSidedWindows_Gz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_Gz_rpow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_hSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_chebyshevPsi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_chebyshevTheta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_primeCounting_sub_li_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_PNT_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_PNT_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_PNT_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeHumanCore.humanCore_short_interval_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertificateGroundingFamP.FamPSkel.windows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertificateGroundingFamP.FamPSkel.ofCert_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertificateGroundingFamP.famPSkelEngine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertificateGroundingFamP.famPSkel_oneSidedWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertificateGroundingFamP.famPSkel_familyWindowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.erlang_density_integral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.landau_tails_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.zeta_zeroFree_of_lambda_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.RH_iff_oneSidedWindowsLambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.oneSidedWindowsLambda_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.primeCounting_suite_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeGeneralizedWindows.sharp_primeCounting_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeGeneralizedWindows.glued_chain_gamma_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.glued_chain_gamma_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.glued_chain_gamma_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.glued_chain_sqrt_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.quasiRH_zeroFree_of_gamma_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.RH_of_gamma_one_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.poisson_peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.erlang_density_le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeGeneralizedWindows.sub_sqrt_window_kernel_mass_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeGeneralizedWindows.multiplicative_window_kernel_mass_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

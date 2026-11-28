@@ -1,0 +1,13 @@
+{
+  "D3_with_surface": {
+    "rc": 0,
+    "cases_exact_match_including_surface": true,
+    "cases_count": 16,
+    "surface_catalogue_count": 1887,
+    "surface_catalogue_sha256": "cd565681f828d54777faa779b1c1af1eab5da09c461c79b0e5feabffb31670cd"
+  },
+  "D4_graph_exact_match": true,
+  "D4_refinement_exact_match": true,
+  "D4_dominator_candidates_exact_match": true,
+  "D4_errors": []
+}

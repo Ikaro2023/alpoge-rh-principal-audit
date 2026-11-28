@@ -1,0 +1,23 @@
+{
+  "phase": "Phase D (D1-D4)",
+  "timestamp_utc": "2026-11-27T13:38:59Z",
+  "status": "ALL_PASS",
+  "D1_w4_superosc_density_check": {
+    "rc": 0,
+    "exact_match_vs_receipt": true
+  },
+  "D2_probe_alpoge_frontiers": {
+    "rc": 0,
+    "F1_exact": true,
+    "F2_exact": true,
+    "F3_exact": true
+  },
+  "D3_joint_multicut_bfs": {
+    "rc": 0,
+    "output": "<work_dir>/phaseD_out/joint_multicut_bfs_repro.json"
+  },
+  "D4_mathlib_extraction_scanner": {
+    "rc": 0,
+    "output": "<work_dir>/phaseD_out/extraction_repro/mathlib_extraction_report.json"
+  }
+}

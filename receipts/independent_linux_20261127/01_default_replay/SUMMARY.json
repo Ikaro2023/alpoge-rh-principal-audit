@@ -1,0 +1,131 @@
+{
+  "release": "alpoge-rh-principal-audit v2.0.0 (zenodo_release_v2.0.0.zip)",
+  "release_zip_sha256": "d94603cdedbc587bc8622a545753a685b3b3af966d906182b3987e638739b59f",
+  "mode": "default (tools/run_linux_clean_replay.sh, no --auto-external)",
+  "overall": "PASS",
+  "runner_rc": 0,
+  "start_utc": "2026-11-27T11:44:28Z",
+  "end_utc": "2026-11-27T12:34:24Z",
+  "wall_clock": "49:55.38",
+  "cpu_user_sec": 790.9,
+  "cpu_sys_sec": 760.72,
+  "peak_memory_cgroup_bytes": 12958310400,
+  "peak_memory_cgroup_gib": 12.07,
+  "max_rss_single_process_gib": 7.24,
+  "oom_kill": 0,
+  "bundle_verify": {
+    "status": "BUNDLE_VERIFIED",
+    "stage1_patch_files_add_del": [
+      2,
+      1,
+      15
+    ],
+    "stage2_patch_files_add_del": [
+      5,
+      2,
+      50
+    ],
+    "project_layer_files": 27,
+    "live_cut_source_files": 8,
+    "stage2_archive_modules": 897,
+    "stage2_modified_archive_files": 5,
+    "stage2_verbatim_lf_matches": 892,
+    "stage2_olean_manifest_rows": 900,
+    "stage3_olean_manifest_rows": 4,
+    "receipt_source_sha_checks_passed": 7,
+    "receipt_olean_sha_checks_passed": 7,
+    "sha256sums_cross_checked": 155
+  },
+  "redaction_verify": {
+    "status": "REDACTION_VERIFIED",
+    "sanitized_receipts": 7,
+    "total_redacted_paths": 53,
+    "stage3_stage2_linkage_verified": true
+  },
+  "mathlib": {
+    "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "cache_files": 8690,
+    "build_jobs": 8705
+  },
+  "lean_replay": {
+    "status": "ALL_CHECKS_PASSED",
+    "modules_checked": 24,
+    "lean_exit_all_zero": true,
+    "leanchecker_exit_all_zero": true,
+    "lean_sec_total": 926.5,
+    "leanchecker_sec_total": 1213.7,
+    "wall_sec": 2140.241,
+    "external_check": false
+  },
+  "olean_vs_bundled_receipts": {
+    "n/a (no bundled receipt)": 7,
+    "MATCH": 17
+  },
+  "sources_matching_release_SHA256SUMS": "24/24",
+  "release_SHA256SUMS_after_replay": "155 OK, sha256sum exit=0",
+  "axioms": {
+    "targets": 151,
+    "printed": 151,
+    "standard_only": 151,
+    "no_axioms": 8,
+    "vs_receipts": {
+      "MATCH": 119,
+      "n/a (receipt has no axiom text)": 18,
+      "MATCH (receipt pp name `choice` = Classical.choice)": 14
+    },
+    "axioms_seen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_module_constants": 1712,
+    "axiom_union_over_all_module_constants": {
+      "support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "companion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diag": [
+        "propext"
+      ]
+    },
+    "extra_check_peak_memory_gib": 0.76,
+    "extra_check_sec": {
+      "support": 37,
+      "core": 34,
+      "companion": 33,
+      "diag": 12
+    }
+  },
+  "not_executed": [
+    "--auto-external (lean4export@15f6055, con-leche/con-ron v4.36.0, nanoda_bin): not requested; cargo absent on host",
+    "Stage 1-3 live-cut replay against upstream archive 79c751e0 (external 94 GB archive)",
+    "archive-linked modules (lean/archive_linked, lean/project_layer) incl. GOAL_B grounded_layer"
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-38-generic",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 7713P 64-Core Processor nproc=64",
+    "ram_total_gib": "62 swap_gib=0",
+    "elan": "elan 4.4.0 (3cc76985a 2026-11-18)",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake": "Lake version 5.0.0-src+819816b (Lean version 4.33.1)",
+    "python3": "Python 3.14.4",
+    "lean_toolchain_file": "leanprover/lean4:v4.33.1",
+    "cargo": "absent",
+    "home_fs": "nfs4",
+    "unit_limits": "MemoryHigh=20G MemoryMax=24G MemorySwapMax=0 CPUQuota=800% Nice=10 IOWeight=50 OOMScoreAdjust=1000",
+    "LEAN_NUM_THREADS": "4 (exported by wrapper run.sh)"
+  }
+}

@@ -1,0 +1,6 @@
+diag.lean:4:15: error: unknown namespace `Command`
+diag.lean:6:11: error(lean.unknownIdentifier): Unknown identifier `CommandElabM`
+'ConLecheNestedRepro.sample_cert_nonempty' does not depend on any axioms
+'ConLecheNestedRepro.sample_cert_is_blowup' does not depend on any axioms
+'ConLecheRepro.sampleTree_nonempty' does not depend on any axioms
+'PrincipalizationRepro.witness' does not depend on any axioms

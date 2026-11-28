@@ -1,0 +1,355 @@
+{
+  "status": "PHASE_C_ALL_STAGES_PASS",
+  "timestamp_utc": "2026-11-28T10:52:13Z",
+  "total_wall_sec": 75891.05,
+  "c2_verbatim_archive_oleans": {
+    "total": 892,
+    "missing": 0
+  },
+  "stage1": {
+    "arch_sec": 1157.59,
+    "final_sec": 2547.49,
+    "audit": {
+      "main_module": "CutClosedRH",
+      "live_bfs": [
+        {
+          "total_reachable_modules": 151600,
+          "total_reachable_constants": 1477330,
+          "root": "PrincipalSupply.hSup",
+          "non_std_mathlib_constants": 1264293,
+          "landmark_present": {
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": true,
+            "UpperTheory.Lit.serreTateGoodReduction": true,
+            "UpperTheory.Lit.linnik": true,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": true,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": true,
+            "GlobalTheory.kudlaSplittingSplitUnitary": true,
+            "GlobalTheory.gkGlobalisation_holds": true,
+            "GlobalTheory.Published.weylBranching_holds": true,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": true,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": true,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": true,
+            "GlobalTheory.Published.StoneVonNeumann_holds": true,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": true,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": true,
+            "GlobalTheory.GaussManinTop.main": true,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": true,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": true,
+            "CompanionTheory.Mirab.cuspidalMirabolic": true
+          },
+          "checked_landmarks_count": 21,
+          "archive_and_project_modules": 146187,
+          "archive_and_project_constants": 1263979,
+          "absent_landmarks_count": 3
+        },
+        {
+          "total_reachable_modules": 151602,
+          "total_reachable_constants": 1477360,
+          "root": "AlpogeLiveCutP.closedRH",
+          "non_std_mathlib_constants": 1264294,
+          "landmark_present": {
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": true,
+            "UpperTheory.Lit.serreTateGoodReduction": true,
+            "UpperTheory.Lit.linnik": true,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": true,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": true,
+            "GlobalTheory.kudlaSplittingSplitUnitary": true,
+            "GlobalTheory.gkGlobalisation_holds": true,
+            "GlobalTheory.Published.weylBranching_holds": true,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": true,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": true,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": true,
+            "GlobalTheory.Published.StoneVonNeumann_holds": true,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": true,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": true,
+            "GlobalTheory.GaussManinTop.main": true,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": true,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": true,
+            "CompanionTheory.Mirab.cuspidalMirabolic": true
+          },
+          "checked_landmarks_count": 21,
+          "archive_and_project_modules": 146187,
+          "archive_and_project_constants": 1263979,
+          "absent_landmarks_count": 3
+        }
+      ],
+      "kernel_addDeclCore": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "accepted": true
+        },
+        {
+          "theorem": "AlpogeLiveCutP.closedRH",
+          "accepted": true
+        }
+      ],
+      "axioms": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "AlpogeLiveCutP.closedRH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  },
+  "stage2": {
+    "pf_sec": 28758.92,
+    "cm_sec": 33611.56,
+    "final_sec": 3362.31,
+    "olean_sha_match": "528/900",
+    "olean_sha_mismatches_sample": [
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedPeriodIdentityLocal",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaJetCondition",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaKernelCondition",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaKernelMulCuspFormIntegrableOn",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaLiftIsSmoothAutomorphic",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaLiftOfCuspFormIsSmoothAutomorphic",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.BesselSeparate",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ThetaImageEqSpanDarboux",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ThetaKernelFundamentalProperties",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.EndomorphismLawFromFirstRowTwist",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedThetaFirstOccurrenceFiniteSwappedPair",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.RealFunctionalsSeparateOfHypothesis",
+      "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.ThetaParseval.ThetaKernels.TPGTop",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.PureThetaIntegralContinuousOrthogonal",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.ThetaIntegralCompRightTranslate",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.LeadingCoefficientTermLawTheta",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.RegularizedIntegralSmallConstant",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.MovedKappaFockJetsSpan",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.FunctionalsSeparateOfHoweUnramOfSiegelWeil",
+      "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.HoweSwap"
+    ],
+    "audit": {
+      "main_module": "CutClosedRH",
+      "live_bfs": [
+        {
+          "total_reachable_modules": 151056,
+          "total_reachable_constants": 1473424,
+          "root": "PrincipalSupply.hSup",
+          "non_std_mathlib_constants": 1260431,
+          "landmark_present": {
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+            "UpperTheory.Lit.serreTateGoodReduction": false,
+            "UpperTheory.Lit.linnik": false,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": false,
+            "GlobalTheory.kudlaSplittingSplitUnitary": false,
+            "GlobalTheory.gkGlobalisation_holds": false,
+            "GlobalTheory.Published.weylBranching_holds": false,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+            "GlobalTheory.Published.StoneVonNeumann_holds": false,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+            "GlobalTheory.GaussManinTop.main": false,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+            "CompanionTheory.Mirab.cuspidalMirabolic": false
+          },
+          "checked_landmarks_count": 21,
+          "archive_and_project_modules": 145643,
+          "archive_and_project_constants": 1260117,
+          "absent_landmarks_count": 21
+        },
+        {
+          "total_reachable_modules": 151058,
+          "total_reachable_constants": 1473454,
+          "root": "AlpogeLiveCutPFCM.closedRH",
+          "non_std_mathlib_constants": 1260432,
+          "landmark_present": {
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+            "UpperTheory.Lit.serreTateGoodReduction": false,
+            "UpperTheory.Lit.linnik": false,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": false,
+            "GlobalTheory.kudlaSplittingSplitUnitary": false,
+            "GlobalTheory.gkGlobalisation_holds": false,
+            "GlobalTheory.Published.weylBranching_holds": false,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+            "GlobalTheory.Published.StoneVonNeumann_holds": false,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+            "GlobalTheory.GaussManinTop.main": false,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+            "CompanionTheory.Mirab.cuspidalMirabolic": false
+          },
+          "checked_landmarks_count": 21,
+          "archive_and_project_modules": 145643,
+          "archive_and_project_constants": 1260117,
+          "absent_landmarks_count": 21
+        }
+      ],
+      "kernel_addDeclCore": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "accepted": true
+        },
+        {
+          "theorem": "AlpogeLiveCutPFCM.closedRH",
+          "accepted": true
+        }
+      ],
+      "axioms": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "AlpogeLiveCutPFCM.closedRH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  },
+  "stage3": {
+    "final_sec": 3385.37,
+    "olean_sha_match": "4/4",
+    "olean_sha_mismatches": [],
+    "audit": {
+      "main_module": "CutClosedRH",
+      "live_bfs": [
+        {
+          "total_reachable_modules": 151014,
+          "total_reachable_constants": 1473199,
+          "root": "PrincipalSupply.hSup",
+          "non_std_mathlib_constants": 1260209,
+          "landmark_present": {
+            "UpperTheory.V.thmBc_iff": false,
+            "UpperTheory.V.ThmBcFree": false,
+            "UpperTheory.V.ThmBc": false,
+            "UpperTheory.V.Odd.thmBcFree_of": false,
+            "UpperTheory.V.Odd.stickBound": false,
+            "UpperTheory.V.Odd.StickBound": false,
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+            "UpperTheory.Lit.serreTateGoodReduction": false,
+            "UpperTheory.Lit.linnik": false,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": false,
+            "GlobalTheory.kudlaSplittingSplitUnitary": false,
+            "GlobalTheory.gkGlobalisation_holds": false,
+            "GlobalTheory.Published.weylBranching_holds": false,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+            "GlobalTheory.Published.StoneVonNeumann_holds": false,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+            "GlobalTheory.GaussManinTop.main": false,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+            "CompanionTheory.Mirab.cuspidalMirabolic": false
+          },
+          "checked_landmarks_count": 27,
+          "archive_and_project_modules": 145601,
+          "archive_and_project_constants": 1259895,
+          "absent_landmarks_count": 27
+        },
+        {
+          "total_reachable_modules": 151016,
+          "total_reachable_constants": 1473229,
+          "root": "AlpogeLiveCutPFCMStick.closedRH",
+          "non_std_mathlib_constants": 1260210,
+          "landmark_present": {
+            "UpperTheory.V.thmBc_iff": false,
+            "UpperTheory.V.ThmBcFree": false,
+            "UpperTheory.V.ThmBc": false,
+            "UpperTheory.V.Odd.thmBcFree_of": false,
+            "UpperTheory.V.Odd.stickBound": false,
+            "UpperTheory.V.Odd.StickBound": false,
+            "UpperTheory.One.Join.cm_abelian_inputs_from_literature": false,
+            "UpperTheory.Lit.serreTateGoodReduction": false,
+            "UpperTheory.Lit.linnik": false,
+            "UpperTheory.Lit.Rallis.RallisIPProof.rallis_of_dm": false,
+            "PositivityTheory.Resplug.ResolutionBlowup.resolutionCharZero": false,
+            "PositivityTheory.ResPlug.WeightsCompactStabilizer.principalisationCharZero_closed": false,
+            "PositivityTheory.PRW.GKD.gelfandKazhdanDual_of_multiplicityOne": false,
+            "GlobalTheory.metaplecticRepresentation_holds": false,
+            "GlobalTheory.kudlaSplittingSplitUnitary": false,
+            "GlobalTheory.gkGlobalisation_holds": false,
+            "GlobalTheory.Published.weylBranching_holds": false,
+            "GlobalTheory.Published.thetaRationalInvariance_holds": false,
+            "GlobalTheory.Published.quadraticClassFieldTheory_holds": false,
+            "GlobalTheory.Published.hermitianLocalGlobal_holds": false,
+            "GlobalTheory.Published.StoneVonNeumann_holds": false,
+            "GlobalTheory.LogDerOneProof.logDerOne_holds": false,
+            "GlobalTheory.HolDS.holomorphicDiscreteSeries_holds": false,
+            "GlobalTheory.GaussManinTop.main": false,
+            "GlobalTheory.CompanionTheory.Glob.discreteSeriesLowestKType": false,
+            "GlobalTheory.CompanionTheory.CM.idealInvariantsOneOrbit": false,
+            "CompanionTheory.Mirab.cuspidalMirabolic": false
+          },
+          "checked_landmarks_count": 27,
+          "archive_and_project_modules": 145601,
+          "archive_and_project_constants": 1259895,
+          "absent_landmarks_count": 27
+        }
+      ],
+      "kernel_addDeclCore": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "accepted": true
+        },
+        {
+          "theorem": "AlpogeLiveCutPFCMStick.closedRH",
+          "accepted": true
+        }
+      ],
+      "axioms": [
+        {
+          "theorem": "PrincipalSupply.hSup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "AlpogeLiveCutPFCMStick.closedRH",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  }
+}

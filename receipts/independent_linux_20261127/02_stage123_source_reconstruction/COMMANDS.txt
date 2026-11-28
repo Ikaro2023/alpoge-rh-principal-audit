@@ -1,0 +1,21 @@
+# Exact commands of the Stage 1-3 source reconstruction (phase B), 2026-11-27 ~13:13 UTC
+D=$HOME/zen2_20261127; R=$D/alpoge-rh-principal-audit-v2.0.0; U=$D/upstream_79c751e0; W=$D/livecut_src
+
+# B1 sparse checkout of upstream 79c751e0 (897 paths from stage2_897_modules.tsv + lakefile/toolchain/manifest)
+mkdir -p $U && cd $U && git init -q
+git remote add origin https://github.com/leanprover-community/riemann-hypothesis.git
+git config core.sparseCheckout true
+cp $D/sparse_paths.txt .git/info/sparse-checkout
+git fetch -q --depth 1 --filter=blob:none origin 79c751e0b0a5ea3bbfc20198c852fa85f28661e6
+git checkout -q FETCH_HEAD          # 10 s
+
+# B2 release tool, stages 1-3
+for s in 1 2 3; do python3 -B $R/tools/live_cuts/run_live_cuts_repro.py --stage $s --archive-src $U/src --work-dir $W; done
+
+# B3 patches against pristine upstream
+cd $U && git apply --check --verbose $R/patches/live_cuts/stage1_P_archive_2files_vs_79c751e0.patch
+cd $U && git apply --check --verbose $R/patches/live_cuts/stage2_PFCM_archive_5files_vs_79c751e0.patch
+
+# per-module comparison -> stage123_source_sha_compare.tsv / stage123_summary.json
+#   upstream LF sha == TSV upstream_sha256; produced CRLF sha == receipt (stage 1: slice_frontend_receipt_P.json,
+#   stages 2/3: TSV cut_source_crlf_sha256); produced LF (CRLF->LF) == TSV cut_source_lf_sha256

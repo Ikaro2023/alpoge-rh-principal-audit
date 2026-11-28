@@ -1,0 +1,50 @@
+{
+  "status": "REDACTION_VERIFIED",
+  "sanitized_receipts": 7,
+  "total_redacted_paths": 53,
+  "stage3_stage2_linkage_verified": true,
+  "receipts": [
+    {
+      "file": "receipts/archive_linked/CLAUDE_AUTOPSY_VERIFICATION.json",
+      "raw_sha256_prefix": "c30d43f36cbad53b",
+      "distributed_sha256_prefix": "8fee128f0b51fe2f",
+      "redacted_paths": 6
+    },
+    {
+      "file": "receipts/archive_linked/LIVE_UNCONDITIONAL_PFCM_HIRONAKA_RECEIPT.json",
+      "raw_sha256_prefix": "4c5af5de8292dcfe",
+      "distributed_sha256_prefix": "96d2b52015d4cc63",
+      "redacted_paths": 3
+    },
+    {
+      "file": "receipts/archive_linked/LIVE_UNCONDITIONAL_PFCM_HIRONAKA_STICK_RECEIPT.json",
+      "raw_sha256_prefix": "97e8e0ff464bf56b",
+      "distributed_sha256_prefix": "1c7d55edde84b8aa",
+      "redacted_paths": 4
+    },
+    {
+      "file": "receipts/archive_linked/slice_frontend_receipt_F_bench15.json",
+      "raw_sha256_prefix": "969378ca320717a8",
+      "distributed_sha256_prefix": "c4ea8527df5cd4d9",
+      "redacted_paths": 15
+    },
+    {
+      "file": "receipts/archive_linked/slice_frontend_receipt_P.json",
+      "raw_sha256_prefix": "8ff9f92883955968",
+      "distributed_sha256_prefix": "469a3d468da83d6d",
+      "redacted_paths": 7
+    },
+    {
+      "file": "receipts/five_kernel/GOAL_B_DUAL_LAYER_VERIFICATION.json",
+      "raw_sha256_prefix": "37365576850c7266",
+      "distributed_sha256_prefix": "4e65dfe6c8f58544",
+      "redacted_paths": 1
+    },
+    {
+      "file": "receipts/structural/next_live_cuts_closures.json",
+      "raw_sha256_prefix": "3939f78f91657b9a",
+      "distributed_sha256_prefix": "ce4486c3eb0d2d4c",
+      "redacted_paths": 17
+    }
+  ]
+}

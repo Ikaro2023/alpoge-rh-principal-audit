@@ -1,0 +1,15 @@
+{
+  "stage1": {
+    "modules": 7,
+    "all_match": 7
+  },
+  "stage2": {
+    "modules": 897,
+    "all_match": 897
+  },
+  "stage3": {
+    "modules": 897,
+    "all_match": 897
+  },
+  "upstream_897_lf_match": 897
+}

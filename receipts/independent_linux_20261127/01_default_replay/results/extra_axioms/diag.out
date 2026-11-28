@@ -1,0 +1,6 @@
+GROUP_DECLS 118 PER_MODULE [(ConLecheNestedRepro, 38), (ConLecheMutualRepro, 53), (PrincipalizationCertRepro, 27)]
+GROUP_AXIOM_UNION [propext]
+'ConLecheNestedRepro.sample_cert_nonempty' does not depend on any axioms
+'ConLecheNestedRepro.sample_cert_is_blowup' does not depend on any axioms
+'ConLecheRepro.sampleTree_nonempty' does not depend on any axioms
+'PrincipalizationRepro.witness' does not depend on any axioms

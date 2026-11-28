@@ -1,0 +1,5 @@
+upstream_head=79c751e0b0a5ea3bbfc20198c852fa85f28661e6
+commit_date=2026-11-22T06:23:04+11:00
+subject=Merge pull request #50 from leanprover-community/ci-steward/hosted-resolver-null-group
+sparse_files=897
+lean_toolchain=leanprover/lean4:v4.33.1

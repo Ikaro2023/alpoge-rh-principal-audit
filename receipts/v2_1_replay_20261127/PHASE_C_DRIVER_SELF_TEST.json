@@ -1,0 +1,68 @@
+{
+  "status": "ALL_SELF_TESTS_PASSED",
+  "timestamp_utc": "2026-11-28T13:18:07Z",
+  "script_tested": "tools/live_cuts/phaseC_clean_replay.py",
+  "script_sha256": "c36ea24309f603c986293492a848ebd62c5e0a25463a53adb44ba1d83fa4237c",
+  "scope_note": "Synthetic positive and negative verification (6 cases) of the hardened portable reference driver against a mock SliceFrontendV2 shim (real upstream 79c751e0 source reconstruction via run_live_cuts_repro.py + real bundled baseline audit JSONs). Does not replace a full 20-hour Lean compilation.",
+  "cases": {
+    "case1_clean_nominal_pass": {
+      "result": "PASS",
+      "exit_code": 0,
+      "status": "PHASE_C_ALL_STAGES_PASS",
+      "execution_mode": "clean_from_scratch",
+      "archive_chunk_invocations": 152,
+      "final_stage_invocations": 3,
+      "stage2_tsv_data_rows": 900,
+      "stage3_tsv_data_rows": 4,
+      "validation_passed": true
+    },
+    "case2_corrupted_audit_rejected": {
+      "result": "PASS",
+      "exit_code": 1,
+      "status": "PHASE_C_VALIDATION_FAILED",
+      "validation_passed": false,
+      "validation_errors_count": 4,
+      "validation_errors": [
+        "stage1: unpermitted axioms for 'PrincipalSupply.hSup': ['UnpermittedExtraAxiom']",
+        "stage1: axiom set mismatch for 'PrincipalSupply.hSup' (got ['Classical.choice', 'Quot.sound', 'UnpermittedExtraAxiom', 'propext'], expected ['Classical.choice', 'Quot.sound', 'propext'])",
+        "stage1: live_bfs[PrincipalSupply.hSup].total_reachable_constants mismatch (got 1, expected 1477330)",
+        "stage1: live_bfs[PrincipalSupply.hSup].absent_landmarks_count mismatch (got 0, expected 3)"
+      ]
+    },
+    "case3_preexisting_refused_without_resume": {
+      "result": "PASS",
+      "exit_code": 1,
+      "archive_chunk_invocations": 0,
+      "final_stage_invocations": 0,
+      "error_message_verified": true
+    },
+    "case4_explicit_resume_archive_only": {
+      "result": "PASS",
+      "exit_code": 0,
+      "status": "PHASE_C_ALL_STAGES_PASS_RESUMED",
+      "execution_mode": "resume",
+      "preexisting_oleans_reused_total": 904,
+      "preexisting_oleans_detected_total": 904,
+      "preexisting_project_oleans_rebuilt_total": 0,
+      "archive_chunk_invocations": 0,
+      "final_stage_invocations": 3
+    },
+    "case5_resume_preexisting_project_rebuilt": {
+      "result": "PASS",
+      "exit_code": 0,
+      "status": "PHASE_C_ALL_STAGES_PASS_RESUMED",
+      "execution_mode": "resume",
+      "preexisting_oleans_reused_total": 0,
+      "preexisting_oleans_detected_total": 10,
+      "preexisting_project_oleans_rebuilt_total": 10,
+      "archive_chunk_invocations": 152,
+      "final_stage_invocations": 3,
+      "project_files_overwritten": 10
+    },
+    "case6_stale_audit_file_guarded": {
+      "result": "PASS",
+      "clean_mode_refused_exit_code": 1,
+      "resume_mode_stale_unlinked_and_failed_closed_exit_code": 1
+    }
+  }
+}

@@ -1,0 +1,156 @@
+GROUP_DECLS 594 PER_MODULE [(SphereFreeBehrend, 42),
+ (KLevelPAdicInterpolation, 15),
+ (KLevelChainIIArcs, 48),
+ (SelbergPositiveWindowRH, 132),
+ (DedekindAndDirichletWindows, 78),
+ (AbelianDedekindWindows, 132),
+ (SubPolynomialWindowRH, 48),
+ (SubPolyZetaDensityBarriers, 99)]
+GROUP_AXIOM_UNION [Quot.sound, Classical.choice, propext]
+'AlpogeSphereFreeBehrend.balanced_base_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_noRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_threeAPFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_max_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.digitFamily_erase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSphereFreeBehrend.sphereFree_hostThickExists_const_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeSphereFreeBehrend.sphereFree_hostThickExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.keyMinorDvdK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.keyMinorDvdK_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.vandermonde_ideal_dvdK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.constLift_two_ideal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.kLevel_constLift_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.kLevel_constLift_of_pairwise_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelPAdicInterpolation.k3_pairwise_compatible_not_globally_liftable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KLevelPAdicInterpolation.k3_scaled_lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.lenT_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.lenT_le_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.lenT_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.sum_lenT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.arc_cost_le' depends on axioms: [propext, Quot.sound]
+'KLevelChainIIArcs.global_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.global_cost_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.kappa_window_card' depends on axioms: [propext, Quot.sound]
+'KLevelChainIIArcs.kappa_window_card_sharp' depends on axioms: [propext]
+'KLevelChainIIArcs.wordShape_of_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.altWord_not_shape' depends on axioms: [propext, Quot.sound]
+'KLevelChainIIArcs.const_word_shape' does not depend on any axioms
+'KLevelChainIIArcs.card_shapes_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.card_nonshapes_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.card_shapes_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.card_shapes_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.exp_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.arith_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLevelChainIIArcs.arith_R_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selbergG_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selbergG_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selberg_mellin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selberg_zeroFree_of_lambda_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selberg_GRH_of_lambda_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selberg_quasiGRH_of_gamma_chain_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.selberg_GRH_of_gamma_one_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.rankinSelberg_weights_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.dedekind_weights_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.realDirichletProduct_weights_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.realDirichletProduct_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_zeroFree_from_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.PositiveLFunctionData.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.selbergG_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_poleOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_pow_positiveLData_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.GRH_of_lambda_windows_and_zeroSymmetry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.riemannZeta_zeroSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.primitiveQuadDirichlet_zeroSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.dirichletQuadProduct_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.dirichletQuadProduct_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.chiMod4_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.gaussianDedekindZeta_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.gaussianDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.abelianQuadFamily_positiveLData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.abelianQuadFamily_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.not_factorsThrough_of_nat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.chiMod3_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.chiMod5_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.chiMod12_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.chiMod15_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergPositiveWindowRH.eisensteinDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.goldenRealQuadDedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.discM15DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.cyclotomic12DedekindZeta_positiveLData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.cyclotomic12DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_positiveLData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SelbergPositiveWindowRH.biquadraticM3P5DedekindZeta_full_GRH_of_lambda_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeSubPolyWindows.trigPoly_almost_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.bohr_almost_periodic_of_uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.trigSeries_almost_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.bohr_positive_syndetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.attained_supremum_contradicts_subpoly_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlpogeSubPolyWindows.gaussian_mills_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.gaussian_beta_half_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.gaussian_two_mode_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.short_constant_window_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.superoscillation_exact_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlpogeSubPolyWindows.superoscillation_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.superosc_choose_mul_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.superoscPoly_coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.superoscPoly5_coeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.blockPoleCount_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.original_superosc_quadratic_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SubPolyZetaDensityBarriers.strip_pole_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.original_block_recip_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.original_superosc_recip_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.block_recip_le_of_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.sparse_carrier_pole_count_O_T_log_T' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SubPolyZetaDensityBarriers.sparse_carrier_recip_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubPolyZetaDensityBarriers.sparse_binomial_logarithmic_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SubPolyZetaDensityBarriers.sparse_binomial_superlog_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SubPolyZetaDensityBarriers.trigPoly_nonneg_width_lt_pi_sum_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SubPolyZetaDensityBarriers.nonbinomial_bandlimited_log_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

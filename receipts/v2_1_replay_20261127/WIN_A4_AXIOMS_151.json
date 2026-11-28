@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "sec": 42.87,
+  "targets_expected": 151,
+  "targets_parsed": 151,
+  "axiom_free_count": 8,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "pp_full_names": true,
+  "forbidden_axioms": {},
+  "missing_targets": []
+}

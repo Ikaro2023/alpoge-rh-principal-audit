@@ -1,0 +1,47 @@
+{
+  "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.LocalTypeDictionary.TwistedPeriodIdentityLocal",
+  "index": 165,
+  "v2_0_0_receipt_bytes": 122816,
+  "v2_0_0_receipt_sha256": "21f0abe82c1c583e528750ba1247a1e6a976f736b310912c75f642a4125a8c9d",
+  "phaseC_replay_bytes": 122720,
+  "phaseC_replay_sha256": "f55a5e2134ad4f0548c4ea7f501321ddaf493ed01eb0b7e65a6bec91e406244d",
+  "control_runs": [
+    {
+      "label": "t1_a",
+      "threads": 1,
+      "rc": 0,
+      "sec": 243.2,
+      "bytes": 122816,
+      "sha256": "21f0abe82c1c583e528750ba1247a1e6a976f736b310912c75f642a4125a8c9d"
+    },
+    {
+      "label": "t1_b",
+      "threads": 1,
+      "rc": 0,
+      "sec": 18.97,
+      "bytes": 122816,
+      "sha256": "21f0abe82c1c583e528750ba1247a1e6a976f736b310912c75f642a4125a8c9d"
+    },
+    {
+      "label": "t4_a",
+      "threads": 4,
+      "rc": 0,
+      "sec": 19.19,
+      "bytes": 122816,
+      "sha256": "21f0abe82c1c583e528750ba1247a1e6a976f736b310912c75f642a4125a8c9d"
+    },
+    {
+      "label": "t4_b",
+      "threads": 4,
+      "rc": 0,
+      "sec": 19.49,
+      "bytes": 122816,
+      "sha256": "21f0abe82c1c583e528750ba1247a1e6a976f736b310912c75f642a4125a8c9d"
+    }
+  ],
+  "t1_a_eq_t1_b": true,
+  "t4_a_eq_t4_b": true,
+  "t1_a_eq_t4_a": true,
+  "t1_a_eq_phaseC_replay": false,
+  "t1_a_eq_v2_0_0_receipt": true
+}

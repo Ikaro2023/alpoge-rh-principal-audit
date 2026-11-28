@@ -1,0 +1,430 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "python": "3.14.0",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "external_check": true,
+  "wall_sec": 1898.14,
+  "modules_checked": 24,
+  "modules": [
+    {
+      "module": "AlpogeSimplified.CoreGeometricLemmas",
+      "source_sha256": "20edba6243cc5e4105f8ff87148df92f67eb666bfb64fb99243c62603ff6f82c",
+      "olean_sha256": "4cbad37840af681c3830a8ad278e0bbd0a449c597276cc470d2ee5734cce9f83",
+      "lean_exit": 0,
+      "lean_sec": 26.047,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 35.56
+    },
+    {
+      "module": "AlpogeSimplified.Footnote7NoBehrend",
+      "source_sha256": "040400110f2cf67499285c1151f2688b3a9fbad93868c1ee9ea25ad5bae0d636",
+      "olean_sha256": "af04af31f3e684c81f4a157e0898ad8c15b707f55248cce56117a7c8eb85dae8",
+      "lean_exit": 0,
+      "lean_sec": 37.105,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 31.821
+    },
+    {
+      "module": "AlpogeSimplified.ZetaAnalyticEngine",
+      "source_sha256": "b1553b0d516b0984e0576119f033fe45a941ff1d7f06205a93d506ec596d1d88",
+      "olean_sha256": "05752a0c0834f6b53cfcd798aeb24740d5b3428d3835734bd9bcfbeaa2b60789",
+      "lean_exit": 0,
+      "lean_sec": 37.075,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.984
+    },
+    {
+      "module": "AlpogeSimplified.ZetaCharacterCollapse",
+      "source_sha256": "c5c218128ee4729caa1dcde106846b555ef2619fbaf3581528080697d4f942db",
+      "olean_sha256": "462ca135f458a45fe384a1857f40dd9cebafe14dc7d85700307f7cf038bc60df",
+      "lean_exit": 0,
+      "lean_sec": 22.941,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.377
+    },
+    {
+      "module": "AlpogeSimplified.ArchitectureSimplified",
+      "source_sha256": "882f5174d31c993d66efeedcd5c5d5a3ba16889fede9f13e872777c8a489cf76",
+      "olean_sha256": "6375da5a145fa3f4bc551dd0169a42c98a193d2d7163142cb39f53a43ca49c8b",
+      "lean_exit": 0,
+      "lean_sec": 23.82,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.006
+    },
+    {
+      "module": "RHPrimeCounting",
+      "source_sha256": "278ab8e574ca6abf5f7e122f9584a97cd65b98303e72a1301d1a26a87e54e448",
+      "olean_sha256": "2158e40a656fc54d1901b867fd03e6b86331e01cc1df7d5f6716c64ee0cbc536",
+      "lean_exit": 0,
+      "lean_sec": 48.781,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 33.761
+    },
+    {
+      "module": "AlpogePrimeCountingBridge",
+      "source_sha256": "1fc0c2b719cdff9a4dfbc18e86b2147e2ee657f248646e0300b89f958b2220c5",
+      "olean_sha256": "2f300700db1ad922d0c15ea3dd30fcd38bb18ae5105c09e205b18bafbeebc884",
+      "lean_exit": 0,
+      "lean_sec": 22.8,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.075
+    },
+    {
+      "module": "SphereFreeBehrend",
+      "source_sha256": "4389eb45f936aaca8c5211a544093e6f416f2b2a9b1678f0fd2fe66b301fd396",
+      "olean_sha256": "38ed04f7d957aded10263a771c5b8fe7bf60710ee36574c09fc1f6bf0149408c",
+      "lean_exit": 0,
+      "lean_sec": 29.146,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 33.713
+    },
+    {
+      "module": "KLevelPAdicInterpolation",
+      "source_sha256": "8964e032fe65d77dadcd178d148420b301487849d1f1311809186c1ec6501822",
+      "olean_sha256": "5fc665c34e81e354ee0ab654b8db038f719e5e7439ec149080054b6aaad87607",
+      "lean_exit": 0,
+      "lean_sec": 22.6,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.043
+    },
+    {
+      "module": "KLevelChainIIArcs",
+      "source_sha256": "1e015cde6518fe1f49ba72022129c0de43746e2833ea5617ca89b3ea857bc88e",
+      "olean_sha256": "49a64f8382e3cceb02b8e9fc5be89da27d2f582f3b9fe18187793f585b60d847",
+      "lean_exit": 0,
+      "lean_sec": 28.348,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 32.041
+    },
+    {
+      "module": "SelbergPositiveWindowRH",
+      "source_sha256": "148c1e6e4e13a153908c1f175dadad0abe7e23ca997e54da2dc0187bd7563064",
+      "olean_sha256": "71672fae0d9f443dcd5e62850a926681b9b0b88fccc24286de9eed475572b305",
+      "lean_exit": 0,
+      "lean_sec": 31.016,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 27.949
+    },
+    {
+      "module": "DedekindAndDirichletWindows",
+      "source_sha256": "97574298129d4b6539720b68f9ce45c021f48d93b786d4a19a0500e799994a0e",
+      "olean_sha256": "758d111c714041320cb3d16b3ceb9aa9bf3401de258ecdb09b5ac5731371b4eb",
+      "lean_exit": 0,
+      "lean_sec": 21.085,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 25.421
+    },
+    {
+      "module": "AbelianDedekindWindows",
+      "source_sha256": "ccb08c3f258eff8e5f47b43060464093980bd7e8d0d4a65123db3b9dab0c2c13",
+      "olean_sha256": "2cf471d14d0532e934819f0621f21f6ad3863d99f7e5872ed44822db59fcb8a8",
+      "lean_exit": 0,
+      "lean_sec": 21.685,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 27.673
+    },
+    {
+      "module": "SubPolynomialWindowRH",
+      "source_sha256": "c246b851efe8df41467a29dd8aeb00c9f394f5c013bb88ef0afed2f38193b448",
+      "olean_sha256": "1c12ea77643c268d492bb62f3546fac9a2bb876beb56a650e43ba410e4e863f0",
+      "lean_exit": 0,
+      "lean_sec": 21.467,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 24.905
+    },
+    {
+      "module": "SubPolyZetaDensityBarriers",
+      "source_sha256": "6b1a788d3076b1cde294546bae687ed7048be8195f083ae8e4ffac666bb279ac",
+      "olean_sha256": "a09a719a2cff1947cada274bcdc7236ac63e08796832c65aea8cfa114e54769f",
+      "lean_exit": 0,
+      "lean_sec": 21.138,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 26.164
+    },
+    {
+      "module": "AlpogeHumanCore.TextbookCatalogue",
+      "source_sha256": "5beff79af169764b4616b2d5f1d330888ce5b8a619e4d8f80abfcebf284bdf34",
+      "olean_sha256": "fdd3948bccb7fbe8802f4bb5d99a620c466409a6b9b03a9ece14a3a85aebb92d",
+      "lean_exit": 0,
+      "lean_sec": 0.936,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 14.453
+    },
+    {
+      "module": "AlpogeHumanCore.FormalismDecompressed",
+      "source_sha256": "df9a4f4393d5d56ac2c0eeecea7d6478328b950ec787febbf674563649caae83",
+      "olean_sha256": "82a3aa339d1557fd8b09ed8cad8fe96eb798c77baf57961c6eeb22a745e86e09",
+      "lean_exit": 0,
+      "lean_sec": 8.275,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 18.056
+    },
+    {
+      "module": "AlpogeHumanCore.PrincipalReductionEngine",
+      "source_sha256": "8a7cb8eddb11b821842771e7482a3f092fc0b09132b2b88c20433feda8ce82b7",
+      "olean_sha256": "6f959dca11718f9055f66b51ce1d3b23c74decfc866599bf2bc439e498503ab5",
+      "lean_exit": 0,
+      "lean_sec": 19.797,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 27.152
+    },
+    {
+      "module": "AlpogeHumanCore.RHAndSharpPrimes",
+      "source_sha256": "181f0557f31fe9d0d232a29054054a960eecf0f506c247f99cc8b7516520adc4",
+      "olean_sha256": "53ca594e3f4a1bd83ac641eb0dfbbb2fb1e23e2bd52eb387a914fddc1cdd480e",
+      "lean_exit": 0,
+      "lean_sec": 19.721,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 25.617
+    },
+    {
+      "module": "CertificateGroundingFamP",
+      "source_sha256": "6455c90cc7fa75cecf65540838d0a49e89cb82cad35b1486406cec2c61c39158",
+      "olean_sha256": "9834c458f42fcd4fc1535b0ceadb4d52415ae4d9d2be364d6fd8612def859f93",
+      "lean_exit": 0,
+      "lean_sec": 21.079,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 26.786
+    },
+    {
+      "module": "GeneralizedWindowRH",
+      "source_sha256": "8810491dbe299174b6e604f10d2f8bc6bbb772426c89487eb304c2c15004af53",
+      "olean_sha256": "8f91e557344841495c594b0c85f889920392c026ec792d07fac43597cb40ea35",
+      "lean_exit": 0,
+      "lean_sec": 31.793,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 28.249
+    },
+    {
+      "module": "ConLecheNestedRepro",
+      "source_sha256": "f03025f854a1bfd8ca74296160bfe201b2b220242d6f995bc68b6e36538c0c34",
+      "olean_sha256": "21c56182475ee6fcd44aa21e5d4ebada5ca497f8f5427d01b4b52a123abc1645",
+      "lean_exit": 0,
+      "lean_sec": 0.919,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 14.932
+    },
+    {
+      "module": "ConLecheMutualRepro",
+      "source_sha256": "d986f902e2199beddd13e2f4ef597b07ab9497798239c81df36367ec54a1b283",
+      "olean_sha256": "ff58f7c081c099a379d942fcebd1a390783e35e6b98a2969bb95ece2f4c0529c",
+      "lean_exit": 0,
+      "lean_sec": 0.9,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 16.512
+    },
+    {
+      "module": "PrincipalizationCertRepro",
+      "source_sha256": "3a6e11d938406dc9a71d433d1ecc71136d777af31e3af6674215bdaee11d447f",
+      "olean_sha256": "b01d8463ac6ff6ac5a719e8d1306bb55adf3028475ad83e4d5e1b85a63b32125",
+      "lean_exit": 0,
+      "lean_sec": 0.934,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 16.701
+    }
+  ],
+  "axiom_audit": {
+    "status": "PASS",
+    "targets_checked": 151,
+    "axiom_free_count": 8,
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pp_full_names": true
+  },
+  "export_compare_summary": {
+    "total_exports_checked": 14,
+    "compared_against_receipt": 14,
+    "exact_bytes_matches": 14,
+    "exact_sha256_matches": 14,
+    "drifted_modules": []
+  },
+  "external_exports": [
+    {
+      "module": "SphereFreeBehrend",
+      "targets_count": 10,
+      "export_bytes": 77816724,
+      "export_sha256": "bbeaac85be7bc71a92702e60b4ec662dc1d7ad4e0156871ee880bb1d5ba66848",
+      "receipt_export_bytes": 77816724,
+      "receipt_export_sha256": "bbeaac85be7bc71a92702e60b4ec662dc1d7ad4e0156871ee880bb1d5ba66848",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "KLevelPAdicInterpolation",
+      "targets_count": 8,
+      "export_bytes": 60002705,
+      "export_sha256": "4bf031daac0da708b4b50784e035a1273822ec9cf896e314737450a22acd7e10",
+      "receipt_export_bytes": 60002705,
+      "receipt_export_sha256": "4bf031daac0da708b4b50784e035a1273822ec9cf896e314737450a22acd7e10",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "KLevelChainIIArcs",
+      "targets_count": 19,
+      "export_bytes": 50242304,
+      "export_sha256": "b29062c60ad2970a0acd1264d3942ec3a556057ef75282f63805bcb744737f9e",
+      "receipt_export_bytes": 50242304,
+      "receipt_export_sha256": "b29062c60ad2970a0acd1264d3942ec3a556057ef75282f63805bcb744737f9e",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "SelbergPositiveWindowRH",
+      "targets_count": 13,
+      "export_bytes": 435306208,
+      "export_sha256": "c435f8bef139d840df8ebc1cc21ebc9e4db78257ba834a7db25cf3758079ca73",
+      "receipt_export_bytes": 435306208,
+      "receipt_export_sha256": "c435f8bef139d840df8ebc1cc21ebc9e4db78257ba834a7db25cf3758079ca73",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "DedekindAndDirichletWindows",
+      "targets_count": 13,
+      "export_bytes": 439737292,
+      "export_sha256": "1e7ea95b5374629b118a8ac80d674d0cc559b158d911264fe3c0ca989fa093a6",
+      "receipt_export_bytes": 439737292,
+      "receipt_export_sha256": "1e7ea95b5374629b118a8ac80d674d0cc559b158d911264fe3c0ca989fa093a6",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "AbelianDedekindWindows",
+      "targets_count": 14,
+      "export_bytes": 440665789,
+      "export_sha256": "2032534b2038be6a9497b04df1da20d407253f0f5827eabde1c7be2523d5093b",
+      "receipt_export_bytes": 440665789,
+      "receipt_export_sha256": "2032534b2038be6a9497b04df1da20d407253f0f5827eabde1c7be2523d5093b",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "SubPolynomialWindowRH",
+      "targets_count": 11,
+      "export_bytes": 213137234,
+      "export_sha256": "4e9ecd06f8c68189642efc5c1bd77dd53d42400ced241f84c97a186737fdf790",
+      "receipt_export_bytes": 213137234,
+      "receipt_export_sha256": "4e9ecd06f8c68189642efc5c1bd77dd53d42400ced241f84c97a186737fdf790",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "SubPolyZetaDensityBarriers",
+      "targets_count": 15,
+      "export_bytes": 156779964,
+      "export_sha256": "cc393109c9fcfeeaf719a55c76a2380af2e065df2ca7d727cdcbdfba6ea28413",
+      "receipt_export_bytes": 156779964,
+      "receipt_export_sha256": "cc393109c9fcfeeaf719a55c76a2380af2e065df2ca7d727cdcbdfba6ea28413",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "AlpogeHumanCore.RHAndSharpPrimes",
+      "targets_count": 21,
+      "export_bytes": 462364303,
+      "export_sha256": "628f48c2c7bb01bb0f170545f7e393ae31bbac1addfbea8e16026b4d349f8ab2",
+      "receipt_export_bytes": 462364303,
+      "receipt_export_sha256": "628f48c2c7bb01bb0f170545f7e393ae31bbac1addfbea8e16026b4d349f8ab2",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "CertificateGroundingFamP",
+      "targets_count": 5,
+      "export_bytes": 72834095,
+      "export_sha256": "4e9dd4f22cecbb508ed5cd7bd825b8fc4e82bde0f8703a1ad14e641c3c02af22",
+      "receipt_export_bytes": 72834095,
+      "receipt_export_sha256": "4e9dd4f22cecbb508ed5cd7bd825b8fc4e82bde0f8703a1ad14e641c3c02af22",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "GeneralizedWindowRH",
+      "targets_count": 18,
+      "export_bytes": 461668179,
+      "export_sha256": "dc57967bb4345cde92bed1b063936e2db56e29b67b237cf17bc1c3e207254c4c",
+      "receipt_export_bytes": 461668179,
+      "receipt_export_sha256": "dc57967bb4345cde92bed1b063936e2db56e29b67b237cf17bc1c3e207254c4c",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "ConLecheNestedRepro",
+      "targets_count": 2,
+      "export_bytes": 32353,
+      "export_sha256": "3c6450f33aa46dddda59afa2abe2eca70dbdad5b4de22ead57c534357a5a1a93",
+      "receipt_export_bytes": 32353,
+      "receipt_export_sha256": "3c6450f33aa46dddda59afa2abe2eca70dbdad5b4de22ead57c534357a5a1a93",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "ConLecheMutualRepro",
+      "targets_count": 1,
+      "export_bytes": 47638,
+      "export_sha256": "cc0a8fb785a039f0e780b8c6e748e207fbf899f3e8cd0a22117afc9854932c30",
+      "receipt_export_bytes": 47638,
+      "receipt_export_sha256": "cc0a8fb785a039f0e780b8c6e748e207fbf899f3e8cd0a22117afc9854932c30",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 0,
+      "con_ron_exit": 0,
+      "nanoda_bin_exit": 0
+    },
+    {
+      "module": "PrincipalizationCertRepro",
+      "targets_count": 1,
+      "export_bytes": 22669,
+      "export_sha256": "c658c0596622d9d1cfe6a7d3d25682b29ac74dda61c1b3d530fd5a9ff9df202a",
+      "receipt_export_bytes": 22669,
+      "receipt_export_sha256": "c658c0596622d9d1cfe6a7d3d25682b29ac74dda61c1b3d530fd5a9ff9df202a",
+      "export_bytes_match": true,
+      "export_sha256_match": true,
+      "con_leche_exit": 2,
+      "con_ron_exit": 2,
+      "nanoda_bin_exit": 0
+    }
+  ]
+}

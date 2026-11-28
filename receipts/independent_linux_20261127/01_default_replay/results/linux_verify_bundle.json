@@ -1,0 +1,23 @@
+{
+  "status": "BUNDLE_VERIFIED",
+  "stage1_patch_files_add_del": [
+    2,
+    1,
+    15
+  ],
+  "stage2_patch_files_add_del": [
+    5,
+    2,
+    50
+  ],
+  "project_layer_files": 27,
+  "live_cut_source_files": 8,
+  "stage2_archive_modules": 897,
+  "stage2_modified_archive_files": 5,
+  "stage2_verbatim_lf_matches": 892,
+  "stage2_olean_manifest_rows": 900,
+  "stage3_olean_manifest_rows": 4,
+  "receipt_source_sha_checks_passed": 7,
+  "receipt_olean_sha_checks_passed": 7,
+  "sha256sums_cross_checked": 155
+}

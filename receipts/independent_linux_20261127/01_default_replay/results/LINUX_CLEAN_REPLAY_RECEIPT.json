@@ -1,0 +1,205 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "external_check": false,
+  "wall_sec": 2140.241,
+  "modules_checked": 24,
+  "modules": [
+    {
+      "module": "AlpogeSimplified.CoreGeometricLemmas",
+      "source_sha256": "20edba6243cc5e4105f8ff87148df92f67eb666bfb64fb99243c62603ff6f82c",
+      "lean_exit": 0,
+      "lean_sec": 159.087,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 54.027
+    },
+    {
+      "module": "AlpogeSimplified.Footnote7NoBehrend",
+      "source_sha256": "040400110f2cf67499285c1151f2688b3a9fbad93868c1ee9ea25ad5bae0d636",
+      "lean_exit": 0,
+      "lean_sec": 55.571,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 59.059
+    },
+    {
+      "module": "AlpogeSimplified.ZetaAnalyticEngine",
+      "source_sha256": "b1553b0d516b0984e0576119f033fe45a941ff1d7f06205a93d506ec596d1d88",
+      "lean_exit": 0,
+      "lean_sec": 55.056,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 62.282
+    },
+    {
+      "module": "AlpogeSimplified.ZetaCharacterCollapse",
+      "source_sha256": "c5c218128ee4729caa1dcde106846b555ef2619fbaf3581528080697d4f942db",
+      "lean_exit": 0,
+      "lean_sec": 32.669,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 56.493
+    },
+    {
+      "module": "AlpogeSimplified.ArchitectureSimplified",
+      "source_sha256": "882f5174d31c993d66efeedcd5c5d5a3ba16889fede9f13e872777c8a489cf76",
+      "lean_exit": 0,
+      "lean_sec": 33.271,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.872
+    },
+    {
+      "module": "RHPrimeCounting",
+      "source_sha256": "278ab8e574ca6abf5f7e122f9584a97cd65b98303e72a1301d1a26a87e54e448",
+      "lean_exit": 0,
+      "lean_sec": 77.218,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 58.997
+    },
+    {
+      "module": "AlpogePrimeCountingBridge",
+      "source_sha256": "1fc0c2b719cdff9a4dfbc18e86b2147e2ee657f248646e0300b89f958b2220c5",
+      "lean_exit": 0,
+      "lean_sec": 32.994,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 59.428
+    },
+    {
+      "module": "SphereFreeBehrend",
+      "source_sha256": "4389eb45f936aaca8c5211a544093e6f416f2b2a9b1678f0fd2fe66b301fd396",
+      "lean_exit": 0,
+      "lean_sec": 41.541,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 58.296
+    },
+    {
+      "module": "KLevelPAdicInterpolation",
+      "source_sha256": "8964e032fe65d77dadcd178d148420b301487849d1f1311809186c1ec6501822",
+      "lean_exit": 0,
+      "lean_sec": 33.181,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.452
+    },
+    {
+      "module": "KLevelChainIIArcs",
+      "source_sha256": "1e015cde6518fe1f49ba72022129c0de43746e2833ea5617ca89b3ea857bc88e",
+      "lean_exit": 0,
+      "lean_sec": 43.51,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 56.892
+    },
+    {
+      "module": "SelbergPositiveWindowRH",
+      "source_sha256": "148c1e6e4e13a153908c1f175dadad0abe7e23ca997e54da2dc0187bd7563064",
+      "lean_exit": 0,
+      "lean_sec": 55.12,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 58.287
+    },
+    {
+      "module": "DedekindAndDirichletWindows",
+      "source_sha256": "97574298129d4b6539720b68f9ce45c021f48d93b786d4a19a0500e799994a0e",
+      "lean_exit": 0,
+      "lean_sec": 32.748,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.178
+    },
+    {
+      "module": "AbelianDedekindWindows",
+      "source_sha256": "ccb08c3f258eff8e5f47b43060464093980bd7e8d0d4a65123db3b9dab0c2c13",
+      "lean_exit": 0,
+      "lean_sec": 34.448,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 59.087
+    },
+    {
+      "module": "SubPolynomialWindowRH",
+      "source_sha256": "c246b851efe8df41467a29dd8aeb00c9f394f5c013bb88ef0afed2f38193b448",
+      "lean_exit": 0,
+      "lean_sec": 35.614,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.527
+    },
+    {
+      "module": "SubPolyZetaDensityBarriers",
+      "source_sha256": "6b1a788d3076b1cde294546bae687ed7048be8195f083ae8e4ffac666bb279ac",
+      "lean_exit": 0,
+      "lean_sec": 35.673,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.354
+    },
+    {
+      "module": "AlpogeHumanCore.TextbookCatalogue",
+      "source_sha256": "5beff79af169764b4616b2d5f1d330888ce5b8a619e4d8f80abfcebf284bdf34",
+      "lean_exit": 0,
+      "lean_sec": 2.049,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 15.446
+    },
+    {
+      "module": "AlpogeHumanCore.FormalismDecompressed",
+      "source_sha256": "df9a4f4393d5d56ac2c0eeecea7d6478328b950ec787febbf674563649caae83",
+      "lean_exit": 0,
+      "lean_sec": 11.388,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 37.501
+    },
+    {
+      "module": "AlpogeHumanCore.PrincipalReductionEngine",
+      "source_sha256": "8a7cb8eddb11b821842771e7482a3f092fc0b09132b2b88c20433feda8ce82b7",
+      "lean_exit": 0,
+      "lean_sec": 34.49,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 57.857
+    },
+    {
+      "module": "AlpogeHumanCore.RHAndSharpPrimes",
+      "source_sha256": "181f0557f31fe9d0d232a29054054a960eecf0f506c247f99cc8b7516520adc4",
+      "lean_exit": 0,
+      "lean_sec": 31.2,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 56.667
+    },
+    {
+      "module": "CertificateGroundingFamP",
+      "source_sha256": "6455c90cc7fa75cecf65540838d0a49e89cb82cad35b1486406cec2c61c39158",
+      "lean_exit": 0,
+      "lean_sec": 30.603,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 55.802
+    },
+    {
+      "module": "GeneralizedWindowRH",
+      "source_sha256": "8810491dbe299174b6e604f10d2f8bc6bbb772426c89487eb304c2c15004af53",
+      "lean_exit": 0,
+      "lean_sec": 53.085,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 58.132
+    },
+    {
+      "module": "ConLecheNestedRepro",
+      "source_sha256": "f03025f854a1bfd8ca74296160bfe201b2b220242d6f995bc68b6e36538c0c34",
+      "lean_exit": 0,
+      "lean_sec": 1.928,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 17.449
+    },
+    {
+      "module": "ConLecheMutualRepro",
+      "source_sha256": "d986f902e2199beddd13e2f4ef597b07ab9497798239c81df36367ec54a1b283",
+      "lean_exit": 0,
+      "lean_sec": 2.04,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 27.061
+    },
+    {
+      "module": "PrincipalizationCertRepro",
+      "source_sha256": "3a6e11d938406dc9a71d433d1ecc71136d777af31e3af6674215bdaee11d447f",
+      "lean_exit": 0,
+      "lean_sec": 1.992,
+      "leanchecker_exit": 0,
+      "leanchecker_sec": 17.532
+    }
+  ],
+  "external_exports": []
+}
